@@ -36,6 +36,7 @@ jobs:
       - name: Lint
         run: bun run lint
       - name: Test
+        if: hashFiles('theonefile_verse/tests/**/*.test.ts') != ''
         run: bun test
 
   build-and-push:
@@ -59,6 +60,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Read the Verse version
+        id: ver
+        run: echo "version=$(node -p "require('./theonefile_verse/package.json').version")" >> "$GITHUB_OUTPUT"
+
       - name: Extract metadata (tags, labels)
         id: meta
         uses: docker/metadata-action@v5
@@ -71,6 +76,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=sha,format=short
             type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ steps.ver.outputs.version }},enable={{is_default_branch}}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
