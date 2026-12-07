@@ -2,7 +2,7 @@ import * as db from "../database";
 import { isValidUUID, getSettings, getMaxRoomSizeBytes } from "../config";
 import { getClientIP, validateAdminOrApiKey, readJsonLimited, apiError } from "../security";
 import { roomMeta, deleteRoomData, saveRoom, loadRoom, scheduleDestruction, setRoomViewOnly, isRoomViewOnly, hashPassword, clearTopologyCache, validateTopology, storageQuotaAllows, storedRoomBytes, STORAGE_QUOTA_ERROR, type Room } from "../rooms";
-import { pushRoomReset, disconnectRoomGuestsAfterPasswordChange } from "../websocket";
+import { pushRoomReset, disconnectRoomGuestsAfterPasswordChange, broadcastRoomPermissions } from "../websocket";
 import { revokeRoomAccessTokensForRoom } from "../tokens";
 
 const ROOM_BODY_CAP = 16 * 1024;
@@ -73,6 +73,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       const body = await readJsonLimited(req, ROOM_BODY_CAP);
       if (typeof body.viewOnly !== "boolean") return Response.json({ error: "viewOnly must be true or false" }, { status: 400, headers: corsHeaders });
       setRoomViewOnly(id, body.viewOnly);
+      try { broadcastRoomPermissions(id); } catch {  }
       const actor = user ? user.id : `apikey:${apiKey!.name}`;
       db.addAuditLog({ timestamp: new Date().toISOString(), action: "room_view_only_changed", actor, actorIp: getClientIP(req), targetType: "room", targetId: id, details: { viewOnly: body.viewOnly } });
       return Response.json({ success: true, viewOnly: isRoomViewOnly(id) }, { headers: corsHeaders });

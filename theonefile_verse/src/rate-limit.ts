@@ -2,6 +2,7 @@ import * as redis from "./redis";
 import * as db from "./database";
 import * as oidc from "./oidc";
 import { type InstanceSettings } from "./config";
+import { envInt } from "./env";
 
 interface RateLimitEntry {
   count: number;
@@ -9,6 +10,30 @@ interface RateLimitEntry {
 }
 
 const MAX_RATE_LIMIT_ENTRIES = 10000;
+
+const IPV6_LIKE = /^[0-9a-fA-F:]+$/;
+
+function expandIPv6(addr: string): string[] | null {
+  if (!addr.includes(":") || !IPV6_LIKE.test(addr)) return null;
+  const halves = addr.split("::");
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const fill = halves.length === 2 ? 8 - head.length - tail.length : 0;
+  if (fill < 0) return null;
+  const groups = [...head, ...Array(fill).fill("0"), ...tail];
+  if (groups.length !== 8) return null;
+  return groups.map(g => (parseInt(g || "0", 16) || 0).toString(16));
+}
+
+export function rateLimitSubject(subject: string): string {
+  const prefixed = subject.startsWith("ip:");
+  const raw = prefixed ? subject.slice(3) : subject;
+  const groups = expandIPv6(raw);
+  if (!groups) return subject;
+  const net = `${groups.slice(0, 4).join(":")}::/64`;
+  return prefixed ? `ip:${net}` : net;
+}
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 interface WsTokenBucket {
@@ -23,6 +48,7 @@ const WS_RATE_LIMITS = {
   typing: { bucketSize: 5, refillRate: 1 },
   presence: { bucketSize: 20, refillRate: 5 },
   furnOp: { bucketSize: 60, refillRate: 30 },
+  frame: { bucketSize: 200, refillRate: 100 },
   default: { bucketSize: 20, refillRate: 5 }
 };
 
@@ -57,7 +83,7 @@ export function checkWsRateLimit(connectionId: string, messageType: string): boo
 
 export async function checkRateLimit(ip: string, endpoint: string, settings: InstanceSettings, maxOverride?: number, windowOverride?: number): Promise<boolean> {
   if (!settings.rateLimitEnabled) return true;
-  const key = `${ip}:${endpoint}`;
+  const key = `${rateLimitSubject(ip)}:${endpoint}`;
   const maxAttempts = maxOverride ?? settings.rateLimitMaxAttempts;
   const windowSeconds = windowOverride ?? settings.rateLimitWindow;
   if (redis.isRedisConnected()) {
@@ -106,14 +132,49 @@ export async function checkEmailRateLimit(email: string, action: string, setting
   return true;
 }
 
-const wsConnectionCounts = new Map<string, { count: number; resetAt: number }>();
-const MAX_WS_CONNECTIONS_PER_IP = 50;
-const WS_CONNECTION_WINDOW = 3600 * 1000;
+interface ByteBucket { tokens: number; lastRefill: number }
+const wsByteBuckets = new Map<string, ByteBucket>();
 
-export function checkWsConnectionLimit(clientIp: string): boolean {
+export const WS_BYTES_PER_SEC = envInt(process.env, "WS_BYTES_PER_SEC", 8 * 1024 * 1024);
+export const WS_STATE_BYTES_PER_SEC = envInt(process.env, "WS_STATE_BYTES_PER_SEC", 2 * 1024 * 1024);
+
+export function checkWsByteBudget(key: string, bytes: number, capacity: number, ratePerSec: number): boolean {
+  if (bytes > capacity) return false;
   const now = Date.now();
+  let b = wsByteBuckets.get(key);
+  if (!b) { b = { tokens: capacity, lastRefill: now }; wsByteBuckets.set(key, b); }
+  b.tokens = Math.min(capacity, b.tokens + ((now - b.lastRefill) / 1000) * ratePerSec);
+  b.lastRefill = now;
+  if (b.tokens >= bytes) { b.tokens -= bytes; return true; }
+  return false;
+}
+
+export function forgetWsBudgets(key: string): void {
+  wsByteBuckets.delete(key);
+  wsByteBuckets.delete("frame:" + key);
+  wsByteBuckets.delete("state:" + key);
+  for (const k of [...wsRateLimitBuckets.keys()]) if (k.startsWith(key + ":")) wsRateLimitBuckets.delete(k);
+}
+
+const wsConnectionCounts = new Map<string, { count: number; resetAt: number }>();
+export const MAX_WS_CONNECTIONS_PER_IP_PER_HOUR = envInt(process.env, "WS_CONNECTIONS_PER_HOUR", 600);
+export const MAX_WS_LIVE_SOCKETS_PER_IP = envInt(process.env, "WS_MAX_SOCKETS_PER_IP", 30);
+const WS_CONNECTION_WINDOW = 3600 * 1000;
+const wsLiveSockets = new Map<string, number>();
+
+export function wsLiveSocketCount(clientIp?: string): number {
+  if (clientIp !== undefined) return wsLiveSockets.get(rateLimitSubject(clientIp)) || 0;
+  let n = 0;
+  for (const v of wsLiveSockets.values()) n += v;
+  return n;
+}
+
+export function checkWsConnectionLimit(rawClientIp: string): boolean {
+  const clientIp = rateLimitSubject(rawClientIp);
+  const now = Date.now();
+  if ((wsLiveSockets.get(clientIp) || 0) >= MAX_WS_LIVE_SOCKETS_PER_IP) return false;
   const wsEntry = wsConnectionCounts.get(clientIp);
-  if (wsEntry && now < wsEntry.resetAt && wsEntry.count >= MAX_WS_CONNECTIONS_PER_IP) {
+  if (wsEntry && now < wsEntry.resetAt && wsEntry.count >= MAX_WS_CONNECTIONS_PER_IP_PER_HOUR) {
     return false;
   }
   if (!wsEntry || now > wsEntry.resetAt) {
@@ -122,6 +183,19 @@ export function checkWsConnectionLimit(clientIp: string): boolean {
     wsEntry.count++;
   }
   return true;
+}
+
+export function noteWsSocketOpen(rawClientIp: string | undefined): void {
+  if (!rawClientIp) return;
+  const clientIp = rateLimitSubject(rawClientIp);
+  wsLiveSockets.set(clientIp, (wsLiveSockets.get(clientIp) || 0) + 1);
+}
+
+export function noteWsSocketClose(rawClientIp: string | undefined): void {
+  if (!rawClientIp) return;
+  const clientIp = rateLimitSubject(rawClientIp);
+  const n = (wsLiveSockets.get(clientIp) || 0) - 1;
+  if (n > 0) wsLiveSockets.set(clientIp, n); else wsLiveSockets.delete(clientIp);
 }
 
 let wsBucketSweepTimer: ReturnType<typeof setInterval> | null = null;
@@ -141,6 +215,9 @@ export function startRateLimitCleanupIntervals(): void {
       if (now - bucket.lastRefill > staleThreshold) {
         wsRateLimitBuckets.delete(key);
       }
+    }
+    for (const [key, bucket] of wsByteBuckets.entries()) {
+      if (now - bucket.lastRefill > staleThreshold) wsByteBuckets.delete(key);
     }
     if (wsRateLimitBuckets.size > MAX_WS_RATE_LIMIT_BUCKETS) {
       const entries = [...wsRateLimitBuckets.entries()].sort((a, b) => a[1].lastRefill - b[1].lastRefill);

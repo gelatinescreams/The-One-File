@@ -24,19 +24,6 @@ function items(state: any, coll: string): Record<string, any> {
   return isObj(o) ? o : {};
 }
 
-function setItem(out: any, coll: string, id: string, val: any): void {
-  if (LISTS.includes(coll)) {
-    if (!isObj(out[coll]) || !Array.isArray(out[coll].list)) out[coll] = { ...(isObj(out[coll]) ? out[coll] : {}), list: [] };
-    const list = out[coll].list as any[];
-    const idx = list.findIndex((x) => x && String(x.id) === id);
-    if (val === undefined) { if (idx >= 0) list.splice(idx, 1); }
-    else if (idx >= 0) list[idx] = val; else list.push(val);
-  } else {
-    if (!isObj(out[coll])) out[coll] = {};
-    if (val === undefined) delete out[coll][id]; else out[coll][id] = val;
-  }
-}
-
 export function validChangedKeys(changed: unknown): string[] | null {
   if (!Array.isArray(changed) || changed.length > MAX_CHANGED_KEYS) return null;
   const out: string[] = [];
@@ -63,7 +50,7 @@ function curTabId(state: any): string {
 export function mergeChangedOntoStored(stored: any, incoming: any, changed: string[]): any | null {
   if (!isObj(stored) || !isObj(incoming)) return null;
   const set = new Set(changed);
-  const out = clone(incoming);
+  const out: any = { ...incoming };
   const senderCur = curTabId(incoming);
   const storedCur = curTabId(stored);
   const inTabs: any[] = Array.isArray(incoming.documentTabs) ? incoming.documentTabs : [];
@@ -76,7 +63,7 @@ export function mergeChangedOntoStored(stored: any, incoming: any, changed: stri
     if (!order.includes(senderCur)) return null;
     out.documentTabs = order.map((id) => {
       const takeIncoming = set.has(`__tab${SEP}${id}${SEP}*`) || !stMap.has(id);
-      return clone(takeIncoming ? (inMap.get(id) ?? stMap.get(id)) : stMap.get(id));
+      return takeIncoming ? (inMap.get(id) ?? stMap.get(id)) : stMap.get(id);
     }).filter((t) => t !== undefined);
     out.currentTabIndex = out.documentTabs.findIndex((t: any, i: number) => tabIdOf(t, i) === senderCur);
     if (out.currentTabIndex < 0) return null;
@@ -85,7 +72,7 @@ export function mergeChangedOntoStored(stored: any, incoming: any, changed: stri
     const versions: Record<string, any> = {};
     for (const id of order) {
       const v = set.has(`__tab${SEP}${id}${SEP}*`) || !own(stV, id) ? inV[id] : stV[id];
-      if (v !== undefined) versions[id] = clone(v);
+      if (v !== undefined) versions[id] = v;
     }
     if (incoming.tabVersions !== undefined || stored.tabVersions !== undefined) out.tabVersions = versions;
   }
@@ -98,34 +85,63 @@ export function mergeChangedOntoStored(stored: any, incoming: any, changed: stri
     for (const c of COLLS) if (t && t[TAB_FIELD[c]] !== undefined) base[c] = t[TAB_FIELD[c]];
   }
   if (base) {
-    for (const c of COLLS) if (base[c] !== undefined) out[c] = clone(base[c]);
+    for (const c of COLLS) if (base[c] !== undefined) out[c] = base[c];
     const ordered = changed.filter((k) => COLLS.includes(k.split(SEP)[0]))
       .sort((a, b) => (a.split(SEP)[2] === "" ? 0 : 1) - (b.split(SEP)[2] === "" ? 0 : 1));
+    const inIdx = new Map<string, Record<string, any>>();
+    const outIdx = new Map<string, Map<string, any>>();
+    const owned = new Set<any>();
+    const srcOf = (c: string) => { let m = inIdx.get(c); if (!m) { m = items(incoming, c); inIdx.set(c, m); } return m; };
+    const dstOf = (c: string) => {
+      let m = outIdx.get(c);
+      if (!m) { m = new Map(Object.entries(items(out, c))); outIdx.set(c, m); }
+      return m;
+    };
     for (const k of ordered) {
       const [c, id, f] = k.split(SEP);
-      const src = items(incoming, c)[id];
-      if (f === "" || f === "*") { setItem(out, c, id, clone(src)); continue; }
-      const dst = items(out, c)[id];
+      const src = own(srcOf(c), id) ? srcOf(c)[id] : undefined;
+      const dstMap = dstOf(c);
+      if (f === "" || f === "*") {
+        if (src === undefined) dstMap.delete(id);
+        else { const v = clone(src); owned.add(v); dstMap.set(id, v); }
+        continue;
+      }
+      let dst = dstMap.get(id);
       if (!isObj(dst) || !isObj(src)) continue;
+      if (!owned.has(dst)) { dst = { ...dst }; owned.add(dst); dstMap.set(id, dst); }
       if (own(src, f)) dst[f] = clone(src[f]); else delete dst[f];
+    }
+    for (const [c, m] of outIdx) {
+      if (LISTS.includes(c)) {
+        const prev = isObj(out[c]) ? out[c] : {};
+        const keep = Array.isArray(prev.list) ? prev.list.filter((x: any) => !(x && x.id != null)) : [];
+        out[c] = { ...prev, list: keep.concat([...m.values()]) };
+      } else {
+        const o: Record<string, any> = {};
+        for (const [id, v] of m) o[id] = v;
+        out[c] = o;
+      }
     }
   }
 
   const keys = new Set([...Object.keys(stored), ...Object.keys(incoming)]);
   for (const k of keys) {
     if (TOP_SKIP.has(k) || k === "__proto__") continue;
-    if (set.has(`__top${SEP}${k}${SEP}*`) || !own(stored, k)) { if (own(incoming, k)) out[k] = clone(incoming[k]); else delete out[k]; }
-    else out[k] = clone(stored[k]);
+    if (set.has(`__top${SEP}${k}${SEP}*`) || !own(stored, k)) { if (own(incoming, k)) out[k] = incoming[k]; else delete out[k]; }
+    else out[k] = stored[k];
   }
 
   const ti = out.currentTabIndex;
   if (Array.isArray(out.documentTabs) && isObj(out.documentTabs[ti])) {
-    for (const c of COLLS) if (out[c] !== undefined) out.documentTabs[ti][TAB_FIELD[c]] = clone(out[c]);
+    const tab = { ...out.documentTabs[ti] };
+    for (const c of COLLS) if (out[c] !== undefined) tab[TAB_FIELD[c]] = out[c];
+    out.documentTabs = out.documentTabs.slice();
+    out.documentTabs[ti] = tab;
     const inV = isObj(incoming.tabVersions) ? incoming.tabVersions : null;
     if (inV && inV[senderCur] !== undefined) {
-      if (!isObj(out.tabVersions)) out.tabVersions = {};
-      out.tabVersions[senderCur] = clone(inV[senderCur]);
+      out.tabVersions = isObj(out.tabVersions) ? { ...out.tabVersions } : {};
+      out.tabVersions[senderCur] = inV[senderCur];
     }
   }
-  return out;
+  return clone(out);
 }

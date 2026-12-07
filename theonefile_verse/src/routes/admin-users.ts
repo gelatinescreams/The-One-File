@@ -17,7 +17,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     const offset = parseInt(url.searchParams.get("offset") || "0");
     const users = searchQuery ? db.searchUsers(searchQuery, limit, offset) : db.listUsers(limit, offset);
     const safeUsers = users.map(u => {
-      const { passwordHash, totpSecret, totpBackupCodes, pendingEmailToken, ...safe } = u;
+      const { passwordHash: _passwordHash, totpSecret: _totpSecret, totpBackupCodes: _totpBackupCodes, pendingEmailToken: _pendingEmailToken, ...safe } = u;
       return { ...safe, pendingApproval: db.isPendingApproval(u.id) };
     });
     return Response.json({ users: safeUsers, total: db.countUsers() }, { headers: corsHeaders });

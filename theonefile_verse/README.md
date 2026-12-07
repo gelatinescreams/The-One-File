@@ -2,9 +2,9 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-Unlicense-576169?style=for-the-badge&labelColor=01284b" alt="License: Unlicense">
-  <img src="https://img.shields.io/badge/TheOneFile-4.2.1-blue" alt="TheOneFile 4.2.1">
+  <img src="https://img.shields.io/badge/TheOneFile-4.2.2-blue" alt="TheOneFile 4.2.2">
   <a href="https://github.com/gelatinescreams/The-One-File/tree/main/theonefile_verse">
-  <img src="https://img.shields.io/badge/TheOneFile_Verse-2.1.1-blue" alt="Docker Version 2.1.1">
+  <img src="https://img.shields.io/badge/TheOneFile_Verse-2.1.2-blue" alt="Docker Version 2.1.2">
   </a>
 </p>
 
@@ -51,9 +51,48 @@ docker compose up -d
 
 Open `http://localhost:10101`
 
+### First run: the setup token **NEW 2.1.2**
+
+Until an admin exists, the server prints a one time setup token to its log at every start:
+
+```bash
+docker compose logs theonefile_verse | grep "SETUP TOKEN"
+```
+
+The setup page asks for it, so nobody who merely reaches the port first can claim the admin account.
+Or skip the page: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` and the admin is created at boot.
+
+### The example compose file **Changed 2.1.2**
+
+The `docker-compose.yml` in this folder is hardened for production:
+
+* The app port is published on `127.0.0.1:10101` only. Put a reverse proxy (Caddy, nginx, Traefik) in
+  front of it on the same host. If you really want the port open to your network without a proxy,
+  change it to `"10101:10101"`.
+* Redis needs a password. Set `REDIS_PASSWORD` in `.env` (`openssl rand -hex 24`); compose refuses to
+  start without it, writes the password to a private file in Redis's temporary folder at start (so it never
+  shows in the process list), and hands the app `REDIS_URL=redis://:<password>@redis:6379`. Redis sits on an
+  internal network with no route out.
+* `NET_RAW` is no longer granted. Raw ICMP ping from inside the container needs it; the TCP and HTTP
+  checks do not. To get ICMP ping back, add `- NET_RAW` under `cap_add` of the `theonefile_verse`
+  service.
+* Behind a reverse proxy with https, set `PUBLIC_URL` (for example `https://verse.example.com`) and
+  `TRUSTED_PROXY_COUNT=1` in `.env`. Without them sign in, room creation and live editing are refused
+  because the browser's origin does not match. The compose file passes these and the other documented
+  settings from `.env` into the container.
+* Both containers run with a read only root filesystem and a small `/tmp`. The app image runs as
+  `appuser`; only `/app/data` is writable. A newer app file fetched by the updater or uploaded in the
+  admin panel is stored in `/app/data/app/theonefile.html`, and the server serves whichever of that file
+  and the one built into the image is newer. **Changed 2.1.2**
+* The example pins the image to a version tag. Change the tag when you upgrade, `:latest` moves on its
+  own.
+
 ## Configuration
 
 All settings are configured via the admin panel at `/admin`. On first run, you'll set up an admin account.
+
+Environment values are checked at boot. A bad number, URL or true/false value stops the server with a
+message that names the variable, instead of starting with a silent fallback.
 
 ### .env
 
@@ -67,15 +106,34 @@ All settings are configured via the admin panel at `/admin`. On first run, you'l
 | `TRUSTED_PROXY_COUNT` | `0` | Number of trusted reverse proxies. Defaults to 0, meaning X Forwarded For is ignored and the real socket address is used. Set this when running behind a reverse proxy so client IPs are read correctly |
 | `TRUSTED_PROXIES` | | Comma separated list of trusted proxy IPs. When set, the client IP is the first address that is not in this list |
 | `PUBLIC_URL` | | Absolute public origin of this instance, e.g. `https://verse.example.com`. **Wins over `X-Forwarded-Proto` / `X-Forwarded-Host`.** Used to build password reset, magic link, email verification and email change URLs, and as the trusted origin for the same origin (CSRF) check. Set it whenever the browser reaches the instance on an address the server itself cannot see |
-| `SKIP_UPDATE` | `false` | `true` stops the Verse fetching the latest app HTML from GitHub and **overwriting `public/theonefile.html`** on every boot. `UPDATE_INTERVAL` only governs the recurring fetch, not the one at startup. Set this on any instance that must stay on a pinned build |
+| `SKIP_UPDATE` | `false` | `true` stops the Verse fetching the latest app HTML from GitHub on every boot. Downloads are stored in `$DATA_DIR/app/theonefile.html`, never over the file built into the image. `UPDATE_INTERVAL` only governs the recurring fetch, not the one at startup. Set this on any instance that must stay on a pinned build |
 | `UPDATE_INTERVAL` | `0` | Hours between app HTML update checks. `0` disables the recurring timer |
 | `REDIS_FANOUT` | `false` | `true` (and `REDIS_URL` set) enables cross process room broadcast fan out over Redis pub/sub. Only needed when more than one Verse process serves the same rooms |
 | `ENCRYPTION_KEY` | | 64 hex chars (`openssl rand -hex 32`). Leave unset outside production mode and a random key is generated into `$DATA_DIR/.encryption_key` (mode 0600) and reused, so keep `$DATA_DIR` on a persistent volume. **Turning on production mode while this is unset makes the server refuse to boot.** |
 | `WS_IDLE_TIMEOUT` | `120` | Seconds a WebSocket may go silent before it is reaped, clamped to 90-255 (Bun caps it at 255). The browser client sends a `ping` heartbeat well inside this window, so an idle but present tab is never dropped; a half open socket is |
 | `MAX_ROOM_CONNECTIONS` | `64` | Maximum simultaneous WebSocket connections to a single room; further joins are refused. `0` disables the cap |
 | `DEBUG_OIDC` | `false` | Enable OIDC debug logging (dev only) |
+| `OIDC_CLOCK_SKEW_SECONDS` | `120` | Seconds of clock difference allowed when checking OIDC ID token times |
 | `SMTP_DEBUG` | `false` | `true` logs the full SMTP conversation. **Development only**, the transcript includes recipient addresses. The AUTH exchange itself is masked either way |
 | `SMTP_ALLOW_LOOPBACK` | `false` | `true` lets the admin SMTP test reach a mail server on loopback, for a local relay. Off by default so the test can't be used to probe the server itself **NEW 2.1.1** |
+| `ADMIN_EMAIL` | | With `ADMIN_PASSWORD`, creates the first admin account at boot if no admin exists. When `ADMIN_EMAIL` is set, `ADMIN_PASSWORD` is only used for this and no longer locks the instance **NEW 2.1.2** |
+| `ADMIN_PASSWORD` | | Without `ADMIN_EMAIL`: the old instance password lock. With `ADMIN_EMAIL`: the bootstrap admin password, at least 8 characters |
+| `BACKUP_KEY` | | Turns on automatic backups (every 24 hours unless changed) and encrypts the JSON backup file with AES 256 GCM using this key. The database snapshot next to it is not encrypted, see below. Keep it safe: an encrypted backup cannot be restored without it. At least 16 characters **NEW 2.1.2** |
+| (backup files) | | Each backup also writes a full database snapshot (`backup_<time>_<id>.db`, made with SQLite `VACUUM INTO`) and links the uploaded 3D assets into `backup_<time>_<id>_assets/` next to the JSON file. Restore a whole server by stopping it and putting that `.db` file and assets folder back in place. The snapshot holds every table and is not encrypted, so it gets the same file permissions as the live database. Scheduled backups run once the interval has passed since the last one, even across restarts **NEW 2.1.2** |
+| `BACKUP_ENABLED` | `true` when `BACKUP_KEY` is set | `false` keeps encryption but stops the automatic timer |
+| `BACKUP_INTERVAL_HOURS` | `24` | Hours between automatic backups when `BACKUP_KEY` is set |
+| `BACKUP_RETENTION` | `7` | Automatic backups to keep when `BACKUP_KEY` is set |
+| `LOG_FORMAT` | `json` when `NODE_ENV=production` (the Docker image), else `text` | `json` writes one JSON object per line with `ts`, `level`, `tag`, `msg` and `requestId`. Every response carries an `X-Request-Id` header, and an incoming one is reused **NEW 2.1.2** |
+| `METRICS_TOKEN` | | Bearer token for `GET /metrics` (Prometheus) and the full `GET /api/health`. Admin sessions and API keys with read permission work too **NEW 2.1.2** |
+| `CSP_STRICT_REMOTE` | `false` | Room pages may reach any http or https host by default, which live status checks and favicon checks need. Set `true` to limit images to the icon CDNs and requests to `https://cdn.jsdelivr.net` **NEW 2.1.2** |
+| `CSP_IMG_HOSTS` | (any http or https host) | Space or comma separated https origins rooms may load images from. Setting it overrides the default and `CSP_STRICT_REMOTE` for images. `https:` allows any https host **NEW 2.1.2** |
+| `CSP_CONNECT_HOSTS` | (any http or https host) | Space or comma separated https origins rooms may send requests to. Setting it overrides the default and `CSP_STRICT_REMOTE` for requests. Status checks only reach hosts in this list **NEW 2.1.2** |
+| `PROBE_ALLOW_OWN_SUBNETS` | `false` | Inside a container, server side probes and discovery refuse the container's own networks and loopback. Set `true` when the container uses host networking and your LAN is its own network. Admins can also limit probing to administrators in the dashboard **NEW 2.1.2** |
+| `WS_MAX_SOCKETS_PER_IP` | `30` | Live WebSocket connections allowed at once from one IP **NEW 2.1.2** |
+| `WS_CONNECTIONS_PER_HOUR` | `600` | New WebSocket connections per IP per hour |
+| `WS_BYTES_PER_SEC` | `8388608` | Per socket inbound byte budget |
+| `WS_STATE_BYTES_PER_SEC` | `2097152` | Per socket and per user byte budget for room state frames |
+| `REDIS_PASSWORD` | | Used only by the example compose file to protect Redis |
 | `SCENE3D_CODE_TTL_DAYS` | `90` | Age at which an orphaned portable 3D scene snapshot (`3d:<code>`) whose room no longer exists is garbage collected. `0`, `off`, `false`, `no`, `disabled` or `never` turns it off; anything unparseable falls back to 90, so a typo cannot silently stop maintenance |
 
 ### Instance settings (admin panel)
@@ -127,20 +185,23 @@ the proxy's address) and the origin used for password reset / magic link / email
 URLs.
 
 ### TheOneFile_Verse Features
-* **Current Version 2.1.1** Furthering 3d,4d(VR) and a few bug/security fixes
+* **Current Version 2.1.2** Room roles, invite links, lighter sync and a further security additions
   * See [changelog](changelog.md) for the full list of changes
 
 #### Core Collaboration
 * Realtime sync via WebSocket
 * Field level merging on the server, so two people editing at once never overwrite each other and a stale copy can never undo someone else's work **NEW 2.1.0**
 * Undo and redo only revert your own changes **NEW 2.1.0**
-* Realtime chat per room with message persistence
+* Realtime chat per room; the last 100 messages are kept in memory while the room is active and are cleared when the server restarts or a few minutes after everyone leaves
 * Typing indicators, message replies, @mentions
 * Emoji picker and sound notifications
 * Real time multi user cursor engine with smooth transitions
 * Room based sessions with optional passwords
 * Auto destruct rooms (time based or when empty) with countdown display
 * Guest access controls per room
+* Owner, editor and viewer roles per room, plus invite links with a role **NEW 2.1.2**
+* Only the changes travel on every edit, so big rooms stay fast **NEW 2.1.2**
+* The same person in two tabs works properly **NEW 2.1.2**
 * All the functions of TheOneFile_Networkening
 
 #### Enter 3D: a walkable, editable, multiplayer 3D view
@@ -240,7 +301,7 @@ URLs.
 * Email verification on signup
 * Password reset via email
 * Magic link authentication
-* Room invitation emails
+* Room invitation emails when a room owner adds a member by email (needs SMTP and `PUBLIC_URL`)
 * Customizable email templates
 * Email delivery logging
 * Multiple SMTP configurations supported
@@ -263,13 +324,13 @@ URLs.
 * **Server side edit authorization**, every room connection resolves a role (owner, admin, editor, guest, viewer) from its session token, and every mutating message is checked against it. A view only room is enforced by the server, not by the client, and the **same gate covers the HTTP write paths** so it cannot be bypassed by posting the payload directly
 * **CSRF protection** on every state changing endpoint, with cookie bound tokens (double submit) plus a same origin `Origin`/`Referer` check
 * **Subresource Integrity (SRI)** on every script the server injects into a room page, digested from the exact bytes served
-* Strict per page Content Security Policy (no external scripts, no WASM, no wildcard origins), the room CSP is what protects users from XSS in user injected content
+* Strict per page Content Security Policy (no external scripts, no WASM), the room CSP is what protects users from XSS in user injected content. By default room pages may load images from and send requests to any http or https host, which live status checks need; set `CSP_STRICT_REMOTE=true` to limit them to the icon CDNs
 * Host header poisoning protection: forwarded headers are only believed behind an explicitly trusted proxy, and an operator set `PUBLIC_URL` outranks them
 * Bounded request bodies on every route, including chunked uploads that a `Content-Length` check cannot see
 * Per room and instance wide storage quotas for uploaded 3D assets, with a grace period garbage collector
 * Per room WebSocket connection cap, idle timeout with a server advertised heartbeat, and per message type rate limiting
 * AES 256 GCM encryption for all secrets (including TOTP secrets and backup codes)
-* PBKDF2 key derivation (600,000 iterations) **Enhanced 1.7**
+* PBKDF2 key derivation (600,000 iterations), derived once per salt and cached **Enhanced 1.7**
 * Argon2id password hashing
 * TOTP two factor authentication (RFC 6238 compliant) **NEW 1.7**
 * Secure HTTP only cookies with proper autocomplete attributes
@@ -293,6 +354,11 @@ URLs.
 * Room ids, colours and recordings are shape checked on the server so they can't carry scripts **NEW 2.1.1**
 * Disabled or demoted users and old room passwords lose access immediately, including open connections **NEW 2.1.1**
 * Guest room size, guest room count, total rooms and total storage limits **NEW 2.1.1**
+* First run setup needs a one time token from the server log **NEW 2.1.2**
+* Sockets that haven't signed in can only send a tiny sign in message, and every connection has a message budget **NEW 2.1.2**
+* Room pages allow no inline scripts **NEW 2.1.2**
+* Uploaded 3D assets are only served to people who can open the room **NEW 2.1.2**
+* Read only app code in the container, and the server checks its settings at boot **NEW 2.1.2**
 * CRLF injection prevention in email headers
 * STARTTLS downgrade protection
 * File upload size limits
@@ -300,6 +366,19 @@ URLs.
 
 #### Responsive & Mobile
 * Full responsive design across all pages (landing, auth, admin dashboard)
+
+#### Room roles and sharing **NEW 2.1.2**
+* Every room has members with a role: owner, editor or viewer. The creator and admins are always owners
+* A room default role (editor or viewer) applies to everyone else, guests included
+* Invite links carry a role and expire. Make them, and manage members, from **Members and Sharing** in
+  the room menu. **Revoke All Links** kills every outstanding link
+* Viewers can watch, chat and follow along live; their edits are refused by the server
+
+#### Monitoring **NEW 2.1.2**
+* `GET /metrics` in Prometheus format: sockets, users, active rooms, send buffer backlog, Redis fanout
+  publishes and latency, the room write queue, event loop delay, HTTP request count and the time spent on
+  each room edit
+* JSON logs with a request id on every line written while handling a request
 
 #### Rate Limiting
 * Endpoint rate limiting (configurable window and max attempts)
@@ -325,21 +404,29 @@ URLs.
 * Set `REDIS_FANOUT=true` (with `REDIS_URL`) to run more than one Verse process behind a load
   balancer serving the same rooms. Room broadcasts are mirrored over Redis pub/sub, room and
   instance access tokens are shared, and the joiner's user list merges the cluster roster
+* Edits made at the same time on different servers are merged field by field, and every server saves
+  the merged result, so nobody's change gets wiped out by another server's copy **NEW 2.1.2**
 * Auto destruct is cluster aware: a room is never deleted because one replica happens to be empty,
   and an unknown presence count is treated as "do not delete"
-* `GET /api/health` reports `cluster: { redisConnected, fanout, instanceId }` so you can tell one
-  replica from another
+* `GET /api/health` reports `cluster: { redisConnected, fanout, instanceId }` to an operator (admin
+  session, API key or `METRICS_TOKEN`) so you can tell one replica from another. Anonymous callers
+  only get `{ "status" }`
 * Leave it off for a single process deployment, everything is a hard no op and behaviour is
   identical to before
 
 #### Backup & Recovery
+* Set `BACKUP_KEY` and daily encrypted backups are on with no further setup
 * Manual and automatic backups
 * Configurable backup intervals
 * Backup retention policies
-* One click restore
+* One click restore. Restore reads the file in pieces, so even very large backups come back without
+  loading everything into memory **NEW 2.1.2**
+* Backups write rooms a bit at a time and take the database snapshot on their own thread, so the
+  server keeps answering while they run **NEW 2.1.2**
+* Each restored room keeps its default role, view only lock and members **NEW 2.1.2**
 
 ## How It Works
-1. Server fetches the latest TheOneFile Networkening HTML from GitHub on startup or upload your own custom template.
+1. Server fetches the latest TheOneFile Networkening HTML from GitHub on startup or upload your own custom template. Either one is kept in the data folder, and the server uses whichever is newer, that or the one built into the image.
 2. When users create or join rooms, the HTML is served with collaboration scripts injected.
 3. All edits sync in realtime via WebSocket.
 4. Data can be saved in the room and can be export into a fully editable and portable version of The One File.

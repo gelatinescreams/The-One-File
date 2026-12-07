@@ -91,16 +91,13 @@ Content-Type: application/json
 }
 ```
 
-### Delete Room (Creator Only)
+### Delete Room (Owner or Admin)
 
 ```
 DELETE /api/room/{roomId}
-Content-Type: application/json
-
-{
-  "creatorId": "creator uuid"
-}
 ```
+
+Needs the signed in session of the room's owner or an admin. Anyone still connected to the room is disconnected.
 
 **Response**
 ```json
@@ -311,14 +308,21 @@ for `.glb` models. The same access and write gate as the scene3d PUT applies.
 | **`413`** | `{"error": "..."}` from the quota gate | the room's `maxAssetsPerRoomMB` or the instance's `maxAssetsTotalGB` would be exceeded. Checked **before** hashing and before anything touches the disk. Blobs are content-addressed and deduped, so a re-upload the room does not yet reference is deliberately counted, over-counting is the safe direction. `0` on either setting means unlimited |
 | `403` / `401` / `429` | | as for the scene3d PUT |
 
-**Fetch an Asset**
+**Fetch an Asset** (changed in 2.1.2)
 ```
-GET /api/asset/{sha256}
+GET /api/asset/{sha256}?room={roomId}
 ```
 
-The 256-bit content hash is the capability, so this needs no room context. Responds with the stored
-bytes, the stored `Content-Type`, `Cache-Control: public, max-age=31536000, immutable` and
-`X-Content-Type-Options: nosniff`. `404` when unknown or when 3D is disabled.
+The hash alone is no longer enough. The request must name a room that references the asset, either
+with the `room` query parameter (the 3D client always sends it) or through a `Referer` of
+`/s/{roomId}`, and the caller must pass the same access checks as the room itself: the room password
+cookie for password rooms and a signed in session for rooms that do not allow guests.
+
+| Status | Meaning |
+|---|---|
+| `200` | the bytes, the stored `Content-Type`, `Cache-Control: private, max-age=86400`, `Vary: Cookie` and `X-Content-Type-Options: nosniff` |
+| `404` | unknown hash, no room given, the room does not reference this asset, or 3D is disabled |
+| `403` / `401` | the room password cookie is missing, or the room needs a signed in account |
 
 ### Health
 
@@ -326,7 +330,11 @@ bytes, the stored `Content-Type`, `Cache-Control: public, max-age=31536000, immu
 GET /api/health
 ```
 
-**Response**
+Without credentials the answer is only `{"status": "ok"}` (or `degraded` with HTTP `503`). The full
+body below needs an admin session, an API key with `read` permission, or
+`Authorization: Bearer <METRICS_TOKEN>`. It also carries `schemaVersion`, the database schema version.
+
+**Response with operator credentials**
 ```json
 {
   "status": "ok",
@@ -346,6 +354,63 @@ GET /api/health
 from another when a room's roster or auto-destruct behaviour looks wrong: whether this process is
 actually talking to Redis, whether cross-instance fan-out is enabled, and which instance answered.
 `REDIS_URL`, credentials and key contents are deliberately never exposed.
+
+### Metrics
+
+```
+GET /metrics
+Authorization: Bearer <METRICS_TOKEN>
+```
+
+Prometheus text format. Accepts the `METRICS_TOKEN` bearer token, an admin session or an API key with
+`read` permission, and answers `401` otherwise. Series include `verse_ws_sockets`, `verse_ws_users`,
+`verse_rooms_active`, `verse_rooms_total`, `verse_ws_buffered_bytes_total` and
+`verse_ws_buffered_bytes_max` (bytes waiting in socket send buffers, the local fanout lag),
+`verse_fanout_published_total`, `verse_fanout_failed_total`, `verse_fanout_in_flight`,
+`verse_fanout_publish_latency_ms`, `verse_room_write_queue` (debounced room writes not yet on disk),
+`verse_redis_connected` and process memory.
+
+### First Run Setup
+
+```
+POST /api/setup
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "...", "setupToken": "<token from the server log>" }
+```
+
+Only works while no admin exists. At startup the server prints a one time setup token to its log
+(`[Setup] SETUP TOKEN: ...`). A request without the right token gets `403`. The token changes on
+every restart until setup is done. Setting `ADMIN_EMAIL` and `ADMIN_PASSWORD` creates the admin at
+boot instead, and the setup page never appears. A normal sign up never becomes admin on its own any
+more, even when it is the first account.
+
+### Room Members, Default Role and Invites (new in 2.1.2)
+
+Every room has a default role, `editor` or `viewer`, for anyone who is not the creator, an admin or a
+listed member. Guests with the `editor` default appear as role `guest` and can edit; with `viewer`
+they appear as `viewer` and cannot. Members can be `owner`, `editor` or `viewer`. A member owner
+manages members just like the creator. Every write over the WebSocket (`state`, 3D `furnOp`) and
+every REST mutation (`PUT /scene3d`, `POST /asset`, `PUT /view-only`, the member routes) checks the
+role.
+
+All routes below need the room creator, a member owner or an admin, except `invite/accept`. Mutating
+calls need the CSRF token.
+
+| Method and path | Body | Result |
+|---|---|---|
+| `GET /api/room/{id}/members` | | `{ defaultRole, owner, members: [{ userId, email, displayName, role }] }` |
+| `PUT /api/room/{id}/members` | `{ "email" or "userId", "role" }` | adds or changes a member; the account must exist |
+| `DELETE /api/room/{id}/members/{userId}` | | `{ removed }` |
+| `PUT /api/room/{id}/default-role` | `{ "role": "editor" or "viewer" }` | live sockets get new `permissions` at once |
+| `POST /api/room/{id}/invites` | `{ "role": "editor" or "viewer", "hours": 168 }` | `{ token, url, role, expiresInHours }`, at most 720 hours |
+| `DELETE /api/room/{id}/invites` | | revokes every invite link of the room |
+| `POST /api/room/{id}/invite/accept` | `{ "token" }` | signed in: becomes a member with that role (never lowers an existing role); guest: an HttpOnly cookie carries the role for this room |
+
+Invite links look like `/s/{roomId}?invite={token}`. The token is HMAC signed with a server key kept in
+the database and is bound to the room, the role and an expiry. The room page accepts it on load and
+then removes it from the address bar. An invite never skips the room password or the sign in
+requirement.
 
 ### Get Theme Settings
 
@@ -547,7 +612,7 @@ GET /api/admin/backups
   "backups": [
     {
       "id": "backup uuid",
-      "filename": "backup_2024-01-15T10-30-00.json",
+      "filename": "backup_2024-01-15T1030_1a2b3c4d.json",
       "createdAt": "2024-01-15T10:30:00.000Z",
       "sizeBytes": 15234,
       "roomCount": 5,
@@ -568,7 +633,7 @@ POST /api/admin/backups
   "success": true,
   "backup": {
     "id": "backup uuid",
-    "filename": "backup_2024-01-15T10-30-00.json",
+    "filename": "backup_2024-01-15T1030_1a2b3c4d.json",
     "sizeBytes": 15234,
     "roomCount": 5
   }
@@ -586,6 +651,8 @@ Returns the backup file as JSON download.
 ```
 POST /api/admin/backups/{backupId}/restore
 ```
+
+Restore only adds rooms that are not on the server already. Existing rooms are left as they are. Each restored room keeps its default role, view only setting and members whose accounts still exist.
 
 **Response**
 ```json
@@ -869,6 +936,20 @@ ws://localhost:10101/ws/{roomId}
 
 ### Message Types
 
+**Authentication happens at the upgrade.** When a WebSocket token is required (the default), get one from
+`POST /api/room/{roomId}/ws-token` and offer it as a subprotocol: `new WebSocket(url, ["tof.v1", "tok." + wsToken])`.
+The server checks and consumes the token before the upgrade and answers `401` without opening a socket when it
+is missing or invalid. A socket opened this way is already authenticated; sending `{"type":"auth","token":"..."}`
+afterwards just returns `auth-ok`.
+
+**Before authentication** a socket may send only `{"type":"auth","token":"..."}`. Any other frame, any
+frame over 4 KB, or more than 4 frames before authenticating closes the socket with code `4001`,
+without the server parsing the frame. After authentication every socket has a frame budget (200
+burst, 100 per second) and a byte budget (`WS_BYTES_PER_SEC`, default 8 MB per second) checked before
+parsing; over budget frames get `{"type":"rate-limited","messageType":"frame"}`. `state` frames also
+have their own byte budget per socket and per signed in user (`WS_STATE_BYTES_PER_SEC`, default 2 MB
+per second) on top of the count limit.
+
 **Join Room**
 ```json
 {
@@ -877,9 +958,19 @@ ws://localhost:10101/ws/{roomId}
     "id": "user uuid",
     "name": "Connor MacLeod",
     "color": "#e63946"
-  }
+  },
+  "delta": 1
 }
 ```
+
+`delta: 1` asks for `state-delta` frames (see below). Clients that leave it out keep getting full
+`state` frames. The `user.id` must match the identity the server already knows: the ws token user,
+the signed in session, or on the tokenless path an id the server assigned at upgrade. When it does
+not match on the session or tokenless path the server uses its own id and first sends
+`{"type":"identity","userId":"..."}`, which the client must adopt.
+
+The same user may be connected from several tabs. Each tab gets `initial-state` and `chat-history`
+on its first join, and the `leave` is only broadcast when the last tab of that user closes.
 
 **Leave Room**
 ```json
@@ -942,9 +1033,28 @@ ws://localhost:10101/ws/{roomId}
 ```json
 {
   "type": "initial-state",
-  "state": {...}
+  "state": {...},
+  "seq": 41
 }
 ```
+
+**State Delta** (new in 2.1.2, only for clients that joined with `delta: 1`)
+```json
+{
+  "type": "state-delta",
+  "base": 41,
+  "seq": 42,
+  "ops": [ { "p": ["nodeData", "n5", "label"], "v": "Core switch" }, { "p": ["nodeData", "n9"], "d": 1 } ]
+}
+```
+
+Apply the ops, in order, to the state you hold for `base`; the result is the state for `seq`. `p` is a
+path of object keys and array indexes, `v` sets the value and `d: 1` deletes it. If `base` is not the
+`seq` you hold, send `{"type":"resync"}` and the server answers with a full
+`{"type":"state","state":...,"seq":...}`. The sender of a change gets the same frame with
+`"echo": true` so it can keep its copy current without reapplying it. When the delta would be more
+than half the size of the full state the server sends a full `state` frame (with `seq`) instead.
+Full `state` frames keep their old shape plus `seq`, so older clients are unaffected.
 
 **User List**
 ```json
@@ -986,7 +1096,7 @@ per join.
 
 | Field | Meaning |
 |---|---|
-| `role` | `owner` \| `admin` \| `editor` \| `guest` \| `viewer`. Resolved server-side from the ws-session token, or, on the **tokenless** path, from the HTTP user session cookie presented at upgrade, and **pinned for the session**: an ownership change mid-session needs a reconnect |
+| `role` | `owner` \| `admin` \| `editor` \| `guest` \| `viewer`. Resolved on the server from the ws session token, or, on the **tokenless** path, from the HTTP user session cookie presented at upgrade, and refreshed when a member's role or the room default role changes (2.1.2). Members, the room default role and invite links decide between `editor` and `viewer` |
 | `canWrite` | whether this connection may send mutating frames. `viewOnly` is re-resolved at apply time (5 s memo), so this can change without a reconnect |
 | `viewOnly` | whether the **room** is locked, independent of this connection's role. `canWrite: false` with `viewOnly: false` means "you personally may not write"; the owner sees `canWrite: true` with `viewOnly: true` |
 | `pingIntervalMs` | see below |
@@ -1028,6 +1138,7 @@ is answered with `pong` and is exempt from the join gate.
 | `forbidden` | a mutating frame (`state`, or a 3D `furnOp` riding the `cursor` channel) from a connection whose role may not write, or in a view-only room | Sent **to the sender only**. Nothing is broadcast and nothing is persisted. `messageType` echoes the rejected frame's type. Because the client's state poll retries continuously, the browser client folds these into one keyed persistent warning bar rather than stacking toasts |
 | `join-required` | any message type other than `join` or `ping` from a socket that has not joined | |
 | `rate-limited` | a `furnOp` dropped by its own token bucket (60 burst / 30 refill, separate from the 15/s `cursor` bucket) | Carries `channel: "furnOp"`, `retryAfterMs`, and `op`, the exact dropped op, **omitted when it serializes past 1 KB**. Generic non-`furnOp` throttling instead sends the older `{"type":"rate-limited","messageType":"..."}` frame |
+| `room-too-large` | a guest state over `maxGuestRoomSizeMB` that grows the room or replaces it without `changed` keys | |
 | `room-full` | the room is at `MAX_ROOM_CONNECTIONS` (default 64, `0` disables) | Sent immediately before the socket is closed with code **`4008`**. A client must **not** treat 4008 as a transient disconnect and burn its reconnect budget on it, surface a manual reconnect instead |
 
 Non-`state` frames are capped at **1024 bytes** on the wire; anything larger is dropped silently,

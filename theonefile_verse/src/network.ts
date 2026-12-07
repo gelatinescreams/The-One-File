@@ -1,3 +1,6 @@
+import { existsSync } from "fs";
+import { networkInterfaces } from "os";
+import { envBool } from "./env";
 const IPV4_RE = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 const HOSTNAME_RE = /^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/;
 const CIDR_RE = /^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\/(\d{1,2})$/;
@@ -270,18 +273,58 @@ export function isRFC1918(ip: string): boolean {
   if (a === 10) return true;
   if (a === 172 && b >= 16 && b <= 31) return true;
   if (a === 192 && b === 168) return true;
-  if (a === 127) return true;
-  if (a === 169 && b === 254) return true;
+  return false;
+}
+
+interface IpRange { start: number; end: number; host?: boolean }
+
+const FIXED_BLOCKED_RANGES: IpRange[] = [
+  { start: 0x00000000, end: 0x00ffffff },
+  { start: 0x7f000000, end: 0x7fffffff },
+  { start: 0xa9fe0000, end: 0xa9feffff },
+  { start: 0xffffffff, end: 0xffffffff }
+];
+
+function inContainer(): boolean {
+  try { return existsSync("/.dockerenv") || existsSync("/run/.containerenv"); } catch { return false; }
+}
+
+let ownRangesCache: { at: number; ranges: IpRange[] } | null = null;
+
+export function ownBlockedRanges(now = Date.now()): IpRange[] {
+  if (ownRangesCache && now - ownRangesCache.at < 60000) return ownRangesCache.ranges;
+  const wholeSubnets = inContainer() && !envBool(process.env, "PROBE_ALLOW_OWN_SUBNETS", false);
+  const ranges: IpRange[] = [];
+  try {
+    const ifaces = networkInterfaces();
+    for (const list of Object.values(ifaces)) {
+      for (const a of list || []) {
+        if (a.family !== "IPv4" || a.internal || !validateIPv4(a.address)) continue;
+        const ip = ipToInt(a.address);
+        if (!wholeSubnets || !validateIPv4(a.netmask)) { ranges.push({ start: ip, end: ip, host: true }); continue; }
+        const mask = ipToInt(a.netmask);
+        const net = (ip & mask) >>> 0;
+        ranges.push({ start: net, end: (net | (~mask >>> 0)) >>> 0 });
+      }
+    }
+  } catch {  }
+  ownRangesCache = { at: now, ranges };
+  return ranges;
+}
+
+function rangeBlocked(start: number, end: number, ignoreHosts = false): boolean {
+  for (const r of FIXED_BLOCKED_RANGES) if (start <= r.end && end >= r.start) return true;
+  for (const r of ownBlockedRanges()) {
+    if (ignoreHosts && r.host) continue;
+    if (start <= r.end && end >= r.start) return true;
+  }
   return false;
 }
 
 export function isBlockedIPv4(ip: string): boolean {
-  const parts = ip.split(".").map(Number);
-  if (parts[0] === 0) return true;
-  if (parts[0] === 127) return true;
-  if (parts[0] === 169 && parts[1] === 254) return true;
-  if (parts.every(p => p === 255)) return true;
-  return false;
+  if (!validateIPv4(ip)) return true;
+  const n = ipToInt(ip);
+  return rangeBlocked(n, n);
 }
 
 export function isBlockedProbeTarget(target: string): boolean {
@@ -352,6 +395,9 @@ export function validateCIDR(cidr: string, allowPublic: boolean, maxPrefix: numb
   const mask = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
   const network = (ipInt & mask) >>> 0;
   const broadcast = (network | ~mask) >>> 0;
+  if (rangeBlocked(network, broadcast, true)) {
+    return { valid: false, error: "Range includes loopback, link local or this server's own network" };
+  }
   const count = broadcast - network + 1;
 
   return {
@@ -360,6 +406,61 @@ export function validateCIDR(cidr: string, allowPublic: boolean, maxPrefix: numb
     lastIP: intToIp(broadcast),
     count,
   };
+}
+
+const LIVENESS_PORTS = [22, 53, 80, 443, 445, 3389, 8080];
+
+async function runCommand(cmd: string[], timeoutMs: number): Promise<{ code: number | null; stdout: string }> {
+  let proc: ReturnType<typeof Bun.spawn> | null = null;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  try {
+    proc = Bun.spawn(cmd, { stdout: "pipe", stderr: "ignore" });
+    const p = proc;
+    const out = new Response(p.stdout as ReadableStream).text();
+    const code = await Promise.race([
+      p.exited,
+      new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); }),
+    ]);
+    if (code === null) {
+      try { p.kill(); } catch {  }
+      return { code: null, stdout: "" };
+    }
+    return { code, stdout: await out };
+  } catch {
+    if (proc) { try { proc.kill(); } catch {  } }
+    return { code: null, stdout: "" };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function tcpConnect(hostname: string, port: number, timeoutMs: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    let done = false;
+    let sock: any = null;
+    const finish = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (sock) { try { sock.terminate ? sock.terminate() : sock.end(); } catch {  } }
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    Bun.connect({
+      hostname,
+      port,
+      socket: {
+        data() {},
+        open(s) { sock = s; finish(true); },
+        error() { finish(false); },
+        close() { finish(false); },
+        connectError() { finish(false); },
+      },
+    }).then((s) => {
+      sock = s;
+      if (done) { try { (s as any).terminate ? (s as any).terminate() : s.end(); } catch {  } }
+    }).catch(() => finish(false));
+  });
 }
 
 async function probeICMP(target: string, timeoutMs: number): Promise<ProbeResult> {
@@ -387,26 +488,11 @@ async function probeICMP(target: string, timeoutMs: number): Promise<ProbeResult
 
 async function probeTCP(target: string, port: number, timeoutMs: number): Promise<ProbeResult> {
   const start = performance.now();
-  try {
-    const socket = await Promise.race([
-      Bun.connect({
-        hostname: target,
-        port,
-        socket: {
-          data() {},
-          open(socket) { socket.end(); },
-          error() {},
-          close() {},
-        },
-      }),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-    ]);
-    const elapsed = Math.round(performance.now() - start);
-    const service = PORT_SERVICE_MAP[port] || "";
-    return { type: "tcp", port, status: "online", responseTime: elapsed, detail: service || undefined };
-  } catch {
-    return { type: "tcp", port, status: "offline", responseTime: null };
-  }
+  const ok = await tcpConnect(target, port, timeoutMs);
+  if (!ok) return { type: "tcp", port, status: "offline", responseTime: null };
+  const elapsed = Math.round(performance.now() - start);
+  const service = PORT_SERVICE_MAP[port] || "";
+  return { type: "tcp", port, status: "online", responseTime: elapsed, detail: service || undefined };
 }
 
 async function probeHTTP(target: string, config: ProbeConfig, timeoutMs: number): Promise<ProbeResult> {
@@ -436,16 +522,10 @@ async function probeDNS(target: string, timeoutMs: number): Promise<ProbeResult>
   const start = performance.now();
   try {
     if (validateIPv4(target)) {
-      const proc = Bun.spawn(["nslookup", target], {
-        stdout: "pipe",
-        stderr: "ignore",
-      });
-      const raceResult = await Promise.race([
-        proc.exited,
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-      ]);
+      const run = await runCommand(["nslookup", target], timeoutMs);
+      const raceResult = run.code;
       const elapsed = Math.round(performance.now() - start);
-      const output = await new Response(proc.stdout).text();
+      const output = run.stdout;
       const nameMatch = /name\s*=\s*(\S+)/i.exec(output);
       const hostname = nameMatch ? nameMatch[1].replace(/\.$/, "") : "";
       return { type: "dns", status: raceResult === 0 ? "online" : "offline", responseTime: elapsed, detail: hostname || undefined };
@@ -569,55 +649,23 @@ function getServicesForPorts(ports: number[]): Record<number, string> {
 }
 
 async function reverseDNS(ip: string, timeoutMs: number): Promise<string> {
-  try {
-    const proc = Bun.spawn(["nslookup", ip], { stdout: "pipe", stderr: "ignore" });
-    const raceResult = await Promise.race([
-      proc.exited,
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-    ]);
-    if (raceResult !== 0) return "";
-    const output = await new Response(proc.stdout).text();
-    const nameMatch = /name\s*=\s*(\S+)/i.exec(output);
-    return nameMatch ? nameMatch[1].replace(/\.$/, "") : "";
-  } catch {
-    return "";
-  }
+  const run = await runCommand(["nslookup", ip], timeoutMs);
+  if (run.code !== 0) return "";
+  const nameMatch = /name\s*=\s*(\S+)/i.exec(run.stdout);
+  return nameMatch ? nameMatch[1].replace(/\.$/, "") : "";
 }
 
 async function resolveNetBIOS(ip: string, timeoutMs: number): Promise<string> {
-  try {
-    const proc = Bun.spawn(["nmblookup", "-A", ip], { stdout: "pipe", stderr: "ignore" });
-    const raceResult = await Promise.race([
-      proc.exited,
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-    ]);
-    if (raceResult !== 0) {
-      const output = await new Response(proc.stdout).text();
-      const nameMatch = /(\S+)\s+<00>\s+-\s+/i.exec(output);
-      if (nameMatch) return nameMatch[1];
-    }
-    const output = await new Response(proc.stdout).text();
-    const nameMatch = /(\S+)\s+<00>\s+-\s+/i.exec(output);
-    return nameMatch ? nameMatch[1] : "";
-  } catch {
-    return "";
-  }
+  const run = await runCommand(["nmblookup", "-A", ip], timeoutMs);
+  const nameMatch = /(\S+)\s+<00>\s+-\s+/i.exec(run.stdout);
+  return nameMatch ? nameMatch[1] : "";
 }
 
 async function resolveMDNS(ip: string, timeoutMs: number): Promise<string> {
-  try {
-    const proc = Bun.spawn(["avahi-resolve", "-a", ip], { stdout: "pipe", stderr: "ignore" });
-    const raceResult = await Promise.race([
-      proc.exited,
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-    ]);
-    if (raceResult !== 0) return "";
-    const output = await new Response(proc.stdout).text();
-    const parts = output.trim().split(/\s+/);
-    return parts.length >= 2 ? parts[1] : "";
-  } catch {
-    return "";
-  }
+  const run = await runCommand(["avahi-resolve", "-a", ip], timeoutMs);
+  if (run.code !== 0) return "";
+  const parts = run.stdout.trim().split(/\s+/);
+  return parts.length >= 2 ? parts[1] : "";
 }
 
 async function resolveHTTPServer(ip: string, timeoutMs: number): Promise<string> {
@@ -702,16 +750,9 @@ async function fingerprintDNS(ip: string, openPorts: number[], timeoutMs: number
 async function resolveSNMP(ip: string, community: string, timeoutMs: number): Promise<{ sysName: string; sysDescr: string }> {
   const timeoutSec = Math.max(1, Math.ceil(timeoutMs / 1000));
   try {
-    const proc = Bun.spawn(
-      ["snmpget", "-v2c", "-c", community, "-t", String(timeoutSec), "-r", "0", ip, "1.3.6.1.2.1.1.5.0", "1.3.6.1.2.1.1.1.0"],
-      { stdout: "pipe", stderr: "ignore" },
-    );
-    const raceResult = await Promise.race([
-      proc.exited,
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
-    ]);
-    if (raceResult !== 0) return { sysName: "", sysDescr: "" };
-    const output = await new Response(proc.stdout).text();
+    const run = await runCommand(["snmpget", "-v2c", "-c", community, "-t", String(timeoutSec), "-r", "0", ip, "1.3.6.1.2.1.1.5.0", "1.3.6.1.2.1.1.1.0"], timeoutMs);
+    if (run.code !== 0) return { sysName: "", sysDescr: "" };
+    const output = run.stdout;
     const lines = output.split("\n");
     let sysName = "";
     let sysDescr = "";
@@ -789,8 +830,14 @@ export async function startDiscovery(
         const pingResults = await Promise.all(
           batch.map(async (entry) => {
             if (handle.cancelled) return null;
-            const result = await probeICMP(entry.ip, 1500);
-            return result.status === "online" ? entry : null;
+            if (isBlockedIPv4(entry.ip)) return null;
+            if (options.icmp) {
+              const result = await probeICMP(entry.ip, 1500);
+              return result.status === "online" ? entry : null;
+            }
+            if (!options.tcp) return null;
+            const hits = await Promise.all(LIVENESS_PORTS.map(port => tcpConnect(entry.ip, port, 800)));
+            return hits.some(Boolean) ? entry : null;
           }),
         );
 
@@ -882,6 +929,9 @@ export async function startDiscovery(
       }
 
       onComplete(found);
+    } catch (e: any) {
+      console.error("[Discovery] scan failed:", e?.message || e);
+      try { onComplete(found); } catch {  }
     } finally {
       activeDiscoveries.delete(taskId);
     }
@@ -898,7 +948,7 @@ export function cancelDiscovery(taskId: string): boolean {
   return true;
 }
 
-export function hasActiveDiscovery(roomId: string): boolean {
+export function hasActiveDiscovery(_roomId: string): boolean {
   for (const [, handle] of activeDiscoveries) {
     if (!handle.cancelled) return true;
   }
@@ -1050,6 +1100,9 @@ export async function startDeepScan(
 
       onUpdate(discoveredPorts, discoveredServices, null);
       onComplete();
+    } catch (e: any) {
+      console.error("[DeepScan] scan failed:", e?.message || e);
+      try { onComplete(); } catch {  }
     } finally {
       activeDeepScans.delete(scanId);
     }

@@ -1,3 +1,4 @@
+import { envBool } from "../env";
 import * as oidc from "../oidc";
 import * as db from "../database";
 import * as mailer from "../mailer";
@@ -10,7 +11,7 @@ const SMTP_HOST_BLOCKED_ERROR = "SMTP host is not allowed for a test: it does no
 
 export async function smtpTestHostAllowed(host: unknown): Promise<boolean> {
   if (typeof host !== "string" || !host.trim()) return false;
-  return await hostAvoidsLoopbackAndMetadata(host.trim(), process.env.SMTP_ALLOW_LOOPBACK === "true");
+  return await hostAvoidsLoopbackAndMetadata(host.trim(), envBool(process.env, "SMTP_ALLOW_LOOPBACK", false));
 }
 
 export async function handle(req: Request, path: string, url: URL, corsHeaders: Record<string, string>): Promise<Response | null> {

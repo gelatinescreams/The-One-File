@@ -1,14 +1,17 @@
-import { existsSync, mkdirSync } from "fs";
+import { existsSync, mkdirSync, readdirSync, linkSync, copyFileSync, rmSync } from "fs";
 import { unlink } from "fs/promises";
+import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "crypto";
 import { join } from "path";
 import { parseFragment } from "parse5";
 import * as db from "./database";
 import * as redis from "./redis";
 import * as auth from "./auth";
-import { DATA_DIR, ROOMS_DIR, getSettings, updateSettings, getMaxRoomSizeBytes, getMaxTotalRoomStorageBytes, isValidUUID, REDIS_FANOUT, MAX_UPDATE_INTERVAL_HOURS, type InstanceSettings } from "./config";
+import { ENV_BACKUP_KEY, DATA_DIR, ROOMS_DIR, getSettings, getMaxRoomSizeBytes, getMaxTotalRoomStorageBytes, isValidUUID, REDIS_FANOUT, MAX_UPDATE_INTERVAL_HOURS } from "./config";
 import { sanitizeScene3d, SCENE3D_CODE_TTL_DAYS } from "./scene3d";
 import { hostResolvesPublic } from "./net-guard";
 import { enforceTopologyShape } from "./topology-shape";
+import { streamBackupFile } from "./backup-stream";
+import { withoutSecretSettings } from "./security";
 
 if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
 if (!existsSync(ROOMS_DIR)) mkdirSync(ROOMS_DIR, { recursive: true });
@@ -23,6 +26,7 @@ export interface Room {
   topology: any;
   ownerUserId: string | null;
   allowGuests: boolean;
+  defaultRole?: 'editor' | 'viewer';
 }
 
 export interface RoomMeta {
@@ -62,15 +66,35 @@ export function saveRoom(room: Room): void {
   } else {
     db.createRoom(room);
   }
-  if (redis.isRedisConnected() && room.topology) {
-    redis.setRoomStateCache(room.id, room.topology, 3600);
-  }
 }
 
 
 export const ROOM_SAVE_DEBOUNCE_MS = 500;
+export const ROOM_SAVE_MAX_WAIT_MS = 5000;
 
-interface PendingWrite { json: string; topology: any; lastActivity: string; timer: Timer }
+interface PendingWrite { json: string; topology: any; lastActivity: string; timer: Timer; firstAt: number }
+
+export interface RoomDoc { seq: number; doc: any }
+const roomDocs = new Map<string, RoomDoc>();
+let roomDocSeq = 0;
+
+export function getRoomDoc(roomId: string): RoomDoc | null {
+  return roomDocs.get(roomId) || null;
+}
+
+export function setRoomDoc(roomId: string, doc: any): number {
+  const seq = ++roomDocSeq;
+  roomDocs.set(roomId, { seq, doc });
+  return seq;
+}
+
+export function dropRoomDoc(roomId: string): void {
+  roomDocs.delete(roomId);
+}
+
+export function pendingRoomWriteCount(): number {
+  return pendingRoomWrites.size;
+}
 
 const lastPersistedHash = new Map<string, string>();
 const pendingRoomWrites = new Map<string, PendingWrite>();
@@ -92,9 +116,6 @@ function commitRoomWrite(roomId: string): void {
   clearTimeout(pending.timer);
   try {
     db.updateRoomTopologyJson(roomId, pending.lastActivity, pending.json);
-    if (redis.isRedisConnected() && pending.topology) {
-      redis.setRoomStateCache(roomId, pending.topology, 3600);
-    }
   } catch (e: any) {
     lastPersistedHash.delete(roomId);
     console.error('[Room] persist failed:', e?.message);
@@ -146,9 +167,12 @@ export function persistTopology(roomId: string, topology: any, json: string, las
   if (previous !== undefined && roomStorageCache.at) roomStorageCache.bytes += json.length - previous;
   const existing = pendingRoomWrites.get(roomId);
   if (existing) clearTimeout(existing.timer);
-  const timer = setTimeout(() => commitRoomWrite(roomId), ROOM_SAVE_DEBOUNCE_MS);
+  const now = Date.now();
+  const firstAt = existing ? existing.firstAt : now;
+  const delay = Math.max(0, Math.min(ROOM_SAVE_DEBOUNCE_MS, firstAt + ROOM_SAVE_MAX_WAIT_MS - now));
+  const timer = setTimeout(() => commitRoomWrite(roomId), delay);
   if (typeof (timer as any).unref === 'function') (timer as any).unref();
-  pendingRoomWrites.set(roomId, { json, topology, lastActivity, timer });
+  pendingRoomWrites.set(roomId, { json, topology, lastActivity, timer, firstAt });
   return true;
 }
 
@@ -178,9 +202,11 @@ export function clearTopologyCache(roomId?: string): void {
     pendingRoomWrites.delete(roomId);
     lastPersistedHash.delete(roomId);
     knownRoomBytes.delete(roomId);
+    roomDocs.delete(roomId);
   } else {
     for (const p of pendingRoomWrites.values()) clearTimeout(p.timer);
     pendingRoomWrites.clear();
+    roomDocs.clear();
     lastPersistedHash.clear();
     knownRoomBytes.clear();
   }
@@ -210,6 +236,10 @@ export function setRoomViewOnly(roomId: string, viewOnly: boolean): void {
 export function deleteRoomData(id: string): boolean {
   const result = db.deleteRoom(id);
   if (result) {
+    const open = roomConnections.get(id);
+    if (open) {
+      for (const ws of [...open]) { try { ws.close(4004, 'Room deleted'); } catch {  } }
+    }
     clearTopologyCache(id);
     viewOnlyCache.delete(id);
     const meta = roomMeta.get(id);
@@ -221,6 +251,8 @@ export function deleteRoomData(id: string): boolean {
     roomMeta.delete(id);
     roomUsedNames.delete(id);
     roomChatHistory.delete(id);
+    lastDestructReset.delete(id);
+    try { db.deleteSetting(`room:viewOnly:${id}`); db.deleteSetting(`room:inviteEpoch:${id}`); } catch {  }
     if (redis.isRedisConnected()) {
       redis.deleteRoomStateCache(id);
     }
@@ -363,6 +395,7 @@ export function scheduleIdleCleanup(roomId: string, delayMs: number = ROOM_IDLE_
     roomUsedNames.delete(roomId);
     roomChatHistory.delete(roomId);
     commitRoomWrite(roomId);
+    roomDocs.delete(roomId);
     lastPersistedHash.delete(roomId);
     viewOnlyCache.delete(roomId);
     if (current && !current.destructTimer && !current.emptyDestructTimer) roomMeta.delete(roomId);
@@ -376,7 +409,15 @@ export function cancelIdleCleanup(roomId: string): void {
   if (meta?.idleCleanupTimer) { clearTimeout(meta.idleCleanupTimer); meta.idleCleanupTimer = undefined; }
 }
 
+const lastDestructReset: Map<string, number> = new Map();
+const DESTRUCT_RESET_MIN_MS = 1000;
+
 export function resetDestructionTimer(roomId: string): void {
+  const now = Date.now();
+  const last = lastDestructReset.get(roomId) || 0;
+  if (now - last < DESTRUCT_RESET_MIN_MS) return;
+  lastDestructReset.set(roomId, now);
+  if (lastDestructReset.size > 10000) lastDestructReset.clear();
   const room = loadRoom(roomId);
   if (room && room.destruct.mode === "time") {
     scheduleDestruction(roomId, room.destruct.value);
@@ -384,7 +425,22 @@ export function resetDestructionTimer(roomId: string): void {
 }
 
 export let theOneFileHtml = "";
-const theOneFilePath = join(process.cwd(), "public", "theonefile.html");
+const bundledTheOneFilePath = join(process.cwd(), "public", "theonefile.html");
+const theOneFilePath = join(DATA_DIR, "app", "theonefile.html");
+
+async function readNewestTheOneFile(): Promise<string> {
+  const read = async (p: string) => { try { const f = Bun.file(p); return (await f.exists()) ? await f.text() : ""; } catch { return ""; } };
+  const bundled = await read(bundledTheOneFilePath);
+  const stored = await read(theOneFilePath);
+  if (!stored) return bundled;
+  if (!bundled) return stored;
+  return isNewerVersion(extractVersionFromHtml(bundled), extractVersionFromHtml(stored)) ? bundled : stored;
+}
+
+async function writeStoredTheOneFile(html: string): Promise<void> {
+  mkdirSync(join(DATA_DIR, "app"), { recursive: true });
+  await Bun.write(theOneFilePath, html);
+}
 
 export function extractThemePresets(): Array<{key: string, label: string}> {
   if (!theOneFileHtml) return [];
@@ -448,12 +504,24 @@ export async function computeSha256Hash(content: string): Promise<string> {
   return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+const GITHUB_FETCH_TIMEOUT_MS = 30000;
+const GITHUB_FETCH_MAX_BYTES = 12 * 1024 * 1024;
+
 export async function fetchLatestFromGitHub(repin: boolean = false): Promise<boolean> {
   try {
     console.log("[Update] Fetching from GitHub...");
-    const res = await fetch(GITHUB_RAW_URL);
+    const res = await fetch(GITHUB_RAW_URL, { signal: AbortSignal.timeout(GITHUB_FETCH_TIMEOUT_MS) });
     if (!res.ok) return false;
     const html = await res.text();
+    if (html.length > GITHUB_FETCH_MAX_BYTES) {
+      console.error("[Update] Download rejected: file is too large");
+      return false;
+    }
+    const check = validateTheOneFileHtml(html);
+    if (!check.valid) {
+      console.error(`[Update] Download rejected: ${check.error || "not a valid TheOneFile HTML"}`);
+      return false;
+    }
     const downloadedHash = await computeSha256Hash(html);
     const expectedHash = getExpectedTheOneFileHash();
     if (expectedHash && !repin) {
@@ -470,7 +538,7 @@ export async function fetchLatestFromGitHub(repin: boolean = false): Promise<boo
       console.log(`[Update] Integrity hash pinned (SHA-256: ${downloadedHash.substring(0, 16)}...)`);
     }
     const previousVersion = currentFileVersion;
-    await Bun.write(theOneFilePath, html);
+    await writeStoredTheOneFile(html);
     theOneFileHtml = html;
     currentFileVersion = extractVersionFromHtml(html);
     db.setSetting("lastUpdateTimestamp", new Date().toISOString());
@@ -487,6 +555,10 @@ export function setTheOneFileHtml(html: string): void {
 
 export function getTheOneFilePath(): string {
   return theOneFilePath;
+}
+
+export async function storeUploadedTheOneFile(html: string): Promise<void> {
+  await writeStoredTheOneFile(html);
 }
 
 let updateTimer: Timer | null = null;
@@ -511,17 +583,17 @@ export function clearUpdateTimer(): void {
 export async function initializeTheOneFile(): Promise<void> {
   const settings = getSettings();
   if (settings.skipUpdates) {
-    const localFile = Bun.file(theOneFilePath);
-    if (await localFile.exists()) {
-      theOneFileHtml = await localFile.text();
+    const local = await readNewestTheOneFile();
+    if (local) {
+      theOneFileHtml = local;
       console.log("[Update] Using local file (updates disabled)");
     }
   } else {
     await fetchLatestFromGitHub();
     if (!theOneFileHtml) {
-      const cachedFile = Bun.file(theOneFilePath);
-      if (await cachedFile.exists()) {
-        theOneFileHtml = await cachedFile.text();
+      const cached = await readNewestTheOneFile();
+      if (cached) {
+        theOneFileHtml = cached;
         console.log("[Update] Using cached file");
       }
     }
@@ -623,7 +695,7 @@ const ALLOWED_ATTRS = new Set([
 ]);
 
 function isAllowedDataAttr(name: string): boolean {
-  if (!name.startsWith('data-')) return false;
+  if (!name.startsWith('data-') || name.startsWith('data-collab-on')) return false;
   return /^data-[a-z][a-z0-9-]*$/.test(name);
 }
 
@@ -669,8 +741,39 @@ function parsedNodeIsSafe(node: any): boolean {
   return true;
 }
 
+const SANITIZE_MEMO_MAX = 50000;
+const SANITIZE_MEMO_MAX_LEN = 65536;
+const SANITIZE_MEMO_MAX_CHARS = 16 * 1024 * 1024;
+const sanitizeMemo = new Map<string, string>();
+let sanitizeMemoChars = 0;
+
 export function sanitizeHtmlString(str: string): string {
   if (typeof str !== 'string') return str;
+  if (str.indexOf('<') === -1 && str.indexOf('\u0001') === -1) return str;
+  if (str.length > SANITIZE_MEMO_MAX_LEN) return sanitizeHtmlStringUncached(str);
+  const hit = sanitizeMemo.get(str);
+  if (hit !== undefined) {
+    sanitizeMemo.delete(str);
+    sanitizeMemo.set(str, hit);
+    return hit;
+  }
+  const out = sanitizeHtmlStringUncached(str);
+  sanitizeMemo.set(str, out);
+  sanitizeMemoChars += str.length + out.length;
+  while (sanitizeMemo.size > SANITIZE_MEMO_MAX || sanitizeMemoChars > SANITIZE_MEMO_MAX_CHARS) {
+    const oldest = sanitizeMemo.keys().next();
+    if (oldest.done) break;
+    sanitizeMemoChars -= oldest.value.length + (sanitizeMemo.get(oldest.value) || "").length;
+    sanitizeMemo.delete(oldest.value);
+  }
+  return out;
+}
+
+export function sanitizeMemoStats(): { entries: number; chars: number } {
+  return { entries: sanitizeMemo.size, chars: sanitizeMemoChars };
+}
+
+function sanitizeHtmlStringUncached(str: string): string {
   const input = str.replace(/\u0001/g, '');
   str = input;
   let prev: string;
@@ -740,23 +843,29 @@ export function sanitizeTopologyStrings(obj: any): any {
   return enforceTopologyShape(sanitizeStringsDeep(obj));
 }
 
-export function validateTopology(topology: any, maxBytesOverride?: number): TopologyValidationResult {
+export function validateTopology(topology: any, maxBytesOverride?: number, knownMaxBytes?: number, opts?: { stringsClean?: boolean }): TopologyValidationResult {
   if (topology === null || topology === undefined) {
     return { valid: true, sanitized: null };
   }
-  let jsonStr: string;
-  try {
-    jsonStr = JSON.stringify(topology);
-  } catch {
-    return { valid: false, error: "Topology is not valid JSON" };
-  }
   const maxSizeBytes = maxBytesOverride && maxBytesOverride > 0 ? Math.min(maxBytesOverride, getMaxRoomSizeBytes()) : getMaxRoomSizeBytes();
-  if (jsonStr.length > maxSizeBytes) {
+  let size: number;
+  if (typeof knownMaxBytes === "number" && knownMaxBytes >= 0 && knownMaxBytes <= maxSizeBytes) {
+    size = knownMaxBytes;
+  } else {
+    try {
+      size = JSON.stringify(topology).length;
+    } catch {
+      return { valid: false, error: "Topology is not valid JSON" };
+    }
+  }
+  if (size > maxSizeBytes) {
     return { valid: false, error: `Topology exceeds maximum size of ${Math.round(maxSizeBytes / (1024 * 1024))}MB` };
   }
-  const depthCheck = checkJsonDepthAndSize(topology);
-  if (!depthCheck.valid) {
-    return { valid: false, error: depthCheck.error };
+  if (!opts?.stringsClean) {
+    const depthCheck = checkJsonDepthAndSize(topology);
+    if (!depthCheck.valid) {
+      return { valid: false, error: depthCheck.error };
+    }
   }
   if (typeof topology !== 'object' || Array.isArray(topology)) {
     return { valid: false, error: "Topology must be an object" };
@@ -793,7 +902,7 @@ export function validateTopology(topology: any, maxBytesOverride?: number): Topo
       }
     }
   }
-  const sanitized = sanitizeTopologyStrings(topology);
+  const sanitized = opts?.stringsClean ? enforceTopologyShape(topology) : sanitizeTopologyStrings(topology);
   capAuditLog(sanitized);
   capTabVersions(sanitized);
   normalizeTextData(sanitized);
@@ -962,7 +1071,119 @@ export async function sendWebhook(event: string, data: any): Promise<void> {
 }
 
 const BACKUPS_DIR = join(DATA_DIR, "backups");
+
+const BACKUP_MAGIC = "tof-backup-aes256gcm-v1";
+
+function backupKeyBytes(key: string, salt: Uint8Array): Buffer {
+  return scryptSync(key, salt, 32);
+}
+
+export function encryptBackupContent(plain: string, key: string): string {
+  const salt = randomBytes(16);
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", backupKeyBytes(key, salt), iv);
+  const data = Buffer.concat([cipher.update(plain, "utf8"), cipher.final()]);
+  return JSON.stringify({ format: BACKUP_MAGIC, salt: salt.toString("base64"), iv: iv.toString("base64"), tag: cipher.getAuthTag().toString("base64"), data: data.toString("base64") });
+}
+
+export function isEncryptedBackup(content: string): boolean {
+  return content.startsWith('{"format":"' + BACKUP_MAGIC + '"');
+}
+
+export function decryptBackupContent(content: string, key: string): string {
+  const env = JSON.parse(content);
+  if (!env || env.format !== BACKUP_MAGIC) throw new Error("not an encrypted backup");
+  const decipher = createDecipheriv("aes-256-gcm", backupKeyBytes(key, Buffer.from(env.salt, "base64")), Buffer.from(env.iv, "base64"));
+  decipher.setAuthTag(Buffer.from(env.tag, "base64"));
+  return Buffer.concat([decipher.update(Buffer.from(env.data, "base64")), decipher.final()]).toString("utf8");
+}
 if (!existsSync(BACKUPS_DIR)) mkdirSync(BACKUPS_DIR, { recursive: true });
+
+export function roomJsonWithRawTopology(room: Room, stripPassword = false, withAccess = false): string {
+  const meta: any = {
+    id: room.id,
+    created: room.created,
+    lastActivity: room.lastActivity,
+    creatorId: room.creatorId,
+    passwordHash: stripPassword ? null : room.passwordHash,
+    destruct: room.destruct,
+    ownerUserId: room.ownerUserId,
+    allowGuests: room.allowGuests,
+    defaultRole: room.defaultRole
+  };
+  if (stripPassword) meta.hasPassword = !!room.passwordHash;
+  if (withAccess) {
+    meta.viewOnly = isRoomViewOnly(room.id);
+    meta.members = db.listRoomMembers(room.id).map(m => ({ userId: m.userId, role: m.role }));
+  }
+  const head = JSON.stringify(meta);
+  const raw = db.getRoomTopologyJson(room.id);
+  return `${head.slice(0, -1)},"topology":${raw || "null"}}`;
+}
+
+interface BackupSink { write(chunk: string): void; flush(): Promise<void>; end(): Promise<number> }
+
+export function openBackupSink(path: string, key: string): BackupSink {
+  const writer = Bun.file(path).writer();
+  let size = 0;
+  const out = (s: string) => { writer.write(s); size += Buffer.byteLength(s); };
+  const flush = async () => { await writer.flush(); await new Promise<void>((r) => setImmediate(r)); };
+  if (!key) {
+    return { write: out, flush, end: async () => { await writer.end(); return size; } };
+  }
+  const salt = randomBytes(16);
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", backupKeyBytes(key, salt), iv);
+  let carry: Buffer = Buffer.alloc(0);
+  const emit = (buf: Buffer, final: boolean) => {
+    const all = carry.length ? Buffer.concat([carry, buf]) : buf;
+    const usable = final ? all.length : all.length - (all.length % 3);
+    if (usable > 0) out(all.subarray(0, usable).toString("base64"));
+    carry = Buffer.from(all.subarray(usable));
+  };
+  out(`{"format":"${BACKUP_MAGIC}","salt":"${salt.toString("base64")}","iv":"${iv.toString("base64")}","data":"`);
+  return {
+    write: (chunk: string) => emit(cipher.update(chunk, "utf8"), false),
+    flush,
+    end: async () => {
+      emit(cipher.final(), true);
+      out(`","tag":"${cipher.getAuthTag().toString("base64")}"}`);
+      await writer.end();
+      return size;
+    }
+  };
+}
+
+function backupBaseName(filename: string): string {
+  return filename.replace(/\.json$/, "");
+}
+
+export function backupSidecarPaths(filename: string): { db: string; assets: string } {
+  const base = backupBaseName(filename);
+  return { db: join(BACKUPS_DIR, `${base}.db`), assets: join(BACKUPS_DIR, `${base}_assets`) };
+}
+
+function linkTree(src: string, dest: string): number {
+  if (!existsSync(src)) return 0;
+  let count = 0;
+  mkdirSync(dest, { recursive: true });
+  for (const entry of readdirSync(src, { withFileTypes: true })) {
+    const from = join(src, entry.name);
+    const to = join(dest, entry.name);
+    if (entry.isDirectory()) { count += linkTree(from, to); continue; }
+    if (!entry.isFile() || entry.name.includes(".tmp")) continue;
+    try { linkSync(from, to); } catch { try { copyFileSync(from, to); } catch { continue; } }
+    count++;
+  }
+  return count;
+}
+
+export async function removeBackupFiles(filename: string): Promise<void> {
+  const side = backupSidecarPaths(filename);
+  try { await unlink(join(BACKUPS_DIR, filename)); } catch {}
+  try { await unlink(side.db); } catch {}
+  try { rmSync(side.assets, { recursive: true, force: true }); } catch {}
+}
 
 export async function createBackup(autoGenerated: boolean = false): Promise<{ id: string; filename: string; size: number } | null> {
   try {
@@ -971,23 +1192,32 @@ export async function createBackup(autoGenerated: boolean = false): Promise<{ id
     const timestamp = new Date().toISOString().replace(/[:.]/g, "").slice(0, 15);
     const filename = `backup_${timestamp}_${id.slice(0, 8)}.json`;
     const rooms = db.listRooms();
-    const dbSettings = db.getAllSettings();
-    for (const k of ['encryption_key', 'instancePasswordHash', 'admin_password_hash']) delete (dbSettings as any)[k];
-    const scene3d: Record<string, string> = {};
-    for (const r of rooms) {
-      const blob = db.exportScene3dForRoom((r as any).id);
-      if (blob) scene3d[(r as any).id] = blob;
+    const dbSettings: Record<string, any> = withoutSecretSettings(db.getAllSettings());
+    const sink = openBackupSink(join(BACKUPS_DIR, filename), ENV_BACKUP_KEY);
+    sink.write(`{"version":2,"timestamp":${JSON.stringify(new Date().toISOString())},"rooms":[`);
+    for (let i = 0; i < rooms.length; i++) {
+      sink.write((i ? "," : "") + roomJsonWithRawTopology(rooms[i], false, true));
+      await sink.flush();
     }
-    const backupData = { version: 2, timestamp: new Date().toISOString(), rooms, scene3d, settings: dbSettings };
-    const content = JSON.stringify(backupData, null, 2);
-    await Bun.write(join(BACKUPS_DIR, filename), content);
-    const size = content.length;
+    sink.write(`],"scene3d":{`);
+    let first = true;
+    for (const r of rooms) {
+      const blob = db.exportScene3dForRoom(r.id);
+      if (!blob) continue;
+      sink.write(`${first ? "" : ","}${JSON.stringify(r.id)}:${JSON.stringify(blob)}`);
+      first = false;
+      await sink.flush();
+    }
+    sink.write(`},"settings":${JSON.stringify(dbSettings)}}`);
+    const size = await sink.end();
+    const side = backupSidecarPaths(filename);
+    try { await db.snapshotDatabaseToAsync(side.db); } catch (e: any) { console.error("[Backup] Database snapshot failed:", e.message); }
+    try { linkTree(join(DATA_DIR, "assets"), side.assets); } catch (e: any) { console.error("[Backup] Asset copy failed:", e.message); }
     db.createBackupRecord({ id, filename, createdAt: new Date().toISOString(), sizeBytes: size, roomCount: rooms.length, autoGenerated });
     if (autoGenerated && settings.backupRetentionCount > 0) {
       const oldBackups = db.getOldAutoBackups(settings.backupRetentionCount);
       for (const backup of oldBackups) {
-        const backupPath = join(BACKUPS_DIR, backup.filename);
-        try { await unlink(backupPath); } catch {}
+        await removeBackupFiles(backup.filename);
         db.deleteBackupRecord(backup.id);
       }
     }
@@ -1012,34 +1242,46 @@ export async function restoreBackup(backupId: string): Promise<{ success: boolea
   const backup = backups.find(b => b.id === backupId);
   if (!backup) return { success: false, error: "Backup not found" };
   const backupPath = join(BACKUPS_DIR, backup.filename);
-  const backupFile = Bun.file(backupPath);
-  if (!await backupFile.exists()) return { success: false, error: "Backup file missing" };
+  if (!await Bun.file(backupPath).exists()) return { success: false, error: "Backup file missing" };
+  let roomsRestored = 0;
+  let scenesRestored = 0;
+  const seen = new Set<string>();
   try {
-    const content = await backupFile.text();
-    const data = JSON.parse(content);
-    if (!data.rooms || !Array.isArray(data.rooms)) return { success: false, error: "Invalid backup format" };
-    let roomsRestored = 0;
-    let scenesRestored = 0;
-    for (const room of data.rooms) {
-      const existing = db.getRoom(room.id);
-      if (!existing) {
+    const outcome = await streamBackupFile(backupPath, ENV_BACKUP_KEY, BACKUP_MAGIC, {
+      onRoom(room: any) {
+        if (!room || typeof room.id !== "string" || !isValidUUID(room.id)) return;
+        seen.add(room.id);
+        if (db.getRoom(room.id)) return;
         if (room.topology) room.topology = sanitizeTopologyStrings(room.topology);
         db.createRoom(room);
-        roomsRestored++;
-      }
-      if (shouldImportScene3d(room.id)) {
-        const blob = data.scene3d && typeof data.scene3d === "object" ? data.scene3d[room.id] : null;
-        if (blob && typeof blob === "string") {
-          try {
-            const parsed = JSON.parse(blob);
-            const code = parsed && typeof parsed.code === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(parsed.code)
-              ? parsed.code : null;
-            const clean = sanitizeScene3d(parsed);
-            if (clean) { db.importScene3dForRoom(room.id, JSON.stringify(code ? { ...clean, code } : clean)); scenesRestored++; }
-          } catch {  }
+        if (room.viewOnly === true) setRoomViewOnly(room.id, true);
+        if (Array.isArray(room.members)) {
+          for (const m of room.members) {
+            if (!m || typeof m.userId !== "string" || !isValidUUID(m.userId)) continue;
+            if (m.role !== "owner" && m.role !== "editor" && m.role !== "viewer") continue;
+            if (!db.getUserById(m.userId)) continue;
+            db.setRoomMember(room.id, m.userId, m.role, null);
+          }
         }
-      }
+        roomsRestored++;
+      },
+      onScene(roomId: string, blob: string) {
+        if (!seen.has(roomId) || !shouldImportScene3d(roomId)) return;
+        try {
+          const parsed = JSON.parse(blob);
+          const code = parsed && typeof parsed.code === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(parsed.code)
+            ? parsed.code : null;
+          const clean = sanitizeScene3d(parsed);
+          if (clean) { db.importScene3dForRoom(roomId, JSON.stringify(code ? { ...clean, code } : clean)); scenesRestored++; }
+        } catch {  }
+      },
+    });
+    if (outcome.ok === false) {
+      if (outcome.reason === "missing-key") return { success: false, error: "This backup is encrypted. Set BACKUP_KEY to restore it." };
+      if (outcome.reason === "bad-key") return { success: false, error: "Backup could not be decrypted with the current BACKUP_KEY" };
+      return { success: false, error: "Invalid backup format" };
     }
+    if (!outcome.sawRooms) return { success: false, error: "Invalid backup format" };
     if (scenesRestored > 0) console.log(`[Backup] Restored ${scenesRestored} 3D scene(s)`);
     return { success: true, roomsRestored };
   } catch (e: any) { console.error("[Backup]", e.message); return { success: false, error: "Failed to parse backup" }; }
@@ -1050,13 +1292,34 @@ export function getBackupsDir(): string {
 }
 
 let backupTimer: Timer | null = null;
+let backupRunning = false;
+const BACKUP_CHECK_MS = 5 * 60 * 1000;
+
+export function lastAutoBackupTime(): number {
+  let latest = 0;
+  for (const b of db.listBackups()) {
+    if (!b.autoGenerated) continue;
+    const t = new Date(b.createdAt).getTime();
+    if (Number.isFinite(t) && t > latest) latest = t;
+  }
+  return latest;
+}
+
+export async function runScheduledBackupIfDue(now = Date.now()): Promise<boolean> {
+  const settings = getSettings();
+  if (!settings.backupEnabled || !(settings.backupIntervalHours > 0) || backupRunning) return false;
+  if (now - lastAutoBackupTime() < settings.backupIntervalHours * 60 * 60 * 1000) return false;
+  backupRunning = true;
+  try { await createBackup(true); } finally { backupRunning = false; }
+  return true;
+}
 
 export function restartBackupTimer(): void {
   const settings = getSettings();
   if (backupTimer) clearInterval(backupTimer);
   backupTimer = null;
   if (settings.backupEnabled && settings.backupIntervalHours > 0) {
-    backupTimer = setInterval(() => { createBackup(true); }, settings.backupIntervalHours * 60 * 60 * 1000);
+    backupTimer = setInterval(() => { runScheduledBackupIfDue().catch(() => {}); }, BACKUP_CHECK_MS);
     if (typeof (backupTimer as any).unref === 'function') (backupTimer as any).unref();
     console.log(`[Backup] Auto backup every ${settings.backupIntervalHours} hours`);
   }

@@ -12,12 +12,14 @@ Press `?` anywhere outside a text field to open this list inside the app.
 ## Navigation & Movement
 | Shortcut | Action |
 |----------|--------|
-| `Arrow Keys` | Move selected node(s) 1 pixel in arrow direction |
-| `Shift + Arrow Keys` | Move selected node(s) 10 pixels for faster positioning |
+| `Arrow Keys` | Move the selected nodes, zones and text labels 1 pixel in arrow direction |
+| `Shift + Arrow Keys` | Move the selected nodes, zones and text labels 10 pixels for faster positioning |
 | `Tab` | Cycle to next node in current view (only when nothing else on the page has focus) |
 | `Shift + Tab` | Cycle to previous node in current view (only when nothing else on the page has focus) |
 | `F` | Focus camera on selected node(s) with auto zoom |
 | `Shift + Click/Drag` | Multiple Select (marquee selection) |
+| `Shift + Click` (Text tool) | Place a text label and keep the Text tool on for more |
+| `Shift + Drag` (Zone tool) | Draw a zone and keep the Zone tool on for more |
 
 ## Keyboard Navigation
 | Shortcut | Action |
@@ -65,6 +67,7 @@ Moving and deleting with the keyboard are disabled in view only mode.
 | `Ctrl/Cmd + 0` | Reset view to default zoom and position |
 | `Space + Drag` | Pan canvas (hold space and drag with mouse) |
 | `Scroll` | Zoom in/out at cursor position |
+| `M` | Show or hide the minimap |
 
 ## Recording
 

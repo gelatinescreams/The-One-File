@@ -233,6 +233,7 @@
     var publicUrlEl = document.getElementById('public-url');
     if (publicUrlEl) publicUrlEl.value = settings.publicUrl || '';
     document.getElementById('toggle-probe').classList.toggle('active', settings.probeEnabled !== false);
+    document.getElementById('toggle-probe-admin')?.classList.toggle('active', settings.probeAdminOnly === true);
     document.getElementById('toggle-discovery').classList.toggle('active', settings.discoveryEnabled !== false);
     document.getElementById('toggle-discovery-admin').classList.toggle('active', settings.discoveryAdminOnly !== false);
     document.getElementById('toggle-discovery-public').classList.toggle('active', settings.discoveryAllowPublicRanges);
@@ -243,6 +244,8 @@
     document.getElementById('toggle-backup').classList.toggle('active', settings.backupEnabled);
     document.getElementById('backup-interval').value = settings.backupIntervalHours || 24;
     document.getElementById('backup-retention').value = settings.backupRetentionCount || 7;
+    var logRetentionEl = document.getElementById('log-retention-days');
+    if (logRetentionEl) logRetentionEl.value = typeof settings.logRetentionDays === 'number' ? settings.logRetentionDays : 90;
     document.getElementById('backup-options').style.display = settings.backupEnabled ? 'flex' : 'none';
     document.getElementById('admin-path').value = settings.adminPath || 'admin';
     document.getElementById('admin-path-info').style.display = 'flex';
@@ -793,6 +796,13 @@
     var retention = parseInt(document.getElementById('backup-retention').value) || 7;
     if (!(await postSettings({ backupIntervalHours: interval, backupRetentionCount: retention }))) return;
     showStatus('Backup settings saved', 'success');
+  }
+
+  async function saveLogRetention() {
+    var days = parseInt(document.getElementById('log-retention-days').value);
+    if (!(days >= 0)) days = 90;
+    if (!(await postSettings({ logRetentionDays: days }))) return;
+    showStatus('Log retention saved', 'success');
   }
 
   async function loadActivityLogs() {
@@ -1961,6 +1971,7 @@
       savePublicUrl: savePublicUrl,
       runAssetSweep: runAssetSweep,
       saveBackupSettings: saveBackupSettings,
+      saveLogRetention: saveLogRetention,
       createBackup: createBackup,
       exportAll: exportAll,
       downloadBackup: function() { downloadBackup(target.dataset.id); },

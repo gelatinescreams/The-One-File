@@ -21,19 +21,23 @@ const ROOM_ACCESS_EXPIRY = 24 * 60 * 60 * 1000;
 interface WsSessionToken {
   roomId: string;
   collabUserId: string;
+  inviteRole?: "editor" | "viewer";
   createdAt: number;
   expiresAt: number;
 }
 
 const WS_SESSION_TOKENS = new Map<string, WsSessionToken>();
 export const WS_TOKEN_EXPIRY = 5 * 60 * 1000;
+export const WS_PROTOCOL = "tof.v1";
+export const WS_TOKEN_PROTOCOL_PREFIX = "tok.";
 
-export async function generateWsSessionToken(roomId: string, collabUserId: string): Promise<string> {
+export async function generateWsSessionToken(roomId: string, collabUserId: string, inviteRole?: "editor" | "viewer"): Promise<string> {
   const token = oidc.generateSecureToken(32);
   const now = Date.now();
   const tokenData: WsSessionToken = {
     roomId,
     collabUserId,
+    ...(inviteRole ? { inviteRole } : {}),
     createdAt: now,
     expiresAt: now + WS_TOKEN_EXPIRY
   };
@@ -45,7 +49,7 @@ export async function generateWsSessionToken(roomId: string, collabUserId: strin
   return token;
 }
 
-export async function validateWsSessionToken(token: string, roomId: string): Promise<{ valid: boolean; collabUserId?: string }> {
+export async function validateWsSessionToken(token: string, roomId: string): Promise<{ valid: boolean; collabUserId?: string; inviteRole?: "editor" | "viewer" }> {
   if (!token) return { valid: false };
   let tokenData: WsSessionToken | null = null;
   if (redis.isRedisConnected()) {
@@ -59,7 +63,8 @@ export async function validateWsSessionToken(token: string, roomId: string): Pro
   if (!tokenData) return { valid: false };
   if (Date.now() > tokenData.expiresAt) return { valid: false };
   if (tokenData.roomId !== roomId) return { valid: false };
-  return { valid: true, collabUserId: tokenData.collabUserId };
+  const inviteRole = tokenData.inviteRole === "editor" || tokenData.inviteRole === "viewer" ? tokenData.inviteRole : undefined;
+  return { valid: true, collabUserId: tokenData.collabUserId, inviteRole };
 }
 
 const MAX_WS_SESSION_TOKENS = 50000;

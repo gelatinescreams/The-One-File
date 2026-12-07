@@ -39,8 +39,10 @@ export const setupPageHtml = `<!DOCTYPE html>
     <div id="oidc-buttons"></div>
     <div class="divider" id="divider" style="display:none">or continue with email</div>
     <form id="setup-form" novalidate>
+      <label for="setup-token">Setup token</label>
+      <input type="text" id="setup-token" placeholder="Printed in the server log at startup" autocomplete="off" spellcheck="false">
       <label for="email">Email</label>
-      <input type="email" id="email" placeholder="admin@example.com" autocomplete="email" autofocus>
+      <input type="email" id="email" placeholder="admin@example.com" autocomplete="email">
       <label for="password">Password</label>
       <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password">
       <label for="confirm">Confirm Password</label>
@@ -826,6 +828,10 @@ export const adminDashboardHtml = `<!DOCTYPE html>
           <div class="setting-control"><div class="toggle" id="toggle-probe" data-action="toggleSetting" data-setting="probeEnabled"></div></div>
         </div>
         <div class="setting-row">
+          <div class="setting-info"><div class="setting-label">Probing For Admins Only</div><div class="setting-desc">Only administrators can run server side probes</div></div>
+          <div class="setting-control"><div class="toggle" id="toggle-probe-admin" data-action="toggleSetting" data-setting="probeAdminOnly"></div></div>
+        </div>
+        <div class="setting-row">
           <div class="setting-info"><div class="setting-label">Network Discovery</div><div class="setting-desc">Allow subnet scanning to discover hosts</div></div>
           <div class="setting-control"><div class="toggle" id="toggle-discovery" data-action="toggleSetting" data-setting="discoveryEnabled"></div></div>
         </div>
@@ -874,6 +880,17 @@ export const adminDashboardHtml = `<!DOCTYPE html>
           </div>
         </div>
         <div style="margin-top:16px"><button class="btn btn-primary" data-action="saveBackupSettings">Save Backup Settings</button></div>
+      </div>
+      <div class="settings-section">
+        <h3>Log Retention</h3>
+        <div class="setting-row">
+          <div class="setting-info"><div class="setting-label">Keep Logs For</div><div class="setting-desc">Audit, activity and email logs older than this are removed daily. Set 0 to keep them forever.</div></div>
+          <div class="setting-control">
+            <input type="number" id="log-retention-days" min="0" max="3650" style="width:70px">
+            <span style="color:#8892a0;font-size:12px">days</span>
+          </div>
+        </div>
+        <div style="margin-top:16px"><button class="btn btn-primary" data-action="saveLogRetention">Save Log Retention</button></div>
       </div>
     </div>
     <div id="tab-logs" class="tab-content">
@@ -1193,6 +1210,40 @@ export function getPasswordResetHtml(token: string): string {
   <script type="application/json" id="page-data">${safePageData}</script>
   <script src="/admin-auth.js"></script>
   <script src="/admin-pages.js"></script>
+</body>
+</html>`;
+}
+
+export function getMagicLinkConfirmHtml(token: string): string {
+  const safeToken = token.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } as Record<string, string>)[c]);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign In - TheOneFile_Verse</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0d0d0d;--surface:#242424;--border:#333;--text:#e8e8e8;--text-soft:#999;--accent:#c9a227;--accent-hover:#d4b23a}
+    body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:400px;text-align:center}
+    h1{font-size:24px;margin-bottom:8px}
+    p{color:var(--text-soft);font-size:14px;margin-bottom:32px}
+    button{width:100%;padding:14px;background:var(--accent);border:none;border-radius:8px;color:white;font-size:16px;font-weight:600;cursor:pointer}
+    button:hover{background:var(--accent-hover)}
+    @media(max-width:640px){.box{padding:24px}}
+  </style>
+</head>
+<body data-page="magic-link">
+  <div class="box">
+    <h1>Sign In</h1>
+    <p>Continue to sign in to your account on this device.</p>
+    <form method="POST" action="/auth/magic-link">
+      <input type="hidden" name="token" value="${safeToken}">
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
 </body>
 </html>`;
 }

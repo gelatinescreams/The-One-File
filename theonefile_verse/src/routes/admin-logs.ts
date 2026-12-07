@@ -19,7 +19,9 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     if (!user && !apiKey) {
       return Response.json({ error: "Unauthorized" }, { status: 401, headers: corsHeaders });
     }
-    db.clearAuditLogs();
+    const actor = user ? (user.email || "admin") : `apikey:${apiKey!.name}`;
+    const cleared = db.clearAuditLogs();
+    db.addAuditLog({ timestamp: new Date().toISOString(), action: "audit_logs_cleared", actor, actorIp: getClientIP(req), details: { entriesCleared: cleared } });
     return Response.json({ success: true }, { headers: corsHeaders });
   }
 

@@ -284,3 +284,225 @@ function collabKeyApply(live, target, keys, schema) {
 })();
 
 window.__collabKeys = { diff: collabKeyDiff, value: collabKeyValue, apply: collabKeyApply, SYNC: CU_SYNC_SCHEMA };
+
+(function(){
+  '@collab-handler-shim:start';
+  function tokenize(src) {
+    var out = [];
+    var i = 0;
+    while (i < src.length) {
+      var c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (src.substr(i, 2) === '=>') { out.push({ t: 'op', v: '=>' }); i += 2; continue; }
+      if (/[0-9]/.test(c) || (c === '-' && /[0-9]/.test(src[i + 1] || ''))) {
+        var m = /^-?\d+(\.\d+)?/.exec(src.slice(i));
+        out.push({ t: 'num', v: parseFloat(m[0]) }); i += m[0].length; continue;
+      }
+      if (c === "'" || c === '"') {
+        var j = i + 1, s = '';
+        while (j < src.length && src[j] !== c) {
+          if (src[j] === '\\') { s += src[j + 1]; j += 2; continue; }
+          s += src[j]; j++;
+        }
+        if (j >= src.length) throw new Error('unterminated string');
+        out.push({ t: 'str', v: s }); i = j + 1; continue;
+      }
+      if (/[A-Za-z_$]/.test(c)) {
+        var w = /^[A-Za-z_$][\w$]*/.exec(src.slice(i))[0];
+        out.push({ t: 'id', v: w }); i += w.length; continue;
+      }
+      if ('.()[];,='.indexOf(c) !== -1) { out.push({ t: 'op', v: c }); i++; continue; }
+      throw new Error('unsupported character ' + c);
+    }
+    return out;
+  }
+
+  function parseHandler(src) {
+    var toks = tokenize(src);
+    var p = 0;
+    function peek(v) { var t = toks[p]; return t && (v === undefined || t.v === v) ? t : null; }
+    function eat(v) { var t = toks[p]; if (!t || (v !== undefined && t.v !== v)) throw new Error('expected ' + v); p++; return t; }
+    function primary() {
+      var t = eat();
+      if (t.t === 'num' || t.t === 'str') return function () { return t.v; };
+      if (t.t === 'id') {
+        if (t.v === 'true') return function () { return true; };
+        if (t.v === 'false') return function () { return false; };
+        if (t.v === 'null') return function () { return null; };
+        var name = t.v;
+        return function (ctx) {
+          if (name === 'this') return ctx.self;
+          if (name === 'event') return ctx.event;
+          if (ctx.locals && Object.prototype.hasOwnProperty.call(ctx.locals, name)) return ctx.locals[name];
+          return window[name];
+        };
+      }
+      if (t.v === '(') { var e = expr(); eat(')'); return e; }
+      throw new Error('unexpected token');
+    }
+    function postfix() {
+      var node = primary();
+      var ref = null;
+      for (;;) {
+        if (peek('.')) {
+          eat('.');
+          var prop = eat().v;
+          (function (obj, key) { ref = { obj: obj, key: function () { return key; } }; node = function (ctx) { var o = obj(ctx); return o == null ? undefined : o[key]; }; })(node, prop);
+        } else if (peek('[')) {
+          eat('[');
+          var k = expr();
+          eat(']');
+          (function (obj, keyFn) { ref = { obj: obj, key: keyFn }; node = function (ctx) { var o = obj(ctx); return o == null ? undefined : o[keyFn(ctx)]; }; })(node, k);
+        } else if (peek('(')) {
+          eat('(');
+          var args = [];
+          if (!peek(')')) { args.push(expr()); while (peek(',')) { eat(','); args.push(expr()); } }
+          eat(')');
+          (function (fnNode, callRef, argNodes) {
+            node = function (ctx) {
+              var vals = argNodes.map(function (a) { return a(ctx); });
+              if (callRef) {
+                var o = callRef.obj(ctx);
+                var f = o == null ? undefined : o[callRef.key(ctx)];
+                if (typeof f !== 'function') throw new Error('not a function');
+                return f.apply(o, vals);
+              }
+              var g = fnNode(ctx);
+              if (typeof g !== 'function') throw new Error('not a function');
+              return g.apply(window, vals);
+            };
+          })(node, ref, args);
+          ref = null;
+        } else break;
+      }
+      node.ref = ref;
+      return node;
+    }
+    function assign() {
+      var left = postfix();
+      if (peek('=')) {
+        eat('=');
+        var target = left.ref;
+        if (!target) throw new Error('bad assignment');
+        var right = assign();
+        return function (ctx) { var o = target.obj(ctx); var v = right(ctx); if (o != null) o[target.key(ctx)] = v; return v; };
+      }
+      return left;
+    }
+    function expr() {
+      if (toks[p] && toks[p].t === 'id' && toks[p + 1] && toks[p + 1].v === '=>') {
+        var param = eat().v;
+        eat('=>');
+        var body = assign();
+        return function (ctx) {
+          return function (arg) {
+            var locals = Object.assign({}, ctx.locals || {});
+            locals[param] = arg;
+            return body({ self: ctx.self, event: ctx.event, locals: locals });
+          };
+        };
+      }
+      return assign();
+    }
+    function statement() {
+      if (peek('if')) {
+        eat('if'); eat('(');
+        var cond = expr();
+        eat(')');
+        var then = statement();
+        return function (ctx) { if (cond(ctx)) then(ctx); };
+      }
+      return expr();
+    }
+    var stmts = [];
+    while (p < toks.length) {
+      if (peek(';')) { eat(';'); continue; }
+      stmts.push(statement());
+      if (p < toks.length) eat(';');
+    }
+    return function (self, event) {
+      var ctx = { self: self, event: event, locals: null };
+      for (var i = 0; i < stmts.length; i++) stmts[i](ctx);
+    };
+  }
+  '@collab-handler-shim:end';
+
+  var allow = { exact: {}, patterns: [] };
+  try {
+    var cfgEl = document.getElementById('csp-handlers');
+    var cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : {};
+    (cfg.exact || []).forEach(function (s) { allow.exact[s] = true; });
+    allow.patterns = (cfg.patterns || []).map(function (s) { try { return new RegExp(s); } catch (e) { return null; } }).filter(Boolean);
+  } catch (e) {}
+
+  function allowed(src) {
+    if (allow.exact[src] === true) return true;
+    for (var i = 0; i < allow.patterns.length; i++) if (allow.patterns[i].test(src)) return true;
+    return false;
+  }
+
+  var compiled = {};
+  function compile(src) {
+    if (Object.prototype.hasOwnProperty.call(compiled, src)) return compiled[src];
+    var fn = null;
+    try { fn = parseHandler(src); } catch (e) { fn = null; }
+    compiled[src] = fn;
+    return fn;
+  }
+
+  var PREFIX = 'data-collab-on';
+  var bound = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  function bind(el, type, src) {
+    var fn = compile(src);
+    if (!fn) return false;
+    var seen = bound && bound.get(el);
+    if (!seen) { seen = {}; if (bound) bound.set(el, seen); }
+    if (seen[type] === src) return true;
+    if (seen[type]) el.removeEventListener(type, seen[type + ':fn']);
+    var listener = function (ev) {
+      try { fn(el, ev); } catch (err) { console.error('[Collab] handler failed:', err); }
+    };
+    seen[type] = src;
+    seen[type + ':fn'] = listener;
+    el.addEventListener(type, listener);
+    return true;
+  }
+
+  function convert(el) {
+    if (!el || el.nodeType !== 1 || !el.attributes) return;
+    var found = [];
+    for (var i = 0; i < el.attributes.length; i++) {
+      var n = el.attributes[i].name;
+      if (n.indexOf(PREFIX) === 0 && n.length > PREFIX.length) found.push([n, n.slice(PREFIX.length), false]);
+      else if (n.length > 2 && n.charCodeAt(0) === 111 && n.charCodeAt(1) === 110) found.push([n, n.slice(2), true]);
+    }
+    found.forEach(function (f) {
+      var src = el.getAttribute(f[0]);
+      if (src === null || !allowed(src)) return;
+      if (!bind(el, f[1], src)) return;
+      if (f[2]) { el.removeAttribute(f[0]); el.setAttribute(PREFIX + f[1], src); }
+    });
+  }
+
+  function convertTree(root) {
+    if (!root || root.nodeType !== 1) return;
+    convert(root);
+    var all = root.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) convert(all[i]);
+  }
+
+  function restoreHandlers(html) {
+    return String(html).replace(/(\s)data-collab-on([a-z]+)=/g, '$1on$2=');
+  }
+
+  window.__collabHandlerShim = { parse: parseHandler, allowed: allowed, convertTree: convertTree, restore: restoreHandlers };
+
+  new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var m = mutations[i];
+      for (var j = 0; j < m.addedNodes.length; j++) convertTree(m.addedNodes[j]);
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true });
+  document.addEventListener('DOMContentLoaded', function () { convertTree(document.documentElement); });
+})();

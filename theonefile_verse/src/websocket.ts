@@ -1,20 +1,22 @@
 import * as redis from "./redis";
-import * as oidc from "./oidc";
 import * as db from "./database";
-import * as auth from "./auth";
+import { noteStateMessage } from "./runtime-stats";
+import * as oidc from "./oidc";
 import {
   roomConnections, roomUsers, roomMeta, roomUsedNames, roomChatHistory,
-  loadRoom, saveRoom, deleteRoomData, scheduleDestruction, resetDestructionTimer,
+  loadRoom, scheduleDestruction, resetDestructionTimer,
   scheduleEmptyDestruction, cancelEmptyDestruction, scheduleIdleCleanup, cancelIdleCleanup,
   EMPTY_DESTRUCT_OWNERLESS_GRACE_MS,
   persistTopology, isRoomViewOnly, noteForeignPersist, presence, currentTopology,
   validateTopology, sanitizeTopologyStrings, storedRoomBytes, storageQuotaAllows, STORAGE_QUOTA_ERROR,
-  type Room, type RoomMeta
+  getRoomDoc, setRoomDoc,
+  type Room
 } from "./rooms";
+import { diffDoc, deepEqual } from "./state-delta";
 import { validateWsSessionToken } from "./tokens";
 import { mergeChangedOntoStored, validChangedKeys } from "./state-merge";
 import { isSafeId, remapUnsafeId } from "./topology-shape";
-import { checkWsRateLimit, wsRateLimitRetryAfterMs } from "./rate-limit";
+import { checkWsRateLimit, wsRateLimitRetryAfterMs, checkWsByteBudget, forgetWsBudgets, noteWsSocketClose, WS_BYTES_PER_SEC, WS_STATE_BYTES_PER_SEC } from "./rate-limit";
 import { getSettings, isValidUUID, getMaxRoomSizeBytes, getMaxGuestRoomSizeBytes, REDIS_FANOUT } from "./config";
 
 export interface WsData {
@@ -28,6 +30,72 @@ export interface WsData {
   joined?: boolean;
   role?: RoomRole;
   identityCheckedAt?: number;
+  assignedUserId?: string;
+  inviteRole?: 'editor' | 'viewer';
+  delta?: boolean;
+  preAuthMessages?: number;
+  clientIp?: string;
+}
+
+export const RESYNC_MIN_INTERVAL_MS = 5000;
+export const RESYNC_MAX_BUFFERED_BYTES = 4 * 1024 * 1024;
+const resyncState: WeakMap<object, { last: number; timer?: ReturnType<typeof setTimeout> }> = new WeakMap();
+
+function sendResyncNow(ws: any): void {
+  const data = ws.data as WsData;
+  if (!data?.roomId || ws.readyState !== 1) return;
+  const current = currentRoomDoc(data.roomId);
+  ws.send(JSON.stringify({ type: 'state', state: current.doc, seq: current.seq }));
+}
+
+export function scheduleResync(ws: any, now = Date.now()): 'sent' | 'deferred' | 'coalesced' {
+  let st = resyncState.get(ws);
+  if (!st) { st = { last: 0 }; resyncState.set(ws, st); }
+  if (st.timer) return 'coalesced';
+  let buffered = 0;
+  try { buffered = typeof ws.getBufferedAmount === 'function' ? ws.getBufferedAmount() : 0; } catch { buffered = 0; }
+  const wait = Math.max(0, st.last + RESYNC_MIN_INTERVAL_MS - now);
+  if (wait === 0 && buffered < RESYNC_MAX_BUFFERED_BYTES) {
+    st.last = now;
+    sendResyncNow(ws);
+    return 'sent';
+  }
+  const entry = st;
+  entry.timer = setTimeout(() => {
+    entry.timer = undefined;
+    entry.last = Date.now();
+    try { sendResyncNow(ws); } catch {  }
+  }, Math.max(wait, 1000));
+  if (typeof (entry.timer as any).unref === 'function') (entry.timer as any).unref();
+  return 'deferred';
+}
+
+export const PRE_AUTH_MAX_BYTES = 4096;
+export const PRE_AUTH_MAX_MESSAGES = 4;
+
+export const roomUserSockets: Map<string, Map<string, Set<any>>> = new Map();
+
+function trackUserSocket(roomId: string, userId: string, ws: any): void {
+  let byUser = roomUserSockets.get(roomId);
+  if (!byUser) { byUser = new Map(); roomUserSockets.set(roomId, byUser); }
+  let set = byUser.get(userId);
+  if (!set) { set = new Set(); byUser.set(userId, set); }
+  set.add(ws);
+}
+
+function untrackUserSocket(roomId: string, userId: string, ws: any): number {
+  const byUser = roomUserSockets.get(roomId);
+  const set = byUser?.get(userId);
+  if (!byUser || !set) return 0;
+  set.delete(ws);
+  const left = set.size;
+  if (left === 0) byUser.delete(userId);
+  if (byUser.size === 0) roomUserSockets.delete(roomId);
+  return left;
+}
+
+export function userSocketCount(roomId: string, userId: string): number {
+  return roomUserSockets.get(roomId)?.get(userId)?.size || 0;
 }
 
 
@@ -47,15 +115,28 @@ export const MAX_CONNECTIONS_PER_ROOM = (() => {
 
 export type RoomRole = 'owner' | 'admin' | 'editor' | 'viewer' | 'guest';
 
-export function resolveRoomRole(room: Room | null, verifiedUserId: string | undefined): RoomRole {
-  if (!verifiedUserId) return 'guest';
+export function guestRoleFor(role: 'editor' | 'viewer' | undefined): RoomRole {
+  return role === 'viewer' ? 'viewer' : 'guest';
+}
+
+export function resolveRoomRole(room: Room | null, verifiedUserId: string | undefined, inviteRole?: 'editor' | 'viewer'): RoomRole {
+  const defaultRole: 'editor' | 'viewer' = room?.defaultRole === 'viewer' ? 'viewer' : 'editor';
+  const fallback = inviteRole || defaultRole;
+  if (!verifiedUserId) return guestRoleFor(fallback);
   let user: any = null;
   try { user = db.getUserById(verifiedUserId); } catch { user = null; }
-  if (user && user.isActive === false) return 'guest';
+  if (user && user.isActive === false) return guestRoleFor(defaultRole);
   if (room?.ownerUserId && verifiedUserId === room.ownerUserId) return 'owner';
-  if (!user) return 'guest';
+  if (!user) return guestRoleFor(fallback);
   if (user.role === 'admin') return 'admin';
-  return 'editor';
+  let member: db.RoomMemberRole | null = null;
+  if (room) { try { member = db.getRoomMemberRole(room.id, verifiedUserId); } catch { member = null; } }
+  if (member) return member;
+  return fallback;
+}
+
+export function canManageRoom(role: RoomRole | undefined): boolean {
+  return role === 'owner' || role === 'admin';
 }
 
 export function remapChangedKey(key: string): string {
@@ -103,7 +184,14 @@ export function revalidateSocketIdentity(ws: any, force = false): boolean {
   const room = loadRoom(data.roomId);
   const isOwner = !!(room?.ownerUserId && room.ownerUserId === userId);
   if (!user && !isOwner) {
-    if (!data.role || data.role === 'guest') return true;
+    if (!data.role || data.role === 'guest' || data.role === 'viewer') {
+      const guestRole = resolveRoomRole(room, undefined, data.inviteRole);
+      if (guestRole !== data.role) {
+        data.role = guestRole;
+        if (data.joined) sendPermissions(ws, data.roomId);
+      }
+      return true;
+    }
     closeForIdentity(ws, 4003, 'Account disabled', 'Your account is no longer active. Sign in again to continue.', 'account-disabled');
     return false;
   }
@@ -111,13 +199,26 @@ export function revalidateSocketIdentity(ws: any, force = false): boolean {
     closeForIdentity(ws, 4003, 'Account disabled', 'Your account is no longer active. Sign in again to continue.', 'account-disabled');
     return false;
   }
-  const next = resolveRoomRole(room, userId);
+  const next = resolveRoomRole(room, userId, data.inviteRole);
   if (next !== data.role) {
     data.role = next;
     if (data.joined) sendPermissions(ws, data.roomId);
   }
   return true;
 }
+
+export function closeUserSockets(userId: string): number {
+  let closed = 0;
+  for (const [, connections] of roomConnections) {
+    for (const ws of [...connections]) {
+      if (socketIdentity(ws.data as WsData) !== userId) continue;
+      try { ws.close(4001, 'Session ended'); closed++; } catch {  }
+    }
+  }
+  return closed;
+}
+
+db.onUserSessionsRevoked((userId) => { closeUserSockets(userId); });
 
 export function refreshUserSockets(userId: string): number {
   let touched = 0;
@@ -129,6 +230,50 @@ export function refreshUserSockets(userId: string): number {
     }
   }
   return touched;
+}
+
+export function revokeInviteAccess(roomId: string): number {
+  const connections = roomConnections.get(roomId);
+  if (!connections) return 0;
+  const room = loadRoom(roomId);
+  const signInOnly = !room || room.allowGuests === false || !oidc.getAuthSettings().allowGuestRoomJoin;
+  let touched = 0;
+  for (const ws of [...connections]) {
+    const data = ws.data as WsData | undefined;
+    if (!data?.inviteRole) continue;
+    delete data.inviteRole;
+    touched++;
+    const identity = socketIdentity(data);
+    let account: any = null;
+    if (identity) { try { account = db.getUserById(identity); } catch { account = null; } }
+    if (!account && signInOnly) {
+      closeForIdentity(ws, 4003, 'Invite revoked', 'The invite link you joined with was revoked. Ask the room owner for a new one.', 'invite-revoked');
+      continue;
+    }
+    const next = resolveRoomRole(room, identity, undefined);
+    if (next !== data.role) {
+      data.role = next;
+      if (data.joined) sendPermissions(ws, roomId);
+    }
+  }
+  return touched;
+}
+
+export function refreshRoomRoles(roomId: string): number {
+  const connections = roomConnections.get(roomId);
+  if (!connections) return 0;
+  const room = loadRoom(roomId);
+  let changed = 0;
+  for (const ws of connections) {
+    const data = ws.data as WsData | undefined;
+    if (!data?.authenticated) continue;
+    const next = resolveRoomRole(room, socketIdentity(data), data.inviteRole);
+    if (next === data.role) continue;
+    data.role = next;
+    changed++;
+    if (data.joined) sendPermissions(ws, roomId);
+  }
+  return changed;
 }
 
 export function disconnectRoomGuestsAfterPasswordChange(roomId: string): number {
@@ -192,18 +337,77 @@ function deliverLocal(roomId: string, payload: string, exclude?: any): void {
 
 const STATE_PREFIX = '{"type":"state","state":';
 
+const FANOUT_MERGE_TYPE = 'fanout-state';
+
+function fanoutMergePayload(json: string, changed: string[]): string {
+  return '{"type":"' + FANOUT_MERGE_TYPE + '","changed":' + JSON.stringify(changed) + ',"state":' + json + '}';
+}
+
+function applyFanoutMerge(roomId: string, payload: string): boolean {
+  let msg: any;
+  try { msg = JSON.parse(payload); } catch { return false; }
+  if (!msg || msg.type !== FANOUT_MERGE_TYPE || !msg.state || typeof msg.state !== 'object') return false;
+  const changed = validChangedKeys(msg.changed);
+  const local = currentRoomDoc(roomId).doc;
+  let next = msg.state;
+  if (changed && local) {
+    const merged = mergeChangedOntoStored(local, msg.state, changed);
+    if (merged) {
+      const mv = validateTopology(merged, undefined, undefined, { stringsClean: true });
+      if (mv.valid) next = mv.sanitized;
+    }
+  }
+  const json = JSON.stringify(next);
+  const seq = setRoomDoc(roomId, next);
+  deliverLocal(roomId, fullStatePayload(json, seq));
+  if (next === msg.state) { try { noteForeignPersist(roomId, json); } catch {  } }
+  else persistTopology(roomId, next, json, new Date().toISOString());
+  return true;
+}
+
 export function applyFanoutMessage(roomId: string, payload: unknown): void {
   if (typeof payload !== 'string') return;
-  deliverLocal(roomId, payload);
+  if (payload.startsWith('{"type":"' + FANOUT_MERGE_TYPE + '"') && applyFanoutMerge(roomId, payload)) return;
   if (payload.startsWith(STATE_PREFIX) && payload.endsWith('}')) {
     const json = payload.slice(STATE_PREFIX.length, -1);
+    let seq = 0;
+    try { seq = setRoomDoc(roomId, JSON.parse(json)); } catch { seq = 0; }
+    deliverLocal(roomId, seq ? fullStatePayload(json, seq) : payload);
     try { noteForeignPersist(roomId, json); } catch {  }
+    return;
   }
+  deliverLocal(roomId, payload);
 }
+
+export const fanoutStats = { published: 0, failed: 0, inFlight: 0, lastLatencyMs: 0, maxLatencyMs: 0 };
 
 function fanoutPublish(roomId: string, payload: string): void {
   if (!fanout.enabled()) return;
-  void fanout.publish(roomId, payload).catch(() => {  });
+  const started = performance.now();
+  fanoutStats.inFlight++;
+  void fanout.publish(roomId, payload).then(() => {
+    fanoutStats.published++;
+    const ms = performance.now() - started;
+    fanoutStats.lastLatencyMs = ms;
+    if (ms > fanoutStats.maxLatencyMs) fanoutStats.maxLatencyMs = ms;
+  }, () => { fanoutStats.failed++; }).finally(() => { fanoutStats.inFlight--; });
+}
+
+export function fullStatePayload(json: string, seq: number, echo = false): string {
+  return STATE_PREFIX + json + ',"seq":' + seq + (echo ? ',"echo":true' : '') + '}';
+}
+
+export function deltaPayload(base: number, seq: number, opsJson: string, echo = false): string {
+  return '{"type":"state-delta","base":' + base + ',"seq":' + seq + (echo ? ',"echo":true' : '') + ',"ops":' + opsJson + '}';
+}
+
+export function currentRoomDoc(roomId: string): { seq: number; doc: any } {
+  const existing = getRoomDoc(roomId);
+  if (existing) return existing;
+  const topo = currentTopology(roomId);
+  const doc = topo ? sanitizeTopologyStrings(topo) : null;
+  const seq = setRoomDoc(roomId, doc);
+  return { seq, doc };
 }
 
 function broadcastRoom(ws: any, roomId: string, payload: string): void {
@@ -244,7 +448,9 @@ function releaseFanoutSubscription(roomId: string): void {
 export function pushRoomReset(roomId: string, topology: any): number {
   const connections = roomConnections.get(roomId);
   if (!connections || connections.size === 0) return 0;
-  const payload = JSON.stringify({ type: 'initial-state', state: sanitizeTopologyStrings(topology) });
+  const doc = sanitizeTopologyStrings(topology);
+  const seq = setRoomDoc(roomId, doc);
+  const payload = JSON.stringify({ type: 'initial-state', state: doc, seq });
   let sent = 0;
   for (const client of connections) {
     if (client.readyState !== 1 || !(client.data as WsData | undefined)?.joined) continue;
@@ -324,31 +530,153 @@ function stampIdentity(ws: any, roomId: string, msg: any): void {
   if (user?.color) msg.color = user.color; else delete msg.color;
 }
 
+function rawByteLength(message: any): number {
+  if (typeof message === 'string') return Buffer.byteLength(message, 'utf8');
+  return (message && message.byteLength) || 0;
+}
+
+function rateLimitedReply(ws: any, messageType: string): void {
+  try { ws.send(JSON.stringify({ type: 'rate-limited', messageType })); } catch {  }
+}
+
+function sendInitialState(ws: any, roomId: string): void {
+  const room = loadRoom(roomId);
+  const current = room ? currentRoomDoc(roomId) : null;
+  if (current && current.doc) {
+    ws.send(JSON.stringify({ type: 'initial-state', state: current.doc, seq: current.seq }));
+  } else {
+    ws.send(JSON.stringify({ type: 'initial-state', state: null, seq: current ? current.seq : 0 }));
+  }
+  const chatHistory = roomChatHistory.get(roomId);
+  if (chatHistory && chatHistory.length > 0) {
+    ws.send(JSON.stringify({ type: 'chat-history', messages: chatHistory }));
+  }
+}
+
+function handleStateMessage(ws: any, roomId: string, msg: any, rawLen: number): void {
+  const startedAt = performance.now();
+  try { handleStateMessageInner(ws, roomId, msg, rawLen); }
+  finally { noteStateMessage(performance.now() - startedAt); }
+}
+
+function handleStateMessageInner(ws: any, roomId: string, msg: any, rawLen: number): void {
+  const data = ws.data as WsData;
+  const changedChars = Array.isArray(msg.changed) ? Math.min(msg.changed.length * 520, 4 * 1024 * 1024) : 0;
+  const guestCap = data.role === 'guest'
+    ? Math.min(getMaxRoomSizeBytes(), Math.max(getMaxGuestRoomSizeBytes(), storedRoomBytes(roomId))) + 256 * 1024 + changedChars
+    : 0;
+  if (guestCap && rawLen > guestCap) {
+    ws.send(JSON.stringify({ type: 'error', code: 'room-too-large', error: 'This room is larger than guests may save. Sign in to keep editing, or remove large images and recordings.' }));
+    return;
+  }
+  const stateBudget = guestCap || getMaxRoomSizeBytes() + 64 * 1024;
+  const userKey = data.verifiedUserId ? 'u:' + data.verifiedUserId : null;
+  if (!checkWsByteBudget('state:' + data.connectionId, rawLen, stateBudget, WS_STATE_BYTES_PER_SEC)
+    || (userKey && !checkWsByteBudget('state:' + userKey, rawLen, stateBudget, WS_STATE_BYTES_PER_SEC))) {
+    rateLimitedReply(ws, 'state');
+    return;
+  }
+  const topologyValidation = validateTopology(msg.state, undefined, rawLen);
+  if (!topologyValidation.valid) {
+    ws.send(JSON.stringify({ type: 'error', error: topologyValidation.error || 'Invalid state data' }));
+    return;
+  }
+  let next = topologyValidation.sanitized;
+  let corrected = false;
+  const rawChanged = msg.changed !== undefined ? validChangedKeys(msg.changed) : null;
+  const changed = rawChanged ? rawChanged.map(remapChangedKey) : null;
+  const before = currentRoomDoc(roomId);
+  if (changed) {
+    const merged = mergeChangedOntoStored(before.doc || currentTopology(roomId), next, changed);
+    if (merged) {
+      const mv = validateTopology(merged, undefined, undefined, { stringsClean: true });
+      if (mv.valid) {
+        corrected = !deepEqual(mv.sanitized, next);
+        next = mv.sanitized;
+      }
+    }
+  }
+  const json = JSON.stringify(next);
+  const previousBytes = storedRoomBytes(roomId);
+  if (data.role === 'guest' && json.length > getMaxGuestRoomSizeBytes() && (json.length > previousBytes || !changed)) {
+    ws.send(JSON.stringify({ type: 'error', code: 'room-too-large', error: 'This room is larger than guests may save. Sign in to keep editing, or remove large images and recordings.' }));
+    return;
+  }
+  if (!storageQuotaAllows(json.length, previousBytes)) {
+    ws.send(JSON.stringify({ type: 'error', code: 'storage-full', error: STORAGE_QUOTA_ERROR }));
+    return;
+  }
+  const ops = before.doc ? diffDoc(before.doc, next) : null;
+  const seq = setRoomDoc(roomId, next);
+  let opsJson: string | null = null;
+  if (ops) {
+    opsJson = JSON.stringify(ops);
+    if (opsJson.length * 2 > json.length) opsJson = null;
+  }
+  let full: string | null = null;
+  const fullFor = () => (full ??= fullStatePayload(json, seq));
+  const delta = opsJson ? deltaPayload(before.seq, seq, opsJson) : null;
+  const connections = roomConnections.get(roomId);
+  if (connections) {
+    for (const client of connections) {
+      if (client === ws || client.readyState !== 1) continue;
+      const cd = client.data as WsData | undefined;
+      if (!cd?.joined) continue;
+      try { client.send(delta && cd.delta ? delta : fullFor()); } catch {  }
+    }
+  }
+  fanoutPublish(roomId, changed ? fanoutMergePayload(json, changed) : STATE_PREFIX + json + '}');
+  if (ws.readyState === 1) {
+    if (data.delta) {
+      ws.send(opsJson ? deltaPayload(before.seq, seq, opsJson, !corrected) : fullStatePayload(json, seq, !corrected));
+    } else if (corrected) {
+      ws.send(fullFor());
+    }
+  }
+  persistTopology(roomId, next, json, new Date().toISOString());
+}
+
 export const websocketHandlers = {
   open(ws: any) {
     const data = ws.data as WsData;
     if (!data?.roomId) return;
     data.connectionId = crypto.randomUUID();
     if (data.authenticated) {
-      data.role = resolveRoomRole(loadRoom(data.roomId), data.sessionUserId);
+      data.role = resolveRoomRole(loadRoom(data.roomId), socketIdentity(data), data.inviteRole);
       data.identityCheckedAt = Date.now();
       attachToRoom(ws);
     }
   },
 
   async message(ws: any, message: any) {
-    const roomId = (ws.data as WsData)?.roomId;
-    const connectionId = (ws.data as WsData)?.connectionId;
+    const data = ws.data as WsData;
+    const roomId = data?.roomId;
+    const connectionId = data?.connectionId;
     if (!roomId || !connectionId) return;
-    const rawLen = typeof message === 'string'
-      ? Buffer.byteLength(message, 'utf8')
-      : ((message && message.byteLength) || 0);
-    if (rawLen > getMaxRoomSizeBytes() + 64 * 1024) return;
+    const rawLen = rawByteLength(message);
+
+    if (!data.authenticated) {
+      data.preAuthMessages = (data.preAuthMessages || 0) + 1;
+      if (rawLen > PRE_AUTH_MAX_BYTES || data.preAuthMessages > PRE_AUTH_MAX_MESSAGES) {
+        try { ws.send(JSON.stringify({ type: 'auth-error', error: 'Authenticate first' })); } catch {  }
+        ws.close(4001, 'Not authenticated');
+        return;
+      }
+    } else {
+      if (rawLen > getMaxRoomSizeBytes() + 64 * 1024) return;
+      if (!checkWsRateLimit(connectionId, 'frame')
+        || !checkWsByteBudget('frame:' + connectionId, rawLen, getMaxRoomSizeBytes() + 64 * 1024, WS_BYTES_PER_SEC)) {
+        rateLimitedReply(ws, 'frame');
+        return;
+      }
+    }
+
     let msg;
     try { msg = JSON.parse(message.toString()); } catch { return; }
+    if (!msg || typeof msg !== 'object') return;
 
     if (msg.type === 'auth') {
-      if ((ws.data as WsData).authenticated) {
+      if (data.authenticated) {
         ws.send(JSON.stringify({ type: 'auth-ok', pingIntervalMs: WS_PING_INTERVAL_MS }));
         return;
       }
@@ -364,26 +692,28 @@ export const websocketHandlers = {
         ws.close(4001, 'Authentication failed');
         return;
       }
-      (ws.data as WsData).authenticated = true;
-      (ws.data as WsData).verifiedUserId = tokenValidation.collabUserId;
-      (ws.data as WsData).role = resolveRoomRole(loadRoom(roomId), tokenValidation.collabUserId);
-      (ws.data as WsData).identityCheckedAt = Date.now();
+      if (data.authenticated) return;
+      data.authenticated = true;
+      data.verifiedUserId = tokenValidation.collabUserId;
+      data.inviteRole = tokenValidation.inviteRole;
+      data.role = resolveRoomRole(loadRoom(roomId), tokenValidation.collabUserId, tokenValidation.inviteRole);
+      data.identityCheckedAt = Date.now();
       if (!attachToRoom(ws)) return;
       ws.send(JSON.stringify({ type: 'auth-ok', pingIntervalMs: WS_PING_INTERVAL_MS }));
       return;
     }
 
-    if (!(ws.data as WsData).authenticated) {
+    if (!data.authenticated) {
       ws.send(JSON.stringify({ type: 'auth-error', error: 'Authenticate first' }));
       ws.close(4001, 'Not authenticated');
       return;
     }
 
-    const validTypes = ['join', 'leave', 'presence', 'state', 'chat', 'cursor', 'typing', 'ping'];
+    const validTypes = ['join', 'leave', 'presence', 'state', 'chat', 'cursor', 'typing', 'ping', 'resync'];
     if (!msg.type || !validTypes.includes(msg.type)) return;
 
     const rateBucket = wsRateBucketFor(msg);
-    const wsUserKey = (ws.data as WsData)?.verifiedUserId ? 'u:' + (ws.data as WsData).verifiedUserId : null;
+    const wsUserKey = data.verifiedUserId ? 'u:' + data.verifiedUserId : null;
     if (!checkWsRateLimit(connectionId, rateBucket) || (wsUserKey && !checkWsRateLimit(wsUserKey, rateBucket))) {
       if (rateBucket === 'furnOp') {
         let echoOp: any = msg.furnOp;
@@ -396,13 +726,13 @@ export const websocketHandlers = {
           op: echoOp, retryAfterMs: wsRateLimitRetryAfterMs('furnOp')
         }));
       } else {
-        ws.send(JSON.stringify({ type: 'rate-limited', messageType: msg.type }));
+        rateLimitedReply(ws, msg.type);
       }
       return;
     }
 
     if (msg.type === 'ping') {
-      const pingUserId = (ws.data as WsData)?.userId;
+      const pingUserId = data.userId;
       if (pingUserId && presence.enabled()) {
         void presence.touch(roomId, pingUserId).catch(() => {  });
       }
@@ -410,19 +740,22 @@ export const websocketHandlers = {
       return;
     }
 
-    if (msg.type !== 'join' && !(ws.data as WsData).joined) {
+    if (msg.type !== 'join' && !data.joined) {
       ws.send(JSON.stringify({ type: 'error', code: 'join-required', error: 'Join the room before sending messages' }));
       return;
     }
 
-    const messageStr = message.toString();
     const maxSize = (msg.type === 'state' && msg.state) ? getMaxRoomSizeBytes() + 64 * 1024 : 1024;
-    if (Buffer.byteLength(messageStr, 'utf8') > maxSize) return;
+    if (rawLen > maxSize) return;
+
+    if (msg.type === 'resync') {
+      scheduleResync(ws);
+      return;
+    }
 
     if (isWriteAction(msg)) {
       if (!revalidateSocketIdentity(ws)) return;
-      const role = (ws.data as WsData).role;
-      if (!canWrite(role, isRoomViewOnly(roomId))) {
+      if (!canWrite(data.role, isRoomViewOnly(roomId))) {
         denyWrite(ws, msg);
         return;
       }
@@ -449,24 +782,35 @@ export const websocketHandlers = {
       return;
     }
 
-    if (msg.type === 'join' && msg.user) {
-      const userId = msg.user.id;
-      if (!userId || !isValidUUID(userId)) return;
-
-      const verifiedUserId = (ws.data as WsData)?.verifiedUserId;
-      if (verifiedUserId) {
-        if (userId !== verifiedUserId) {
+    if (msg.type === 'join' && msg.user && typeof msg.user === 'object') {
+      let userId = msg.user.id;
+      if (data.verifiedUserId) {
+        if (userId !== data.verifiedUserId) {
           ws.send(JSON.stringify({ type: 'error', error: 'User ID mismatch with session token' }));
           return;
         }
+      } else if (data.sessionUserId) {
+        if (userId !== data.sessionUserId) {
+          userId = data.sessionUserId;
+          ws.send(JSON.stringify({ type: 'identity', userId }));
+        }
+      } else if (data.assignedUserId) {
+        if (userId !== data.assignedUserId) {
+          userId = data.assignedUserId;
+          ws.send(JSON.stringify({ type: 'identity', userId }));
+        }
       }
+      if (!userId || !isValidUUID(userId)) return;
+      if (data.userId && data.userId !== userId) return;
 
       let rawName = msg.user.name;
       if (rawName && typeof rawName === 'string') {
         rawName = rawName.substring(0, 30).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;').trim();
+      } else {
+        rawName = '';
       }
-      msg.user = { id: userId, name: rawName || '', color: msg.user.color || '' };
-      const userName = rawName?.toLowerCase().trim();
+      msg.user = { id: userId, name: rawName, color: typeof msg.user.color === 'string' ? msg.user.color.slice(0, 32) : '' };
+      const userName = rawName.toLowerCase().trim();
       const users = roomUsers.get(roomId)!;
 
       if (!roomUsedNames.has(roomId)) roomUsedNames.set(roomId, new Map());
@@ -475,12 +819,13 @@ export const websocketHandlers = {
       let clusterPresence: Map<string, any> | null = null;
       if (presence.enabled()) {
         try { clusterPresence = await presence.list(roomId); } catch { clusterPresence = null; }
-        if (ws.readyState !== 1 || !(ws.data as WsData).attached) return;
+        if (ws.readyState !== 1 || !data.attached) return;
       }
 
       const existingUser = users.get(userId);
       const isNameChange = existingUser && existingUser.name?.toLowerCase().trim() !== userName;
       const isNewUser = !existingUser;
+      const firstJoinOnSocket = !data.joined;
 
       if (isNameChange && !getSettings().nameChangeEnabled) {
         ws.send(JSON.stringify({ type: 'name-rejected', reason: 'Name changes are disabled on this instance' }));
@@ -508,8 +853,10 @@ export const websocketHandlers = {
         usedNames.set(userName, userId);
       }
 
-      (ws.data as WsData).userId = userId;
-      (ws.data as WsData).joined = true;
+      data.userId = userId;
+      data.joined = true;
+      data.delta = msg.delta === 1 || msg.delta === true;
+      trackUserSocket(roomId, userId, ws);
       users.delete(userId);
       users.set(userId, msg.user);
       const existingUsers = Array.from(users.values()).filter(u => u.id !== userId);
@@ -530,39 +877,23 @@ export const websocketHandlers = {
       }
       if (existingUsers.length > 0) ws.send(JSON.stringify({ type: 'users', users: existingUsers }));
 
+      if (firstJoinOnSocket) sendInitialState(ws, roomId);
       if (isNewUser) {
-        const room = loadRoom(roomId);
-        const topo = room ? currentTopology(roomId) : null;
-        if (room && topo) {
-          ws.send(JSON.stringify({ type: 'initial-state', state: sanitizeTopologyStrings(topo) }));
-        } else {
-          ws.send(JSON.stringify({ type: 'initial-state', state: null }));
-        }
-        const chatHistory = roomChatHistory.get(roomId);
-        if (chatHistory && chatHistory.length > 0) {
-          ws.send(JSON.stringify({ type: 'chat-history', messages: chatHistory }));
-        }
         db.addActivityLog({ timestamp: new Date().toISOString(), roomId, userId, userName: rawName, eventType: "join" });
       }
 
       void presence.set(roomId, userId, msg.user).catch(() => {  });
 
-      ws.send(JSON.stringify({
-        type: 'permissions',
-        role: (ws.data as WsData).role || 'guest',
-        canWrite: canWrite((ws.data as WsData).role, isRoomViewOnly(roomId)),
-        viewOnly: isRoomViewOnly(roomId),
-        pingIntervalMs: WS_PING_INTERVAL_MS
-      }));
+      sendPermissions(ws, roomId);
 
-      const joinMsg = JSON.stringify(msg);
+      const joinMsg = JSON.stringify({ type: 'join', user: msg.user });
       const connections = roomConnections.get(roomId);
       if (connections) {
         connections.forEach(client => { if (client !== ws && client.readyState === 1) client.send(joinMsg); });
       }
       fanoutPublish(roomId, joinMsg);
     } else if (msg.type === 'presence') {
-      const wsUserId = (ws.data as WsData)?.userId;
+      const wsUserId = data.userId;
       if (!wsUserId) return;
       stampIdentity(ws, roomId, msg);
       const users = roomUsers.get(roomId);
@@ -582,42 +913,8 @@ export const websocketHandlers = {
       }
       broadcastRoom(ws, roomId, JSON.stringify(msg));
     } else if (msg.type === 'state') {
-      if (msg.state) {
-        const topologyValidation = validateTopology(msg.state);
-        if (!topologyValidation.valid) {
-          ws.send(JSON.stringify({ type: 'error', error: topologyValidation.error || 'Invalid state data' }));
-          return;
-        }
-        let next = topologyValidation.sanitized;
-        let corrected = false;
-        const rawChanged = msg.changed !== undefined ? validChangedKeys(msg.changed) : null;
-        const changed = rawChanged ? rawChanged.map(remapChangedKey) : null;
-        if (changed) {
-          const merged = mergeChangedOntoStored(currentTopology(roomId), next, changed);
-          if (merged) {
-            const mv = validateTopology(merged);
-            if (mv.valid) {
-              corrected = JSON.stringify(mv.sanitized) !== JSON.stringify(next);
-              next = mv.sanitized;
-            }
-          }
-        }
-        const json = JSON.stringify(next);
-        const previousBytes = storedRoomBytes(roomId);
-        if ((ws.data as WsData).role === 'guest' && json.length > getMaxGuestRoomSizeBytes() && json.length > previousBytes) {
-          ws.send(JSON.stringify({ type: 'error', code: 'room-too-large', error: 'This room is larger than guests may save. Sign in to keep editing, or remove large images and recordings.' }));
-          return;
-        }
-        if (!storageQuotaAllows(json.length, previousBytes)) {
-          ws.send(JSON.stringify({ type: 'error', code: 'storage-full', error: STORAGE_QUOTA_ERROR }));
-          return;
-        }
-        broadcastRoom(ws, roomId, STATE_PREFIX + json + '}');
-        if (corrected && ws.readyState === 1) ws.send(STATE_PREFIX + json + '}');
-        persistTopology(roomId, next, json, new Date().toISOString());
-      } else {
-        return;
-      }
+      if (!msg.state) return;
+      handleStateMessage(ws, roomId, msg, rawLen);
     } else if (msg.type !== 'join') {
       stampIdentity(ws, roomId, msg);
       broadcastRoom(ws, roomId, JSON.stringify(msg));
@@ -626,11 +923,21 @@ export const websocketHandlers = {
   },
 
   close(ws: any) {
-    const roomId = (ws.data as WsData)?.roomId;
-    const userId = (ws.data as WsData)?.userId;
-    const verifiedUserId = (ws.data as WsData)?.verifiedUserId;
-    if (!roomId || !(ws.data as WsData)?.attached) return;
-    (ws.data as WsData).attached = false;
+    const data = ws.data as WsData;
+    const rs = resyncState.get(ws);
+    if (rs?.timer) { clearTimeout(rs.timer); rs.timer = undefined; }
+    if (data?.clientIp && !(data as any).ipReleased) {
+      (data as any).ipReleased = true;
+      noteWsSocketClose(data.clientIp);
+    }
+    if (data?.connectionId) {
+      forgetWsBudgets(data.connectionId);
+    }
+    const roomId = data?.roomId;
+    const userId = data?.userId;
+    const verifiedUserId = data?.verifiedUserId;
+    if (!roomId || !data?.attached) return;
+    data.attached = false;
     const connections = roomConnections.get(roomId);
     if (connections) {
       connections.delete(ws);
@@ -639,7 +946,8 @@ export const websocketHandlers = {
         releaseFanoutSubscription(roomId);
       }
     }
-    if (userId) {
+    const otherTabs = userId ? untrackUserSocket(roomId, userId, ws) : 0;
+    if (userId && otherTabs === 0) {
       const users = roomUsers.get(roomId);
       if (users) {
         const user = users.get(userId);
@@ -667,9 +975,11 @@ export const websocketHandlers = {
       meta.connectedUsers = Math.max(0, meta.connectedUsers - 1);
       if (meta.connectedUsers === 0) {
         const room = loadRoom(roomId);
-        const identity = verifiedUserId || (ws.data as WsData)?.sessionUserId;
+        const identity = verifiedUserId || data?.sessionUserId;
         meta.ownerWasLast = !!(room?.ownerUserId && identity === room.ownerUserId);
-        meta.lastLeaverWasUser = !!identity && ((ws.data as WsData)?.role || 'guest') !== 'guest';
+        let realUser = false;
+        if (identity) { try { realUser = !!db.getUserById(identity); } catch { realUser = false; } }
+        meta.lastLeaverWasUser = realUser || (!!identity && (data?.role || 'guest') !== 'guest' && data?.role !== 'viewer');
         if (room) {
           if (room.destruct.mode === "empty") {
             scheduleEmptyDestruction(roomId, room.ownerUserId ? undefined : EMPTY_DESTRUCT_OWNERLESS_GRACE_MS);

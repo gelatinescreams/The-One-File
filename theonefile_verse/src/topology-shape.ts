@@ -122,7 +122,7 @@ export function enforceTopologyShape(topology: any, report?: ShapeReport): any {
   if (!topology || typeof topology !== "object" || Array.isArray(topology)) return topology;
   const unsafe = new Set<string>();
   collectUnsafeIds(topology, "", unsafe, 0);
-  let out = unsafe.size ? rewriteIds(topology, unsafe, 0) : topology;
+  const out = unsafe.size ? rewriteIds(topology, unsafe, 0) : topology;
   const scrubbed = scrubColors(out, 0);
   if (out.recordings !== undefined) out.recordings = normalizeRecordings(out.recordings);
   if (report) { report.remappedIds = unsafe.size; report.scrubbedColors = scrubbed; }

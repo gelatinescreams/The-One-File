@@ -1,10 +1,10 @@
 import * as network from "../network";
-import * as db from "../database";
 import { getSettings, isValidUUID } from "../config";
 import { getClientIP, apiError, validateRequestCsrf, csrfReject, validateAdminUser, readJsonLimited, getUserTokenFromRequest } from "../security";
 import * as oidc from "../oidc";
 import { checkRateLimit } from "../rate-limit";
-import { roomConnections, loadRoom, currentTopology, type Room } from "../rooms";
+import { roomConnections, loadRoom, currentTopology, isRoomViewOnly, type Room } from "../rooms";
+import { resolveRoomRole, canWrite } from "../websocket";
 import { checkRoomAccess, type RoomCaller } from "./room";
 import { fetchLatestFromGitHub, theOneFileHtml } from "../rooms";
 
@@ -43,7 +43,7 @@ export function roomProbeTargets(topology: any): Set<string> {
   return out;
 }
 
-async function authorizeRoomMember(req: Request, roomId: unknown, corsHeaders: Record<string, string>): Promise<{ room?: Room; caller?: RoomCaller; response?: Response }> {
+async function authorizeRoomMember(req: Request, roomId: unknown, corsHeaders: Record<string, string>, requireEdit = false): Promise<{ room?: Room; caller?: RoomCaller; response?: Response }> {
   if (typeof roomId !== "string" || !isValidUUID(roomId)) {
     return { response: Response.json({ error: "Valid room ID required" }, { status: 400, headers: corsHeaders }) };
   }
@@ -51,6 +51,9 @@ async function authorizeRoomMember(req: Request, roomId: unknown, corsHeaders: R
   if (!room) return { response: Response.json({ error: "Room not found" }, { status: 404, headers: corsHeaders }) };
   const access = await checkRoomAccess(req, room);
   if (!access.ok) return { response: Response.json({ error: access.error }, { status: access.status, headers: corsHeaders }) };
+  if (requireEdit && !canWrite(resolveRoomRole(room, access.caller?.userId, access.caller?.inviteRole), isRoomViewOnly(room.id))) {
+    return { response: Response.json({ error: "Only people who can edit this room can scan the network" }, { status: 403, headers: corsHeaders }) };
+  }
   return { room, caller: access.caller };
 }
 
@@ -78,6 +81,11 @@ async function authorizeScanCancel(req: Request, id: string): Promise<boolean> {
   return !!rec && rec.owner === caller.key;
 }
 
+async function sessionUser(req: Request) {
+  const token = getUserTokenFromRequest(req);
+  return token ? await oidc.validateUserSessionToken(token) : null;
+}
+
 function randomScanSuffix(): string {
   return oidc.generateSecureToken(16).replace(/[^A-Za-z0-9]/g, "").slice(0, 22);
 }
@@ -90,10 +98,12 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     if (!settings.probeEnabled) {
       return Response.json({ error: "Probing is disabled" }, { status: 403, headers: corsHeaders });
     }
-    const probeToken = getUserTokenFromRequest(req);
-    const probeUser = probeToken ? await oidc.validateUserSessionToken(probeToken) : null;
+    const probeUser = await sessionUser(req);
     if (!probeUser) {
       return Response.json({ error: "Probing requires login" }, { status: 401, headers: corsHeaders });
+    }
+    if (settings.probeAdminOnly && probeUser.role !== "admin") {
+      return Response.json({ error: "Probing requires admin access" }, { status: 403, headers: corsHeaders });
     }
     const clientIP = getClientIP(req);
     if (!(await checkRateLimit(clientIP, "probe", settings, 60))) {
@@ -131,10 +141,12 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     if (!settings.probeEnabled) {
       return Response.json({ error: "Probing is disabled" }, { status: 403, headers: corsHeaders });
     }
-    const probeToken = getUserTokenFromRequest(req);
-    const probeUser = probeToken ? await oidc.validateUserSessionToken(probeToken) : null;
+    const probeUser = await sessionUser(req);
     if (!probeUser) {
       return Response.json({ error: "Probing requires login" }, { status: 401, headers: corsHeaders });
+    }
+    if (settings.probeAdminOnly && probeUser.role !== "admin") {
+      return Response.json({ error: "Probing requires admin access" }, { status: 403, headers: corsHeaders });
     }
     const clientIP = getClientIP(req);
     if (!(await checkRateLimit(clientIP, "probe-batch", settings, 30))) {
@@ -185,6 +197,8 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (!adminUser) {
         return Response.json({ error: "Discovery requires admin access" }, { status: 401, headers: corsHeaders });
       }
+    } else if (!(await sessionUser(req))) {
+      return Response.json({ error: "Discovery requires login" }, { status: 401, headers: corsHeaders });
     }
     const clientIP = getClientIP(req);
     if (!(await checkRateLimit(clientIP, "discover", settings))) {
@@ -192,7 +206,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     }
     try {
       const body = await readJsonLimited(req, NETWORK_BODY_CAP);
-      const member = await authorizeRoomMember(req, body.roomId, corsHeaders);
+      const member = await authorizeRoomMember(req, body.roomId, corsHeaders, true);
       if (member.response) return member.response;
       const roomId = member.room!.id;
       let cidrs: string[] = [];
@@ -235,28 +249,30 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         snmpCommunity: (typeof body.options?.snmpCommunity === "string" && /^[a-zA-Z0-9._-]{1,64}$/.test(body.options.snmpCommunity)) ? body.options.snmpCommunity : "public",
         ports: Array.isArray(body.options?.ports) ? body.options.ports.filter((p: unknown) => typeof p === "number" && network.validatePort(p)).slice(0, 256) : [],
       };
-      const connections = roomConnections.get(roomId);
       await network.startDiscovery(
         taskId,
         roomId,
         cidrs,
         options,
         (percent, scanned, total, rangeIndex, totalRanges) => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const msg = JSON.stringify({ type: "discovery-progress", taskId, percent, scanned, total, rangeIndex, totalRanges });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
         (host) => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const msg = JSON.stringify({ type: "discovery-found", taskId, host: network.sanitizeScanText(host) });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
         (totalFound) => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const msg = JSON.stringify({ type: "discovery-complete", taskId, totalFound });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
       );
@@ -290,6 +306,8 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (!adminUser) {
         return Response.json({ error: "Discovery requires admin access" }, { status: 401, headers: corsHeaders });
       }
+    } else if (!(await sessionUser(req))) {
+      return Response.json({ error: "Discovery requires login" }, { status: 401, headers: corsHeaders });
     }
     const clientIP = getClientIP(req);
     if (!(await checkRateLimit(clientIP, "deepscan", settings, 10, 120))) {
@@ -297,14 +315,14 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     }
     try {
       const body = await readJsonLimited(req, NETWORK_BODY_CAP);
-      const member = await authorizeRoomMember(req, body.roomId, corsHeaders);
+      const member = await authorizeRoomMember(req, body.roomId, corsHeaders, true);
       if (member.response) return member.response;
       const roomId = member.room!.id;
       const ip = body.ip;
       if (!ip || typeof ip !== "string" || !network.validateIPv4(ip)) {
         return Response.json({ error: "Valid IP address required" }, { status: 400, headers: corsHeaders });
       }
-      if (!network.isRFC1918(ip)) {
+      if (!network.isRFC1918(ip) || network.isBlockedIPv4(ip)) {
         return Response.json({ error: "Only private IP addresses allowed for deep scan" }, { status: 400, headers: corsHeaders });
       }
       if (network.hasActiveDeepScan(ip)) {
@@ -315,28 +333,30 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         : [];
       const scanId = `deepscan-${ip}-${randomScanSuffix()}`;
       rememberScanOwner(scanId, (await scanCallerKey(req)).key, roomId);
-      const connections = roomConnections.get(roomId);
       await network.startDeepScan(
         scanId,
         ip,
         existingPorts,
         (percent, scanned, total) => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const msg = JSON.stringify({ type: "deepscan-progress", scanId, ip, percent, scanned, total });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
         (newPorts, newServices, containers) => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const newIcons = network.getServiceIcons(newPorts);
             const msg = JSON.stringify({ type: "deepscan-update", scanId, ip, newPorts, newServices: network.sanitizeScanText(newServices), containers: network.sanitizeScanText(containers), newIcons });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
         () => {
+          const connections = roomConnections.get(roomId);
           if (connections) {
             const msg = JSON.stringify({ type: "deepscan-complete", scanId, ip });
-            for (const ws of connections) ws.send(msg);
+            for (const ws of connections) { try { ws.send(msg); } catch {  } }
           }
         },
       );

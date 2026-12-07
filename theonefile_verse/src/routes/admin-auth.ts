@@ -144,14 +144,11 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (redis.isRedisConnected()) await redis.deleteSessionToken(userToken);
     }
 
-    const clearCookies = [
-      oidc.getClearCookie("collab_token", isHttpsRequest(req)),
-      oidc.getClearCookie("user_token", isHttpsRequest(req))
-    ].join(", ");
+    const logoutHeaders = new Headers({ ...corsHeaders, "Content-Type": "application/json" });
+    logoutHeaders.append("Set-Cookie", oidc.getClearCookie("collab_token", isHttpsRequest(req)));
+    logoutHeaders.append("Set-Cookie", oidc.getClearCookie("user_token", isHttpsRequest(req)));
 
-    return new Response(JSON.stringify({ success: true }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json", "Set-Cookie": clearCookies }
-    });
+    return new Response(JSON.stringify({ success: true }), { headers: logoutHeaders });
   }
 
   return null;

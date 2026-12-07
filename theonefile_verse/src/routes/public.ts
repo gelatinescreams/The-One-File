@@ -1,11 +1,13 @@
 import { join } from "path";
 import { createHash } from "crypto";
 import * as oidc from "../oidc";
-import * as db from "../database";
-import * as redis from "../redis";
-import { APP_VERSION, getSettings, isValidUUID, getAdminPath, REDIS_FANOUT } from "../config";
-import { serveHtml, securityHeaders, getUserTokenFromRequest, validateAdminUser, relativeRedirect } from "../security";
+import { APP_VERSION, getSettings, isValidUUID, getAdminPath } from "../config";
+import { serveHtml, getSecurityHeaders, securityHeaders, getUserTokenFromRequest, validateAdminUser, relativeRedirect } from "../security";
 import { theOneFileHtml, loadRoom } from "../rooms";
+import { prepareRoomHtml } from "../csp";
+
+const ROOM_SHELL_CACHE_MAX = 32;
+const roomShellCache: WeakMap<object, Map<string, Uint8Array>> = new WeakMap();
 
 interface StaticRec { etag: string; type: string; cache: string; raw: Uint8Array; gz: Uint8Array | null; sri?: string }
 
@@ -78,27 +80,6 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     return Response.json({ version: APP_VERSION }, { headers: corsHeaders });
   }
 
-  if (path === "/api/health" && req.method === "GET") {
-    const uptime = process.uptime();
-    let dbOk = false;
-    try { dbOk = db.healthCheck(); } catch {}
-    let redisOk = false;
-    try { redisOk = await redis.ping(); } catch {}
-    const status = dbOk ? "ok" : "degraded";
-    return Response.json({
-      status,
-      version: APP_VERSION,
-      uptime: Math.floor(uptime),
-      components: { database: dbOk ? "ok" : "error", redis: redisOk ? "ok" : "unavailable" },
-      cluster: {
-        redisConnected: redis.isRedisConnected(),
-        fanout: REDIS_FANOUT,
-        instanceId: redis.INSTANCE_ID
-      },
-      rooms: db.countRooms()
-    }, { headers: corsHeaders });
-  }
-
   if (path === "/api/theme" && req.method === "GET") {
     const authSettings = oidc.getAuthSettings();
     return Response.json({
@@ -133,12 +114,10 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       }
     }
 
-    const roomCsrfToken = oidc.generateCsrfToken();
     const safeRoomConfig = JSON.stringify({
       roomId: id,
       roomHasPassword: !!room.passwordHash && !isAdmin,
       isAdmin,
-      csrfToken: roomCsrfToken,
       isCreator: isOwner || isAdmin,
       defaultRoomTheme: settings.defaultRoomTheme || '',
       forceWelcomeModal: settings.forceWelcomeModal || false,
@@ -157,6 +136,9 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       settings.enable3d !== false ? integrityAttr("/collab-3d.js") : Promise.resolve("")
     ]);
 
+    const prepared = prepareRoomHtml(theOneFileHtml);
+    const cspInfo = prepared.info;
+    const handlerJson = JSON.stringify({ exact: cspInfo.handlerExact, patterns: cspInfo.handlerPatterns }).replace(/</g, "\\u003c");
     const threeDTag = settings.enable3d !== false ? `<script type="module" src="/collab-3d.js"${sri3d}></script>\n` : '';
     const configBlock = `<script type="application/json" id="room-config">${safeRoomConfig}</script>
 <link rel="stylesheet" href="/collab.css">
@@ -165,11 +147,24 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
 <script src="/collab-save-hook.js"${sriSaveHook}></script>
 ${threeDTag}</body>`;
 
-    const injectedHtml = theOneFileHtml
-      .replace('<head>', `<head><script src="/collab-init.js"${sriInit}></script>`)
-      .replace(/<\/body>\s*<\/html>\s*$/i, configBlock + "\n</html>");
-
-    return serveHtml(injectedHtml, 'room', req);
+    const buildHtml = () => prepared.html
+      .replace('<head>', () => `<head><script type="application/json" id="csp-handlers">${handlerJson}</script><script src="/collab-init.js"${sriInit}></script>`)
+      .replace(/<\/body>\s*<\/html>\s*$/i, () => configBlock + "\n</html>");
+    const headers: Record<string, string> = { "Content-Type": "text/html; charset=utf-8", ...getSecurityHeaders('room', cspInfo), "Vary": "Accept-Encoding" };
+    if (!(req.headers.get('accept-encoding') || '').includes('gzip')) return new Response(buildHtml(), { headers });
+    const variantKey = `${sriInit}|${configBlock}`;
+    let variants = roomShellCache.get(prepared);
+    if (!variants) { variants = new Map(); roomShellCache.set(prepared, variants); }
+    let gz = variants.get(variantKey);
+    if (gz) {
+      variants.delete(variantKey);
+    } else {
+      gz = Bun.gzipSync(Buffer.from(buildHtml()));
+      if (variants.size >= ROOM_SHELL_CACHE_MAX) variants.delete(variants.keys().next().value as string);
+    }
+    variants.set(variantKey, gz);
+    headers["Content-Encoding"] = "gzip";
+    return new Response(gz as BodyInit, { headers });
   }
 
   if (path === "/" || path === "/index.html") {

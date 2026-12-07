@@ -46,11 +46,13 @@
       var email = document.getElementById('email').value;
       var pwd = document.getElementById('password').value;
       var confirmVal = document.getElementById('confirm').value;
+      var setupTokenVal = ((document.getElementById('setup-token') || {}).value || '').trim();
+      if (!setupTokenVal) { error.textContent = 'Enter the setup token from the server log'; error.setAttribute('role', 'alert'); error.classList.add('active'); return; }
       if (!email || !email.includes('@')) { error.textContent = 'Please enter a valid email'; error.setAttribute('role', 'alert'); error.classList.add('active'); return; }
       if (pwd.length < 8) { error.textContent = 'Password must be at least 8 characters'; error.setAttribute('role', 'alert'); error.classList.add('active'); return; }
       if (pwd !== confirmVal) { error.textContent = 'Passwords do not match'; error.setAttribute('role', 'alert'); error.classList.add('active'); return; }
       try {
-        var res = await fetch('/api/setup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pwd }) });
+        var res = await fetch('/api/setup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pwd, setupToken: (document.getElementById('setup-token') || {}).value || '' }) });
         var d = await res.json();
         if (res.ok && d.success) { window.location.href = '/' + (pageData.adminPath || 'admin'); }
         else { error.textContent = d.error || 'Setup failed'; error.setAttribute('role', 'alert'); error.classList.add('active'); }

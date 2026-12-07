@@ -1,13 +1,15 @@
 import * as oidc from "../oidc";
 import * as db from "../database";
-import { getSettings, isValidUUID, getMaxRoomSizeBytes, getMaxGuestRoomSizeBytes } from "../config";
-import { getClientIP, apiError, validateRequestCsrf, csrfReject, getUserTokenFromRequest, validateAdminUser, readJsonLimited, readTextLimited, readBodyLimited } from "../security";
-import { checkRateLimit } from "../rate-limit";
+import { getSettings, isValidUUID, getMaxRoomSizeBytes, getMaxGuestRoomSizeBytes, isHttpsRequest, getEmailLinkOrigin } from "../config";
+import * as mailer from "../mailer";
+import { getClientIP, apiError, validateRequestCsrf, csrfReject, getUserTokenFromRequest, readJsonLimited, readTextLimited, readBodyLimited } from "../security";
+import { checkRateLimit, checkEmailRateLimit } from "../rate-limit";
 import { generateWsSessionToken, generateRoomAccessToken, validateRoomAccessTokenAsync, WS_TOKEN_EXPIRY } from "../tokens";
 import { loadRoom, saveRoom, deleteRoomData, scheduleDestruction, hashPassword, verifyPassword, validateTopology, sendWebhook, storageQuotaAllows, STORAGE_QUOTA_ERROR, type Room } from "../rooms";
-import { writeBlob, readBlob, checkAssetQuota } from "../assets";
+import { writeBlob, blobExists, assetPath, checkAssetQuota } from "../assets";
 import { createHash } from "crypto";
-import { resolveRoomRole, canWrite, broadcastRoomPermissions } from "../websocket";
+import { resolveRoomRole, canWrite, canManageRoom, broadcastRoomPermissions, refreshRoomRoles, refreshUserSockets, revokeInviteAccess, type RoomRole } from "../websocket";
+import { createInviteToken, verifyInviteToken, revokeRoomInvites, inviteCookieName, inviteRoleFromCookies, INVITE_MAX_HOURS, type InviteRole } from "../invites";
 import { isRoomViewOnly, setRoomViewOnly } from "../rooms";
 
 const VIEW_ONLY_BODY_CAP = 1024;
@@ -24,7 +26,7 @@ function extractRoomAccessCookie(cookies: string, prodMode: boolean): string {
   return match ? match[1] : '';
 }
 
-export interface RoomCaller { userId?: string; via: 'session' | 'anon' }
+export interface RoomCaller { userId?: string; via: 'session' | 'anon'; inviteRole?: InviteRole }
 
 async function identifyRoomCaller(req: Request, _roomId: string): Promise<RoomCaller> {
   const userToken = getUserTokenFromRequest(req);
@@ -50,11 +52,160 @@ export async function checkRoomAccess(req: Request, room: Room): Promise<RoomAcc
     }
   }
   const caller = await identifyRoomCaller(req, room.id);
+  caller.inviteRole = inviteRoleFromCookies(req.headers.get('cookie'), room.id);
   if (roomRequiresSignIn(room) && !caller.userId) {
     return { ok: false, status: 401, error: "Authentication required" };
   }
   return { ok: true, caller };
 }
+
+export function assetRoomFor(req: Request, url: URL): string | null {
+  const q = url.searchParams.get("room");
+  if (q && isValidUUID(q)) return q;
+  const ref = req.headers.get("referer");
+  if (ref) {
+    try {
+      const m = new URL(ref).pathname.match(/^\/s\/([0-9a-f-]{36})$/i);
+      if (m && isValidUUID(m[1])) return m[1];
+    } catch {  }
+  }
+  return null;
+}
+
+async function sessionUser(req: Request): Promise<db.User | null> {
+  const token = getUserTokenFromRequest(req);
+  if (!token) return null;
+  try { return await oidc.validateUserSessionToken(token); } catch { return null; }
+}
+
+const MEMBER_ROLES = new Set(["owner", "editor", "viewer"]);
+const INVITE_ROLES = new Set(["editor", "viewer"]);
+
+function inviteCookie(roomId: string, token: string, maxAgeSeconds: number, secure: boolean): string {
+  const flags = secure ? "; HttpOnly; Secure; SameSite=Lax; Path=/" : "; HttpOnly; SameSite=Lax; Path=/";
+  return `${inviteCookieName(roomId)}=${token}; Max-Age=${Math.max(60, Math.floor(maxAgeSeconds))}${flags}`;
+}
+
+async function handleMembers(req: Request, path: string, corsHeaders: Record<string, string>): Promise<Response | null> {
+  const m = path.match(/^\/api\/room\/([\w-]+)\/(members|members\/([\w-]+)|default-role|invites|invite\/accept)$/);
+  if (!m) return null;
+  const id = m[1];
+  const what = m[3] ? "member" : m[2];
+  if (!isValidUUID(id)) return Response.json({ error: "Invalid room ID" }, { status: 400, headers: corsHeaders });
+  const room = loadRoom(id);
+  if (!room) return Response.json({ error: "Room not found" }, { status: 404, headers: corsHeaders });
+  if (req.method !== "GET" && !validateRequestCsrf(req)) return csrfReject(corsHeaders);
+  const settings = getSettings();
+  if (!(await checkRateLimit(getClientIP(req), `room-members-${id}`, settings, 120, 60))) {
+    return Response.json({ error: "Too many requests. Try again later." }, { status: 429, headers: corsHeaders });
+  }
+  const user = await sessionUser(req);
+
+  if (what === "invite/accept" && req.method === "POST") {
+    try {
+      const body = await readJsonLimited(req, JSON_BODY_CAP);
+      const invite = verifyInviteToken(body?.token, id);
+      if (!invite) return Response.json({ error: "This invite link is invalid or has expired" }, { status: 400, headers: corsHeaders });
+      if (user) {
+        const current: RoomRole = resolveRoomRole(room, user.id);
+        if (current !== "owner" && current !== "admin") {
+          const existing = db.getRoomMemberRole(id, user.id);
+          if (!existing || (existing === "viewer" && invite.role === "editor")) {
+            db.setRoomMember(id, user.id, invite.role, null);
+            try { refreshUserSockets(user.id); } catch {  }
+          }
+        }
+        return Response.json({ role: resolveRoomRole(loadRoom(id), user.id), member: true }, { headers: corsHeaders });
+      }
+      const prodMode = oidc.getAuthSettings().productionMode;
+      return Response.json({ role: invite.role, member: false }, {
+        headers: { ...corsHeaders, "Set-Cookie": inviteCookie(id, body.token, (invite.exp - Date.now()) / 1000, prodMode || isHttpsRequest(req)) }
+      });
+    } catch (e: any) { return apiError(e, corsHeaders); }
+  }
+
+  const role = user ? resolveRoomRole(room, user.id) : null;
+  if (!user || !canManageRoom(role || undefined)) {
+    return Response.json({ error: "Only the room owner or an admin can manage members" }, { status: 403, headers: corsHeaders });
+  }
+  const audit = (action: string, details?: any) => {
+    try { db.addAuditLog({ timestamp: new Date().toISOString(), action, actor: user.id, actorIp: getClientIP(req), targetType: "room", targetId: id, details }); } catch {  }
+  };
+
+  try {
+    if (what === "members" && req.method === "GET") {
+      const owner = room.ownerUserId ? db.getUserById(room.ownerUserId) : null;
+      return Response.json({
+        defaultRole: room.defaultRole === "viewer" ? "viewer" : "editor",
+        owner: owner ? { userId: owner.id, email: owner.email, displayName: owner.displayName || null } : null,
+        members: db.listRoomMembers(id).map(x => ({ userId: x.userId, email: x.email || null, displayName: x.displayName || null, role: x.role }))
+      }, { headers: corsHeaders });
+    }
+    if (what === "members" && req.method === "PUT") {
+      const body = await readJsonLimited(req, JSON_BODY_CAP);
+      if (!MEMBER_ROLES.has(body?.role)) return Response.json({ error: "Role must be owner, editor or viewer" }, { status: 400, headers: corsHeaders });
+      let target: db.User | null = null;
+      if (typeof body.userId === "string" && isValidUUID(body.userId)) target = db.getUserById(body.userId);
+      else if (typeof body.email === "string" && body.email.length <= 254) {
+        if (!(await checkRateLimit("u:" + user.id, "member-email-lookup", settings, 30, 3600))) {
+          return Response.json({ error: "Too many people added by email. Try again later." }, { status: 429, headers: corsHeaders });
+        }
+        target = db.getUserByEmail(body.email.trim().toLowerCase());
+      }
+      if (!target) return Response.json({ error: "No account with that email exists on this server" }, { status: 404, headers: corsHeaders });
+      if (room.ownerUserId === target.id) return Response.json({ error: "The room creator is always an owner" }, { status: 400, headers: corsHeaders });
+      const wasMember = db.getRoomMemberRole(id, target.id) !== null;
+      db.setRoomMember(id, target.id, body.role, user.id);
+      try { refreshUserSockets(target.id); } catch {  }
+      audit("room_member_set", { userId: target.id, role: body.role });
+      if (!wasMember && target.email && target.id !== user.id) {
+        const origin = getEmailLinkOrigin("room invitation");
+        if (origin && await checkEmailRateLimit(target.email, "room_invite", settings)) {
+          const to = target.email;
+          const inviter = user.displayName || user.email || "Someone";
+          setTimeout(() => {
+            mailer.sendRoomInvitationEmail(to, inviter, `${origin}/s/${id}`).catch((e: any) => console.error("[Mail] room invitation failed:", e?.message || e));
+          }, 0);
+        }
+      }
+      return Response.json({ userId: target.id, role: body.role }, { headers: corsHeaders });
+    }
+    if (what === "member" && req.method === "DELETE") {
+      const targetId = m[3];
+      if (!isValidUUID(targetId)) return Response.json({ error: "Invalid user ID" }, { status: 400, headers: corsHeaders });
+      const removed = db.removeRoomMember(id, targetId);
+      try { refreshUserSockets(targetId); } catch {  }
+      if (removed) audit("room_member_removed", { userId: targetId });
+      return Response.json({ removed }, { headers: corsHeaders });
+    }
+    if (what === "default-role" && req.method === "PUT") {
+      const body = await readJsonLimited(req, JSON_BODY_CAP);
+      if (!INVITE_ROLES.has(body?.role)) return Response.json({ error: "Default role must be editor or viewer" }, { status: 400, headers: corsHeaders });
+      db.setRoomDefaultRole(id, body.role);
+      let notified = 0;
+      try { notified = refreshRoomRoles(id); } catch {  }
+      audit("room_default_role", { role: body.role });
+      return Response.json({ defaultRole: body.role, notified }, { headers: corsHeaders });
+    }
+    if (what === "invites" && req.method === "POST") {
+      const body = await readJsonLimited(req, JSON_BODY_CAP);
+      if (!INVITE_ROLES.has(body?.role)) return Response.json({ error: "Invite role must be editor or viewer" }, { status: 400, headers: corsHeaders });
+      const hours = typeof body.hours === "number" ? Math.max(1, Math.min(INVITE_MAX_HOURS, body.hours)) : 24 * 7;
+      const token = createInviteToken(id, body.role, hours);
+      audit("room_invite_created", { role: body.role, hours });
+      return Response.json({ token, url: `/s/${id}?invite=${encodeURIComponent(token)}`, role: body.role, expiresInHours: hours }, { headers: corsHeaders });
+    }
+    if (what === "invites" && req.method === "DELETE") {
+      revokeRoomInvites(id);
+      try { revokeInviteAccess(id); } catch {  }
+      audit("room_invites_revoked");
+      return Response.json({ revoked: true }, { headers: corsHeaders });
+    }
+  } catch (e: any) { return apiError(e, corsHeaders); }
+  return Response.json({ error: "Method not allowed" }, { status: 405, headers: corsHeaders });
+}
+
+const WS_TOKEN_RATE_MAX = 60;
 
 function rateKeyFor(req: Request, caller: RoomCaller): string {
   return caller.userId ? `u:${caller.userId}` : `ip:${getClientIP(req)}`;
@@ -218,7 +369,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         const accessToken = generateRoomAccessToken(id, room.passwordHash);
         const prodMode = oidc.getAuthSettings().productionMode;
         const cookieName = prodMode ? '__Host-room_access' : 'room_access';
-        const cookieFlags = prodMode ? '; HttpOnly; Secure; SameSite=Strict; Path=/; Partitioned' : '; HttpOnly; SameSite=Strict; Path=/';
+        const cookieFlags = prodMode ? '; HttpOnly; Secure; SameSite=Strict; Path=/; Partitioned' : (isHttpsRequest(req) ? '; HttpOnly; Secure; SameSite=Strict; Path=/' : '; HttpOnly; SameSite=Strict; Path=/');
         const responseHeaders = { ...corsHeaders, 'Set-Cookie': `${cookieName}=${accessToken}; Max-Age=86400${cookieFlags}` };
         return Response.json({ valid: true }, { headers: responseHeaders });
       }
@@ -280,9 +431,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     if (!validateRequestCsrf(req)) return csrfReject(corsHeaders);
     const userToken = getUserTokenFromRequest(req);
     const user = userToken ? await oidc.validateUserSessionToken(userToken) : null;
-    const isOwner = !!(room.ownerUserId && user && user.id === room.ownerUserId);
-    const isAdmin = user?.role === 'admin';
-    if (!isOwner && !isAdmin) {
+    if (!user || !canManageRoom(resolveRoomRole(room, user.id))) {
       return Response.json({ error: "Only room owner or admin can change this" }, { status: 403, headers: corsHeaders });
     }
     try {
@@ -330,8 +479,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     const wsAccess = await checkRoomAccess(req, room);
     if (!wsAccess.ok) return Response.json({ error: wsAccess.error }, { status: wsAccess.status, headers: corsHeaders });
 
-    const clientIP = getClientIP(req);
-    if (!(await checkRateLimit(clientIP, `ws-token-${id}`, settings))) {
+    if (!(await checkRateLimit(rateKeyFor(req, wsAccess.caller!), `ws-token-${id}`, settings, WS_TOKEN_RATE_MAX, 60))) {
       return Response.json({ error: "Too many attempts. Try again later." }, { status: 429, headers: corsHeaders });
     }
 
@@ -346,7 +494,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         collabUserId = crypto.randomUUID();
       }
 
-      const wsToken = await generateWsSessionToken(id, collabUserId);
+      const wsToken = await generateWsSessionToken(id, collabUserId, wsAccess.caller?.inviteRole);
 
       return Response.json({ wsToken, expiresIn: WS_TOKEN_EXPIRY / 1000, collabUserId }, { headers: corsHeaders });
     } catch (e: any) { return apiError(e, corsHeaders); }
@@ -382,7 +530,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     }
 
     if (!validateRequestCsrf(req)) return csrfReject(corsHeaders);
-    if (!canWrite(resolveRoomRole(room, caller.userId), isRoomViewOnly(id))) {
+    if (!canWrite(resolveRoomRole(room, caller.userId, caller.inviteRole), isRoomViewOnly(id))) {
       return Response.json({ error: "This room is view only" }, { status: 403, headers: corsHeaders });
     }
     if (!(await checkRateLimit(rateKeyFor(req, caller), `scene3d-${id}`, settings, SCENE3D_PUT_RATE_MAX, SCENE3D_RATE_WINDOW))) {
@@ -433,7 +581,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     const access = await checkRoomAccess(req, room);
     if (!access.ok) return Response.json({ error: access.error }, { status: access.status, headers: corsHeaders });
     const caller = access.caller!;
-    if (!canWrite(resolveRoomRole(room, caller.userId), isRoomViewOnly(id))) {
+    if (!canWrite(resolveRoomRole(room, caller.userId, caller.inviteRole), isRoomViewOnly(id))) {
       return Response.json({ error: "This room is view only" }, { status: 403, headers: corsHeaders });
     }
     if (!validateRequestCsrf(req)) return csrfReject(corsHeaders);
@@ -469,11 +617,38 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
   if (path.match(/^\/api\/asset\/[0-9a-f]{64}$/) && req.method === "GET") {
     if (!settings.enable3d) return new Response("Not found", { status: 404, headers: corsHeaders });
     const hash = path.split("/")[3];
+    const roomId = assetRoomFor(req, url);
+    if (!roomId) return new Response("Not found", { status: 404, headers: corsHeaders });
+    const room = loadRoom(roomId);
+    if (!room || !db.roomHasAsset(roomId, hash)) return new Response("Not found", { status: 404, headers: corsHeaders });
+    const access = await checkRoomAccess(req, room);
+    if (!access.ok) return new Response(access.error || "Forbidden", { status: access.status || 403, headers: corsHeaders });
     const a = db.getAsset(hash);
-    const bytes = a ? readBlob(hash) : null;
-    if (!a || !bytes) return new Response("Not found", { status: 404, headers: corsHeaders });
-    return new Response(bytes as unknown as BodyInit, { headers: { ...corsHeaders, "Content-Type": a.mime, "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" } });
+    if (!a || !blobExists(hash)) return new Response("Not found", { status: 404, headers: corsHeaders });
+    const etag = `"${hash}"`;
+    const assetHeaders: Record<string, string> = { ...corsHeaders, "Content-Type": a.mime, "Cache-Control": "private, max-age=86400, immutable", "Vary": "Cookie", "X-Content-Type-Options": "nosniff", "ETag": etag, "Accept-Ranges": "bytes" };
+    const inm = req.headers.get("if-none-match");
+    if (inm && inm.split(",").map(v => v.trim().replace(/^W\//, "")).includes(etag)) {
+      return new Response(null, { status: 304, headers: assetHeaders });
+    }
+    const file = Bun.file(assetPath(hash));
+    const size = file.size;
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") || "");
+    if (range && (range[1] || range[2])) {
+      let start = range[1] ? parseInt(range[1], 10) : size - parseInt(range[2], 10);
+      let end = range[1] && range[2] ? parseInt(range[2], 10) : size - 1;
+      if (start < 0) start = 0;
+      if (end >= size) end = size - 1;
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
+        return new Response(null, { status: 416, headers: { ...assetHeaders, "Content-Range": `bytes */${size}` } });
+      }
+      return new Response(file.slice(start, end + 1), { status: 206, headers: { ...assetHeaders, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1) } });
+    }
+    return new Response(file, { headers: assetHeaders });
   }
+
+  const membersResponse = await handleMembers(req, path, corsHeaders);
+  if (membersResponse) return membersResponse;
 
   return null;
 }

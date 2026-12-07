@@ -3,9 +3,9 @@ import * as auth from "../auth";
 import * as oidc from "../oidc";
 import * as redis from "../redis";
 import { getSettings, getExternalOrigin, getEmailLinkOrigin, EMAIL_LINK_ORIGIN_ERROR, isHttpsRequest } from "../config";
-import { getClientIP, apiError, validateRequestCsrf, isSameOriginRequest, csrfReject, getUserTokenFromRequest, getCsrfCookieFromRequest, getPrefixedCookie, serveHtml, relativeRedirect, readJsonLimited } from "../security";
+import { getClientIP, apiError, validateRequestCsrf, isSameOriginRequest, csrfReject, getUserTokenFromRequest, getCsrfCookieFromRequest, getPrefixedCookie, serveHtml, relativeRedirect, readJsonLimited, readTextLimited } from "../security";
 import { checkRateLimit, checkEmailRateLimit } from "../rate-limit";
-import { userLoginHtml, userRegisterHtml, userForgotPasswordHtml, getPasswordResetHtml } from "../templates";
+import { userLoginHtml, userRegisterHtml, userForgotPasswordHtml, getPasswordResetHtml, getMagicLinkConfirmHtml } from "../templates";
 
 const MFA_PENDING_COOKIE = "mfa_pending";
 
@@ -51,6 +51,9 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
   }
 
   if (path === "/api/auth/register" && req.method === "POST") {
+    if (!(req.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
+      return Response.json({ error: "Expected a JSON request" }, { status: 415, headers: corsHeaders });
+    }
     const clientIP = getClientIP(req);
     if (!(await checkRateLimit(clientIP, "register", settings))) {
       return Response.json({ error: "Too many attempts. Try again later." }, { status: 429, headers: corsHeaders });
@@ -61,7 +64,8 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         return Response.json({ error: "Invalid input types" }, { status: 400, headers: corsHeaders });
       }
       const csrfToken = body.csrfToken || req.headers.get("x-csrf-token");
-      if (!oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req))) {
+      const tokenOk = oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req));
+      if (!tokenOk || (!oidc.isCsrfTokenBound(csrfToken) && !isSameOriginRequest(req))) {
         return Response.json({ error: "Invalid security token. Please refresh and try again." }, { status: 403, headers: corsHeaders });
       }
       if (body.email && !(await checkEmailRateLimit(body.email, "register", settings))) {
@@ -102,7 +106,8 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         return Response.json({ error: "Invalid input types" }, { status: 400, headers: corsHeaders });
       }
       const csrfToken = body.csrfToken || req.headers.get("x-csrf-token");
-      if (!oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req))) {
+      const tokenOk = oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req));
+      if (!tokenOk || (!oidc.isCsrfTokenBound(csrfToken) && !isSameOriginRequest(req))) {
         return Response.json({ error: "Invalid security token. Please refresh and try again." }, { status: 403, headers: corsHeaders });
       }
       const result = await auth.loginWithPassword(body.email, body.password, clientIP, req.headers.get("user-agent") || "");
@@ -152,7 +157,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     if (!user) {
       return Response.json({ user: null }, { headers: corsHeaders });
     }
-    const { passwordHash, totpSecret, totpBackupCodes, pendingEmailToken, failedLoginAttempts, lockedUntil, totpLastStep, ...safeUser } = user as any;
+    const { passwordHash: _passwordHash, totpSecret: _totpSecret, totpBackupCodes: _totpBackupCodes, pendingEmailToken: _pendingEmailToken, failedLoginAttempts: _failedLoginAttempts, lockedUntil: _lockedUntil, totpLastStep: _totpLastStep, ...safeUser } = user as any;
     return Response.json({ user: safeUser }, { headers: corsHeaders });
   }
 
@@ -167,13 +172,10 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       await auth.logout(token);
       if (redis.isRedisConnected()) await redis.deleteSessionToken(token);
     }
-    const clearCookies = [
-      oidc.getClearCookie("collab_token", isHttpsRequest(req)),
-      oidc.getClearCookie("user_token", isHttpsRequest(req))
-    ].join(", ");
-    return new Response(JSON.stringify({ success: true }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json", "Set-Cookie": clearCookies }
-    });
+    const logoutHeaders = new Headers({ ...corsHeaders, "Content-Type": "application/json" });
+    logoutHeaders.append("Set-Cookie", oidc.getClearCookie("collab_token", isHttpsRequest(req)));
+    logoutHeaders.append("Set-Cookie", oidc.getClearCookie("user_token", isHttpsRequest(req)));
+    return new Response(JSON.stringify({ success: true }), { headers: logoutHeaders });
   }
 
   if (path.match(/^\/api\/auth\/oidc\/[\w-]+\/login$/) && req.method === "GET") {
@@ -340,7 +342,8 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         return Response.json({ error: "Invalid input types" }, { status: 400, headers: corsHeaders });
       }
       const csrfToken = body.csrfToken || req.headers.get("x-csrf-token");
-      if (!oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req))) {
+      const tokenOk = oidc.validateCsrfToken(csrfToken, getCsrfCookieFromRequest(req));
+      if (!tokenOk || (!oidc.isCsrfTokenBound(csrfToken) && !isSameOriginRequest(req))) {
         return Response.json({ error: "Invalid security token. Please refresh and try again." }, { status: 403, headers: corsHeaders });
       }
       const result = await auth.resetPassword(body.token, body.password);
@@ -375,6 +378,18 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
 
   if (path === "/auth/magic-link" && req.method === "GET") {
     const token = url.searchParams.get("token");
+    if (!token || token.length > 512) {
+      return relativeRedirect("/?magic_error=missing_token");
+    }
+    return serveHtml(getMagicLinkConfirmHtml(token), 'public', req);
+  }
+
+  if (path === "/auth/magic-link" && req.method === "POST") {
+    if (!isSameOriginRequest(req)) return relativeRedirect("/?magic_error=invalid_request");
+    let token = "";
+    try {
+      token = new URLSearchParams(await readTextLimited(req, 2048)).get("token") || "";
+    } catch { token = ""; }
     if (!token) {
       return relativeRedirect("/?magic_error=missing_token");
     }

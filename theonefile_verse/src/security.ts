@@ -2,6 +2,7 @@ import * as oidc from "./oidc";
 import * as db from "./database";
 import { getSettings, getExternalOrigin } from "./config";
 import { validateApiKey } from "./tokens";
+import { roomCsp, type HtmlCspInfo } from "./csp";
 
 const IPV4_REGEX = /^(\d{1,3}\.){3}\d{1,3}$/;
 const IPV6_REGEX = /^([\da-fA-F]{0,4}:){2,7}[\da-fA-F]{0,4}$/;
@@ -13,9 +14,12 @@ export function isValidIP(ip: string): boolean {
 let serverRef: any = null;
 export function setServerRef(s: any): void { serverRef = s; }
 
+const requestAliases: WeakMap<Request, Request> = new WeakMap();
+export function aliasRequest(alias: Request, original: Request): void { requestAliases.set(alias, original); }
+
 function peerIP(req: Request): string | null {
   try {
-    const info = serverRef?.requestIP?.(req);
+    const info = serverRef?.requestIP?.(requestAliases.get(req) || req);
     if (info && info.address) {
       let addr = String(info.address);
       const mapped = addr.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
@@ -50,7 +54,7 @@ export function getClientIP(req: Request): string {
   return peerIP(req) || "unknown";
 }
 
-export function getSecurityHeaders(pageType: 'admin' | 'public' | 'room' | 'api' = 'public'): Record<string, string> {
+export function getSecurityHeaders(pageType: 'admin' | 'public' | 'room' | 'api' = 'public', cspInfo: HtmlCspInfo | null = null): Record<string, string> {
   const headers: Record<string, string> = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -63,7 +67,7 @@ export function getSecurityHeaders(pageType: 'admin' | 'public' | 'room' | 'api'
   } else if (pageType === 'admin') {
     headers["Content-Security-Policy"] = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
   } else if (pageType === 'room') {
-    headers["Content-Security-Policy"] = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
+    headers["Content-Security-Policy"] = roomCsp(cspInfo);
   } else {
     headers["Content-Security-Policy"] = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
   }
@@ -78,8 +82,8 @@ export const securityHeaders: Record<string, string> = {
   "Cache-Control": "no-store"
 };
 
-export function serveHtml(html: string, pageType: 'admin' | 'public' | 'room' = 'public', req?: Request): Response {
-  const headers: Record<string, string> = { "Content-Type": "text/html; charset=utf-8", ...getSecurityHeaders(pageType), "Vary": "Accept-Encoding" };
+export function serveHtml(html: string, pageType: 'admin' | 'public' | 'room' = 'public', req?: Request, cspInfo: HtmlCspInfo | null = null): Response {
+  const headers: Record<string, string> = { "Content-Type": "text/html; charset=utf-8", ...getSecurityHeaders(pageType, cspInfo), "Vary": "Accept-Encoding" };
   if (req && html.length > 1024 && (req.headers.get('accept-encoding') || '').includes('gzip')) {
     headers["Content-Encoding"] = "gzip";
     return new Response(Bun.gzipSync(Buffer.from(html)), { headers });
@@ -179,7 +183,7 @@ export function validateRequestCsrf(req: Request, body?: any): boolean {
   return isSameOriginRequest(req);
 }
 
-export const SECRET_SETTING_KEYS = ['encryption_key', 'instancePasswordHash', 'admin_password_hash'];
+export const SECRET_SETTING_KEYS = ['encryption_key', 'instancePasswordHash', 'admin_password_hash', 'inviteSigningKey', 'authSettings'];
 export function withoutSecretSettings<T extends Record<string, any>>(settings: T): T {
   const out: any = { ...settings };
   for (const k of SECRET_SETTING_KEYS) delete out[k];
@@ -238,7 +242,7 @@ export function getUserTokenFromRequest(req: Request): string | null {
 }
 
 export function relativeRedirect(path: string, status: number = 302): Response {
-  return new Response(null, { status, headers: { Location: path } });
+  return new Response(null, { status, headers: { ...securityHeaders, "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", Location: path } });
 }
 
 export async function validateAdminUser(req: Request): Promise<db.User | null> {

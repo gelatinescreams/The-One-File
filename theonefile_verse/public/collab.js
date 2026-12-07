@@ -482,13 +482,88 @@
     }
   }
 
+  let inviteHandled = false;
+  async function acceptInviteOnce() {
+    if (inviteHandled) return;
+    inviteHandled = true;
+    let token = null;
+    try { token = new URLSearchParams(location.search).get('invite'); } catch (e) { token = null; }
+    if (!token) return;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('invite');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+    try {
+      const res = await fetch(`/api/room/${ROOM_ID}/invite/accept`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-csrf-token': window.CSRF_TOKEN || '' },
+        body: JSON.stringify({ token })
+      });
+      refreshCsrf();
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) showToast(data.role === 'viewer' ? 'Invite accepted, you can view this room' : 'Invite accepted, you can edit this room');
+      else showToast(data.error || 'This invite link could not be used');
+    } catch (e) {}
+  }
+
+  let serverDoc = null;
+  let serverSeq = null;
+  let resyncRequested = false;
+  let resendChanged = null;
+  let lastSentChanged = null;
+
+  function cloneDoc(v) { return v === undefined || v === null ? v : JSON.parse(JSON.stringify(v)); }
+
+  function applyDeltaOps(doc, ops) {
+    const bad = { '__proto__': 1, 'constructor': 1, 'prototype': 1 };
+    for (let i = 0; i < ops.length; i++) {
+      const op = ops[i];
+      if (!op || !Array.isArray(op.p) || !op.p.length) continue;
+      if (op.p.some(k => typeof k === 'string' && bad[k])) continue;
+      let cur = doc;
+      let ok = true;
+      for (let j = 0; j < op.p.length - 1; j++) {
+        const k = op.p[j];
+        if (cur === null || typeof cur !== 'object' || !(k in cur)) { ok = false; break; }
+        cur = cur[k];
+      }
+      if (!ok || cur === null || typeof cur !== 'object') continue;
+      const last = op.p[op.p.length - 1];
+      if (op.d) { if (Array.isArray(cur)) cur.splice(last, 1); else delete cur[last]; }
+      else cur[last] = op.v === undefined ? null : op.v;
+    }
+    return doc;
+  }
+
+  function rememberServerDoc(state, seq) {
+    serverDoc = state ? cloneDoc(state) : null;
+    serverSeq = typeof seq === 'number' ? seq : null;
+    resyncRequested = false;
+  }
+
+  function requestResync() {
+    serverSeq = null;
+    if (resyncRequested) return;
+    resyncRequested = true;
+    sendMessage('resync', {});
+  }
+
+  function deliverRemoteState(state) {
+    if (!hasReceivedInitialState) return;
+    if (syncPaused || interactionBlocking()) queueRemoteState(state);
+    else applyRemoteState(state);
+  }
+
   async function connect() {
     if (ws && ws.readyState === WebSocket.OPEN) return;
 
     setConnectionState('reconnecting');
+    await acceptInviteOnce();
     currentWsToken = await fetchWsToken();
 
-    ws = new WebSocket(WS_URL);
+    ws = currentWsToken ? new WebSocket(WS_URL, ['tof.v1', 'tok.' + currentWsToken]) : new WebSocket(WS_URL);
 
     ws.onopen = () => {
       if (currentWsToken) {
@@ -500,7 +575,7 @@
         hasReceivedInitialState = false;
         resetRemoteQueue();
         showSyncingOverlay();
-        sendMessage('join', { user: window.COLLAB_USER });
+        sendMessage('join', { user: window.COLLAB_USER, delta: 1 });
       }
     };
 
@@ -516,6 +591,16 @@
         setConnectionState('disconnected');
         showPersistentWarning('collab-forbidden-warning',
           'This room has reached its connection limit. Use the Reconnect button to try again.');
+        return;
+      }
+      if (event && event.code === 4003) {
+        setConnectionState('disconnected');
+        return;
+      }
+      if (event && event.code === 4004) {
+        setConnectionState('disconnected');
+        showPersistentWarning('collab-forbidden-warning',
+          'This room was deleted. Changes made from now on are not saved to the server. Save a copy from the menu to keep them.');
         return;
       }
       setConnectionState('reconnecting');
@@ -584,7 +669,7 @@
         hasReceivedInitialState = false;
         resetRemoteQueue();
         showSyncingOverlay();
-        sendMessage('join', { user: window.COLLAB_USER });
+        sendMessage('join', { user: window.COLLAB_USER, delta: 1 });
         return;
       case 'auth-error':
         console.error('[Collab] Auth failed:', msg.error);
@@ -604,7 +689,7 @@
           return;
         }
         const detail = msg.error || 'Unknown sync error';
-        if (msg.code === 'forbidden' || msg.code === 'join-required') {
+        if (msg.code === 'forbidden' || msg.code === 'join-required' || msg.code === 'invite-revoked' || msg.code === 'account-disabled') {
           showPersistentWarning('collab-forbidden-warning', detail);
         } else if (/exceed|maximum size|too large|\bsize\b|depth|too many|limit/i.test(detail)) {
           showPersistentWarning('collab-size-warning',
@@ -616,7 +701,11 @@
         return;
       }
       case 'rate-limited':
-        console.warn('[Collab] rate-limited:', msg.error || '');
+        if (msg.messageType === 'state' || msg.messageType === 'frame') {
+          if (lastSentChanged) resendChanged = new Set([...(resendChanged || []), ...lastSentChanged]);
+          lastStateHash = null;
+        }
+        console.warn('[Collab] rate-limited:', msg.messageType || '');
         return;
       case 'join':
         users.set(msg.user.id, sanitizeUser(msg.user));
@@ -651,7 +740,19 @@
           }
         }
         break;
+      case 'identity':
+        if (typeof msg.userId === 'string' && msg.userId) window.COLLAB_USER.id = msg.userId;
+        return;
+      case 'state-delta': {
+        if (!Array.isArray(msg.ops) || typeof msg.seq !== 'number') break;
+        if (serverDoc === null || serverSeq === null || msg.base !== serverSeq) { requestResync(); break; }
+        applyDeltaOps(serverDoc, cloneDoc(msg.ops));
+        serverSeq = msg.seq;
+        if (!msg.echo) deliverRemoteState(cloneDoc(serverDoc));
+        break;
+      }
       case 'initial-state':
+        rememberServerDoc(msg.state, msg.seq);
         hideSyncingOverlay();
         hasReceivedInitialState = true;
         if (msg.state) {
@@ -689,9 +790,9 @@
         }
         break;
       case 'state':
-        if (!hasReceivedInitialState) break;
-        if (syncPaused || interactionBlocking()) queueRemoteState(msg.state);
-        else applyRemoteState(msg.state);
+        rememberServerDoc(msg.state, msg.seq);
+        if (msg.echo) break;
+        deliverRemoteState(msg.state);
         break;
       case 'patch':
         break;
@@ -942,6 +1043,100 @@
     const mayToggle = perms.role === 'owner' || perms.role === 'admin';
     btn.style.display = mayToggle ? '' : 'none';
     btn.textContent = perms.viewOnly ? 'Allow Editing' : 'Make View Only';
+    const membersBtn = document.getElementById('collab-menu-members');
+    if (membersBtn) membersBtn.style.display = mayToggle ? '' : 'none';
+  }
+
+  async function membersApi(method, path, body) {
+    const res = await fetch(`/api/room/${ROOM_ID}${path}`, {
+      method,
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'x-csrf-token': window.CSRF_TOKEN || '' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    refreshCsrf();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  }
+
+  function roleSelect(value, options) {
+    const sel = h('select', {className: 'collab-input collab-role-select'});
+    options.forEach(o => { const opt = h('option', {value: o}, o.charAt(0).toUpperCase() + o.slice(1)); if (o === value) opt.selected = true; sel.appendChild(opt); });
+    return sel;
+  }
+
+  async function renderMembersModal() {
+    const box = document.getElementById('collab-members-content');
+    if (!box) return;
+    setContent(box, h('p', null, 'Loading...'));
+    let data;
+    try { data = await membersApi('GET', '/members'); }
+    catch (e) { setContent(box, h('p', null, e.message || 'Failed to load members')); return; }
+
+    const defaultSel = roleSelect(data.defaultRole, ['editor', 'viewer']);
+    defaultSel.id = 'collab-default-role';
+    defaultSel.addEventListener('change', async () => {
+      try { await membersApi('PUT', '/default-role', { role: defaultSel.value }); showToast('Default role saved'); }
+      catch (e) { showToast(e.message); }
+    });
+
+    const rows = (data.members || []).map(m => {
+      const sel = roleSelect(m.role, ['owner', 'editor', 'viewer']);
+      sel.addEventListener('change', async () => {
+        try { await membersApi('PUT', '/members', { userId: m.userId, role: sel.value }); showToast('Role updated'); }
+        catch (e) { showToast(e.message); }
+      });
+      const remove = h('button', {className: 'collab-btn collab-member-remove'}, 'Remove');
+      remove.addEventListener('click', async () => {
+        try { await membersApi('DELETE', '/members/' + encodeURIComponent(m.userId)); renderMembersModal(); }
+        catch (e) { showToast(e.message); }
+      });
+      return h('div', {className: 'collab-info-row collab-member-row', 'data-user-id': m.userId},
+        h('span', {className: 'collab-info-label'}, m.displayName || m.email || m.userId),
+        h('span', {className: 'collab-info-value'}, sel, ' ', remove)
+      );
+    });
+
+    const emailInput = h('input', {className: 'collab-input', id: 'collab-member-email', type: 'email', placeholder: 'Email of a registered user'});
+    const addRole = roleSelect('editor', ['owner', 'editor', 'viewer']);
+    addRole.id = 'collab-member-role';
+    const addBtn = h('button', {className: 'collab-btn', id: 'collab-member-add'}, 'Add');
+    addBtn.addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      if (!email) return;
+      try { await membersApi('PUT', '/members', { email, role: addRole.value }); showToast('Member saved'); renderMembersModal(); }
+      catch (e) { showToast(e.message); }
+    });
+
+    const inviteRole = roleSelect('viewer', ['editor', 'viewer']);
+    inviteRole.id = 'collab-invite-role';
+    const inviteOut = h('input', {className: 'collab-input', id: 'collab-invite-link', readonly: true, placeholder: 'Invite link appears here'});
+    const inviteBtn = h('button', {className: 'collab-btn', id: 'collab-invite-create'}, 'Create Link');
+    inviteBtn.addEventListener('click', async () => {
+      try {
+        const r = await membersApi('POST', '/invites', { role: inviteRole.value, hours: 24 * 7 });
+        inviteOut.value = location.origin + r.url;
+        try { await navigator.clipboard.writeText(inviteOut.value); showToast('Invite link copied'); } catch (e) { showToast('Invite link created'); }
+      } catch (e) { showToast(e.message); }
+    });
+    const revokeBtn = h('button', {className: 'collab-btn', id: 'collab-invite-revoke'}, 'Revoke All Links');
+    revokeBtn.addEventListener('click', async () => {
+      if (!confirm('Revoke every invite link for this room? People who already joined keep their access.')) return;
+      try { await membersApi('DELETE', '/invites'); inviteOut.value = ''; showToast('Invite links revoked'); }
+      catch (e) { showToast(e.message); }
+    });
+
+    setContent(box, [
+      h('div', {className: 'collab-info-row'}, h('span', {className: 'collab-info-label'}, 'Owner'), h('span', {className: 'collab-info-value'}, data.owner ? (data.owner.displayName || data.owner.email) : 'None')),
+      h('div', {className: 'collab-info-row'}, h('span', {className: 'collab-info-label'}, 'Everyone else'), h('span', {className: 'collab-info-value'}, defaultSel)),
+      h('h4', null, 'Members'),
+      rows.length ? rows : h('p', null, 'No members yet.'),
+      h('div', {className: 'collab-info-row'}, emailInput, addRole, addBtn),
+      h('h4', null, 'Invite link'),
+      h('div', {className: 'collab-info-row'}, inviteRole, inviteBtn, revokeBtn),
+      inviteOut
+    ]);
   }
 
   function updateChatBadge() {
@@ -1635,11 +1830,25 @@
 
   '@collab-sync-helpers:end';
 
+  function currentMappingMode() {
+    try { const ps = getGlobal('PAGE_STATE'); return (ps && ps.mappingMode) || null; } catch (e) { return null; }
+  }
   function applyRemoteState(state, isInitial, opts) {
     if (!state) return;
     if (window.__collabUndoSeal) window.__collabUndoSeal();
+    const modeBefore = isInitial ? null : currentMappingMode();
     try { return applyRemoteStateInner(state, isInitial, opts); }
-    finally { if (window.__collabUndoResync) window.__collabUndoResync(); }
+    finally {
+      if (window.__collabUndoResync) window.__collabUndoResync();
+      if (!isInitial) {
+        const wm = document.getElementById('welcome-modal');
+        const modeAfter = currentMappingMode();
+        if (wm && wm.classList.contains('active') && modeAfter && modeAfter !== modeBefore) {
+          wm.classList.remove('active');
+          showToast('Someone else picked what this room maps, so the welcome screen was closed.');
+        }
+      }
+    }
   }
   function applyRemoteStateInner(state, isInitial, opts) {
     let echoOverride = false;
@@ -2020,6 +2229,11 @@
         syncBase = sent;
       } catch (e) {}
     }
+    if (changed && resendChanged) {
+      resendChanged.forEach(k => { if (changed.indexOf(k) === -1) changed.push(k); });
+      resendChanged = null;
+    }
+    lastSentChanged = changed ? changed.slice() : null;
     rememberTabHashes(state);
     checkTopologySize(json.length);
     sendMessage('state', changed ? { state, changed } : { state });
@@ -2355,6 +2569,22 @@
     );
     document.body.appendChild(infoModal);
 
+    const membersModal = document.createElement('div');
+    membersModal.id = 'collab-members-modal';
+    membersModal.className = 'collab-modal-overlay';
+    membersModal.appendChild(
+      h('div', {className: 'collab-modal'},
+        h('div', {className: 'collab-modal-header'},
+          h('h3', null, 'Members and Sharing'),
+          h('button', {className: 'collab-modal-close'}, '\u00d7')
+        ),
+        h('div', {className: 'collab-modal-body'},
+          h('div', {id: 'collab-members-content'})
+        )
+      )
+    );
+    document.body.appendChild(membersModal);
+
     const menuDropdown = document.createElement('div');
     menuDropdown.id = 'collab-menu-dropdown';
     _append(menuDropdown, [
@@ -2363,6 +2593,7 @@
       h('button', {className: 'collab-menu-item', id: 'collab-menu-name'}, 'Change Name'),
       h('button', {className: 'collab-menu-item', id: 'collab-menu-sound'}, chatSoundEnabled ? 'Mute Sounds' : 'Unmute Sounds'),
       h('button', {className: 'collab-menu-item', id: 'collab-menu-viewonly', style: 'display:none'}, 'Make View Only'),
+      h('button', {className: 'collab-menu-item', id: 'collab-menu-members', style: 'display:none'}, 'Members and Sharing'),
       h('div', {className: 'collab-menu-divider'}),
       h('button', {className: 'collab-menu-item', id: 'collab-menu-leave'}, 'Leave Room'),
       IS_CREATOR ? h('button', {className: 'collab-menu-item danger', id: 'collab-menu-delete'}, 'Delete Room') : null
@@ -2526,6 +2757,17 @@
       }
     });
 
+    membersModal.querySelector('.collab-modal-close').addEventListener('click', () => membersModal.classList.remove('active'));
+    membersModal.addEventListener('click', (e) => { if (e.target === membersModal) membersModal.classList.remove('active'); });
+    const membersBtn = document.getElementById('collab-menu-members');
+    if (membersBtn) {
+      membersBtn.addEventListener('click', () => {
+        menuDropdown.classList.remove('active');
+        membersModal.classList.add('active');
+        renderMembersModal();
+      });
+    }
+
     const viewOnlyBtn = document.getElementById('collab-menu-viewonly');
     if (viewOnlyBtn) {
       viewOnlyBtn.addEventListener('click', async () => {
@@ -2672,7 +2914,7 @@
       modal.remove();
       if (isChange || nameRejectedRecovery) {
         nameRejectedRecovery = false;
-        sendMessage('join', { user: window.COLLAB_USER });
+        sendMessage('join', { user: window.COLLAB_USER, delta: 1 });
         renderUsers();
       } else {
         startCollab();
@@ -2786,6 +3028,7 @@
       '#collab-bar',
       '#collab-share-modal',
       '#collab-info-modal',
+      '#collab-members-modal',
       '#collab-menu-dropdown',
       '#collab-name-modal',
       '#collab-password-modal',
@@ -2814,7 +3057,7 @@
       body.classList.remove('collab-active');
     }
 
-    doc.querySelectorAll('script[src*="collab"], link[href*="collab.css"], #room-config').forEach(el => el.remove());
+    doc.querySelectorAll('script[src*="collab"], script[src^="/"], script[src*="dompurify"], script[src*="qrcode"], script[src*="/vendor/"], link[href*="collab.css"], link[href^="/"], link[rel="modulepreload"], script[type="importmap"], #room-config, #csp-handlers').forEach(el => el.remove());
 
     var topoState = doc.querySelector('#topology-state');
     if (topoState && topoState.textContent) {
@@ -2838,7 +3081,8 @@
       } catch(e) {}
     }
 
-    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    const out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+    return window.__collabHandlerShim && window.__collabHandlerShim.restore ? window.__collabHandlerShim.restore(out) : out;
   }
 
   function hookSaveFunction() {
@@ -3255,7 +3499,7 @@
     var key = library + '/' + name;
     if (_iconCache[key] === false) return;
     var url = '';
-    if (library === 'selfhst') url = 'https://cdn.jsdelivr.net/gh/selfhst/icons@master/png/' + encodeURIComponent(name) + '.png';
+    if (library === 'selfhst') url = 'https://raw.githubusercontent.com/selfhst/icons/9b7e0f8b76d5e9542d181c914c897beb695de402/png/' + encodeURIComponent(name) + '.png';
     else if (library === 'mdi') url = 'https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/' + encodeURIComponent(name) + '.svg';
     if (!url) return;
     if (_iconCache[key]) {

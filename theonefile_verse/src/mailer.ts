@@ -1,6 +1,7 @@
+import { envBool } from "./env";
 import * as db from "./database";
 import { decryptSecret } from "./oidc";
-import { connect as tlsConnect, TLSSocket } from "tls";
+import { connect as tlsConnect } from "tls";
 import { Socket } from "net";
 
 function tlsVerificationDisabled(config: db.SmtpConfig): boolean {
@@ -107,7 +108,7 @@ class SmtpClient {
   private responsePromise: { resolve: (r: SmtpResponse) => void; reject: (e: Error) => void } | null = null;
   private isSecure = false;
   private config: db.SmtpConfig;
-  private debug = process.env.SMTP_DEBUG === "true";
+  private debug = envBool(process.env, "SMTP_DEBUG", false);
   private inAuth = false;
 
   constructor(config: db.SmtpConfig) {

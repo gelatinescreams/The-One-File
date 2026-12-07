@@ -1018,3 +1018,9 @@ body.collab-active {
     grid-template-columns: repeat(7, 1fr);
   }
 }
+
+#collab-members-content h4 { margin: 14px 0 6px; font-size: 13px; color: #a0aec0; }
+#collab-members-content .collab-info-row { gap: 8px; align-items: center; flex-wrap: wrap; }
+#collab-members-content .collab-input { width: auto; flex: 1 1 140px; margin: 0; }
+#collab-members-content .collab-role-select { flex: 0 0 auto; }
+#collab-invite-link { width: 100%; margin-top: 6px; }

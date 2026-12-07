@@ -51,6 +51,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
   const rad = (d) => (Number(d) || 0) * Math.PI / 180;
   const isTrue = (v) => v === true || v === 'true';
   let ROOM_ID = null, ENABLE_3D = true;
+  function assetUrl(hash) { return '/api/asset/' + hash + (ROOM_ID ? '?room=' + encodeURIComponent(ROOM_ID) : ''); }
   try {
     const _rc = JSON.parse(document.getElementById('room-config').textContent) || {};
     ROOM_ID = _rc.roomId || null;
@@ -3358,7 +3359,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
     if (c) return null;
     modelCache[hash] = 'loading';
     getGLTFLoader().then(function (loader) {
-      loader.load('/api/asset/' + hash, function (gltf) { modelCache[hash] = gltf.scene; if (active) buildScene(); }, undefined, function () { modelCache[hash] = 'error'; });
+      loader.load(assetUrl(hash), function (gltf) { modelCache[hash] = gltf.scene; if (active) buildScene(); }, undefined, function () { modelCache[hash] = 'error'; });
     }).catch(function () { modelCache[hash] = 'error'; });
     return null;
   }
@@ -3389,7 +3390,7 @@ import * as THREE from '/vendor/three/three.module.min.js';
       const w = 150 * s, h = 105 * s, cy = h / 2 + 30 * s;
       const border = new THREE.Mesh(new THREE.BoxGeometry(w + 16 * s, h + 16 * s, 9 * s), new THREE.MeshStandardMaterial({ color: hexColor(f.color, '#5b4636'), roughness: 0.55 }));
       border.position.y = cy; g.add(border);
-      const tex = (f.image && HEX64_RE.test(f.image)) ? getImgTexture('/api/asset/' + f.image) : null;
+      const tex = (f.image && HEX64_RE.test(f.image)) ? getImgTexture(assetUrl(f.image)) : null;
       const faceMat = tex ? new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: 0x9aa7b4, roughness: 0.9 });
       const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), faceMat); face.position.set(0, cy, 5.2 * s); g.add(face);
       const face2 = new THREE.Mesh(new THREE.PlaneGeometry(w, h), faceMat); face2.rotation.y = Math.PI; face2.position.set(0, cy, -5.2 * s); g.add(face2);

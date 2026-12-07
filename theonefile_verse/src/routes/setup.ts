@@ -5,6 +5,7 @@ import { isAdminConfigured, getSettings, getConfiguredOrigin, isHttpsRequest } f
 import { getClientIP, serveHtml, apiError, readJsonLimited } from "../security";
 import { checkRateLimit } from "../rate-limit";
 import { setupPageHtml } from "../templates";
+import { checkSetupToken, clearSetupToken } from "../setup-token";
 
 const ROUTE_BODY_CAP = 64 * 1024;
 
@@ -24,6 +25,10 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     }
     try {
       const body = await readJsonLimited(req, ROUTE_BODY_CAP);
+      if (!checkSetupToken(body?.setupToken)) {
+        console.warn(`[Setup] Rejected setup attempt with a missing or wrong setup token from ${clientIP}`);
+        return Response.json({ error: "The setup token is missing or wrong. Find it in the server log." }, { status: 403, headers: corsHeaders });
+      }
       if (!body.email || !body.email.includes('@')) {
         return Response.json({ error: "Valid email required" }, { status: 400, headers: corsHeaders });
       }
@@ -38,7 +43,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (!passwordValidation.valid) {
         return Response.json({ error: passwordValidation.error }, { status: 400, headers: corsHeaders });
       }
-      const result = await auth.registerUser(body.email, body.password, body.email.split('@')[0], getConfiguredOrigin() || undefined);
+      const result = await auth.registerUser(body.email, body.password, body.email.split('@')[0], getConfiguredOrigin() || undefined, null, { bypassRegistrationGate: true, promoteFirstUser: true });
       if (!result.success) {
         return Response.json({ error: result.error || "Registration failed" }, { status: 400, headers: corsHeaders });
       }
@@ -47,6 +52,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
         if (created) db.deleteUser(created.id);
         return Response.json({ error: "Setup already completed by another request. Please sign in." }, { status: 409, headers: corsHeaders });
       }
+      clearSetupToken();
       const loginResult = await auth.loginWithPassword(body.email, body.password, clientIP, req.headers.get("user-agent") || "");
       if (!loginResult.success || !loginResult.sessionToken) {
         return Response.json({ error: "Account created but login failed" }, { status: 400, headers: corsHeaders });

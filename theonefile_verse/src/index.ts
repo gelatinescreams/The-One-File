@@ -1,14 +1,21 @@
+import "./boot";
 import * as db from "./database";
 import * as redis from "./redis";
 import * as oidc from "./oidc";
-import { APP_VERSION, PORT, ENV_ADMIN_PASSWORD, getSettings, isAdminConfigured, isInstanceLocked, isValidUUID, getExternalOrigin, MAX_ROOM_SIZE_MB_CEILING, getMaxRoomSizeBytes } from "./config";
-import { securityHeaders, getClientIP, getTokenFromRequest, getUserTokenFromRequest, relativeRedirect, setServerRef } from "./security";
-import { startTokenCleanupIntervals, stopTokenCleanupIntervals, validateInstanceTokenAsync } from "./tokens";
-import { startRateLimitCleanupIntervals, stopRateLimitCleanupIntervals, checkWsConnectionLimit } from "./rate-limit";
+import { APP_VERSION, PORT, ENV_ADMIN_PASSWORD, getSettings, isAdminConfigured, isInstanceLocked, isValidUUID, getExternalOrigin, MAX_ROOM_SIZE_MB_CEILING, getMaxRoomSizeBytes, isHttpsRequest } from "./config";
+import { securityHeaders, aliasRequest, getClientIP, getTokenFromRequest, getUserTokenFromRequest, setServerRef } from "./security";
+import { startTokenCleanupIntervals, stopTokenCleanupIntervals, validateInstanceTokenAsync, validateWsSessionToken, WS_PROTOCOL, WS_TOKEN_PROTOCOL_PREFIX } from "./tokens";
+import { startRateLimitCleanupIntervals, stopRateLimitCleanupIntervals, checkWsConnectionLimit, noteWsSocketOpen } from "./rate-limit";
+import { requestContext, requestIdFrom, loggerMode } from "./logger";
+import { inviteRoleFromCookies } from "./invites";
+import { envBool } from "./env";
+import { announceSetupToken, bootstrapAdminFromEnv } from "./setup-token";
+import * as metricsRoutes from "./routes/metrics";
+import { startLoopLagMonitor, stopLoopLagMonitor, noteHttpRequest } from "./runtime-stats";
 import { startAssetSweepInterval, stopAssetSweepInterval } from "./assets";
 import { SCENE3D_CODE_TTL_DAYS } from "./scene3d";
 import { loadRoom, restartBackupTimer, clearBackupTimer, clearUpdateTimer, deleteRoomData, scheduleDestruction, initializeTheOneFile, roomMeta, roomConnections, flushPendingRoomWrites } from "./rooms";
-import { websocketHandlers, WS_IDLE_TIMEOUT_SECONDS, type WsData } from "./websocket";
+import { websocketHandlers, WS_IDLE_TIMEOUT_SECONDS } from "./websocket";
 
 const CONFIGURED_ORIGINS = process.env.CORS_ORIGIN?.split(",").map(o => o.trim()).filter(Boolean) || null;
 
@@ -67,7 +74,22 @@ async function handleRequest(req: Request, server: any): Promise<Response | unde
 
     const authSettings = oidc.getAuthSettings();
     const roomGated = !!room.passwordHash || room.allowGuests === false || !authSettings.allowGuestRoomJoin;
-    const requireWsToken = roomGated || authSettings.productionMode || process.env.REQUIRE_WS_TOKEN !== 'false';
+    const requireWsToken = roomGated || authSettings.productionMode || envBool(process.env, "REQUIRE_WS_TOKEN", true);
+
+    const offered = (req.headers.get("sec-websocket-protocol") || "").split(",").map(v => v.trim()).filter(Boolean);
+    const tokenProto = offered.find(v => v.startsWith(WS_TOKEN_PROTOCOL_PREFIX));
+    const upgradeHeaders: Record<string, string> = {};
+    if (offered.includes(WS_PROTOCOL)) upgradeHeaders["Sec-WebSocket-Protocol"] = WS_PROTOCOL;
+    let upgradeAuth: { valid: boolean; collabUserId?: string; inviteRole?: "editor" | "viewer" } | null = null;
+    if (requireWsToken) {
+      const wsToken = tokenProto ? tokenProto.slice(WS_TOKEN_PROTOCOL_PREFIX.length) : "";
+      if (!wsToken) return new Response("Unauthorized", { status: 401 });
+      upgradeAuth = await validateWsSessionToken(wsToken, roomId);
+      if (!upgradeAuth.valid) return new Response("Unauthorized", { status: 401 });
+      const preAuthed = server.upgrade(req, { headers: upgradeHeaders, data: { roomId, authenticated: true, verifiedUserId: upgradeAuth.collabUserId, inviteRole: upgradeAuth.inviteRole, clientIp } });
+      if (preAuthed) { noteWsSocketOpen(clientIp); return undefined; }
+      return new Response("WebSocket upgrade failed", { status: 400 });
+    }
 
     let sessionUserId: string | undefined;
     if (!requireWsToken) {
@@ -80,8 +102,10 @@ async function handleRequest(req: Request, server: any): Promise<Response | unde
       } catch {  }
     }
 
-    const upgraded = server.upgrade(req, { data: { roomId, authenticated: !requireWsToken, sessionUserId } });
-    if (upgraded) return undefined;
+    const inviteRole = requireWsToken ? undefined : inviteRoleFromCookies(req.headers.get("cookie"), roomId);
+    const assignedUserId = !requireWsToken && !sessionUserId ? crypto.randomUUID() : undefined;
+    const upgraded = server.upgrade(req, { headers: upgradeHeaders, data: { roomId, authenticated: !requireWsToken, sessionUserId, assignedUserId, inviteRole, clientIp } });
+    if (upgraded) { noteWsSocketOpen(clientIp); return undefined; }
     return new Response("WebSocket upgrade failed", { status: 400 });
   }
 
@@ -106,6 +130,9 @@ async function handleRequest(req: Request, server: any): Promise<Response | unde
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   let response: Response | null;
+
+  response = await metricsRoutes.handle(req, path, url, corsHeaders);
+  if (response) return response;
 
   response = await setupRoutes.handle(req, path, url, corsHeaders);
   if (response) return response;
@@ -149,27 +176,62 @@ async function handleRequest(req: Request, server: any): Promise<Response | unde
   response = await publicRoutes.handle(req, path, url, corsHeaders);
   if (response) return response;
 
-  return relativeRedirect("/?error=not_found");
+  if (path.startsWith("/api/")) return Response.json({ error: "Not found" }, { status: 404, headers: { ...corsHeaders, ...securityHeaders } });
+  return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", ...securityHeaders } });
 }
 
 const server = Bun.serve({
   port: PORT,
   async fetch(req, server) {
+    noteHttpRequest();
     const start = performance.now();
-    const response = await handleRequest(req, server);
-    if (response) {
-      const path = new URL(req.url).pathname;
-      if (path !== '/api/health' && !path.startsWith('/ws/')) {
-        console.log(`[HTTP] ${req.method} ${path} ${response.status} ${(performance.now() - start).toFixed(1)}ms`);
+    const requestId = requestIdFrom(req);
+    return requestContext.run({ requestId }, async () => {
+      let response: Response | undefined;
+      const isHead = req.method === "HEAD";
+      let routed = req;
+      if (isHead) {
+        routed = new Request(req.url, { method: "GET", headers: req.headers });
+        aliasRequest(routed, req);
       }
-    }
-    return response;
+      try {
+        response = await handleRequest(routed, server);
+        if (isHead && response) {
+          const headers = new Headers(response.headers);
+          if (!headers.has("content-length") && response.body) {
+            try { headers.set("content-length", String((await response.clone().arrayBuffer()).byteLength)); } catch {  }
+          }
+          response = new Response(null, { status: response.status, statusText: response.statusText, headers });
+        }
+      } catch (e: any) {
+        console.error(`[HTTP] ${req.method} ${new URL(req.url).pathname} failed rid=${requestId.slice(0, 8)}:`, e?.stack || e?.message || e);
+        response = Response.json({ error: "Internal server error", requestId }, { status: 500, headers: { ...securityHeaders } });
+      }
+      if (response) {
+        const path = new URL(req.url).pathname;
+        try { response.headers.set("X-Request-Id", requestId); } catch {  }
+        if (response.status !== 101 && !response.headers.has("Strict-Transport-Security") && isHttpsRequest(req)) {
+          try { response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload"); } catch {  }
+        }
+        if (path !== '/api/health' && path !== '/metrics' && !path.startsWith('/ws/')) {
+          const ms = (performance.now() - start).toFixed(1);
+          if (loggerMode() === "json") console.log(`[HTTP] ${req.method} ${path} ${response.status} ${ms}ms`);
+          else console.log(`[HTTP] ${req.method} ${path} ${response.status} ${ms}ms rid=${requestId.slice(0, 8)}`);
+        }
+      }
+      return response;
+    });
   },
   websocket: {
     perMessageDeflate: true,
     maxPayloadLength: (MAX_ROOM_SIZE_MB_CEILING + 1) * 1024 * 1024,
     idleTimeout: WS_IDLE_TIMEOUT_SECONDS,
-    ...websocketHandlers
+    ...websocketHandlers,
+    message(ws: any, message: any) {
+      return Promise.resolve()
+        .then(() => websocketHandlers.message(ws, message))
+        .catch((e: any) => { console.error("[WS] message handler failed:", e?.stack || e?.message || e); });
+    }
   }
 });
 
@@ -185,6 +247,9 @@ redis.connectRedis().then(connected => {
   else console.log("[Redis] Not available, using in-memory fallback");
 });
 
+await bootstrapAdminFromEnv();
+announceSetupToken();
+
 restartBackupTimer();
 db.initializeDefaultEmailTemplates();
 db.verifyAllAdminEmails();
@@ -194,19 +259,30 @@ startTokenCleanupIntervals();
 startRateLimitCleanupIntervals();
 startAssetSweepInterval();
 
+function pruneOldLogs(): void {
+  try {
+    const days = getSettings().logRetentionDays;
+    if (!(typeof days === "number" && days > 0)) return;
+    const pruned = db.pruneLogsOlderThan(new Date(Date.now() - days * 86400000).toISOString());
+    if (pruned > 0) console.log(`[Logs] Pruned ${pruned} log entries older than ${days} days`);
+  } catch (e: any) { console.error("[Logs] prune failed:", e?.message); }
+}
+
 export const SCENE_CODE_PRUNE_INTERVAL_MS = 24 * 60 * 60 * 1000;
 let sceneCodePruneTimer: ReturnType<typeof setInterval> | null = setInterval(() => {
   try {
     const pruned = db.pruneOrphanSceneCodes(SCENE3D_CODE_TTL_DAYS);
     if (pruned > 0) console.log(`[Scene3D] Pruned ${pruned} orphaned portable 3D scene code(s)`);
   } catch (e: any) { console.error("[Scene3D] prune failed:", e?.message); }
+  pruneOldLogs();
 }, SCENE_CODE_PRUNE_INTERVAL_MS);
+pruneOldLogs();
 if (typeof (sceneCodePruneTimer as any).unref === 'function') (sceneCodePruneTimer as any).unref();
 if (!(SCENE3D_CODE_TTL_DAYS > 0)) console.log(`Portable 3D scene code GC: Disabled (SCENE3D_CODE_TTL_DAYS=0)`);
 
 const settings = getSettings();
 console.log(`TheOneFile Verse v${APP_VERSION} | http://localhost:${PORT}`);
-if (ENV_ADMIN_PASSWORD) console.log(`Instance password lock: ENV`);
+if (ENV_ADMIN_PASSWORD) console.log(`Instance password lock: ENV (ADMIN_PASSWORD is set without ADMIN_EMAIL, so it locks the whole instance. Set ADMIN_EMAIL too to use it as the admin account password instead)`);
 else if (isInstanceLocked()) console.log(`Instance password lock: Settings`);
 if (settings.skipUpdates) console.log(`Auto updates: Disabled`);
 else if (settings.updateIntervalHours > 0) console.log(`Auto updates: Every ${settings.updateIntervalHours}h`);
@@ -227,21 +303,30 @@ for (const room of allRooms) {
 
 let shuttingDown = false;
 
-function shutdown() {
+const SHUTDOWN_DRAIN_MS = 8000;
+
+async function shutdown(exitCode = 0) {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log("[Shutdown] Shutting down...");
-  try { server.stop(); } catch (e: any) { console.error("[Shutdown] server.stop failed:", e?.message); }
-  try { flushPendingRoomWrites(); } catch (e: any) { console.error("[Shutdown] flush failed:", e?.message); }
+  const hardStop = setTimeout(() => process.exit(exitCode), SHUTDOWN_DRAIN_MS + 3000);
+  (hardStop as any).unref?.();
   try {
     let closed = 0;
     for (const [, connections] of roomConnections) {
-      for (const ws of connections) {
+      for (const ws of [...connections]) {
         try { ws.close(1001, "Server shutting down"); closed++; } catch {  }
       }
     }
     if (closed > 0) console.log(`[Shutdown] Closed ${closed} room socket(s)`);
   } catch (e: any) { console.error("[Shutdown] socket close failed:", e?.message); }
+  try {
+    const drained = Promise.resolve(server.stop(false) as any);
+    const timedOut = await Promise.race([drained.then(() => false), new Promise<boolean>((r) => setTimeout(() => r(true), SHUTDOWN_DRAIN_MS))]);
+    if (timedOut) console.log("[Shutdown] Requests still running after the drain window, stopping anyway");
+  } catch (e: any) { console.error("[Shutdown] server.stop failed:", e?.message); }
+  try { flushPendingRoomWrites(); } catch (e: any) { console.error("[Shutdown] flush failed:", e?.message); }
+  stopLoopLagMonitor();
   clearUpdateTimer();
   clearBackupTimer();
   stopAssetSweepInterval();
@@ -249,15 +334,16 @@ function shutdown() {
   stopRateLimitCleanupIntervals();
   oidc.stopOidcCleanupInterval();
   if (sceneCodePruneTimer) { clearInterval(sceneCodePruneTimer); sceneCodePruneTimer = null; }
-  redis.disconnectRedis();
+  try { await Promise.race([Promise.resolve(redis.disconnectRedis() as any), new Promise((r) => setTimeout(r, 2000))]); } catch {  }
   db.closeDatabase();
-  process.exit(0);
+  process.exit(exitCode);
 }
-process.on("SIGTERM", shutdown);
-process.on("SIGINT", shutdown);
+startLoopLagMonitor();
+process.on("SIGTERM", () => { void shutdown(0); });
+process.on("SIGINT", () => { void shutdown(0); });
 process.on("uncaughtException", (err) => {
   console.error("[Fatal]", err);
-  shutdown();
+  void shutdown(1);
 });
 let unhandledRejectionCount = 0;
 export function getUnhandledRejectionCount(): number { return unhandledRejectionCount; }

@@ -1,5 +1,112 @@
 #### CHANGE LOG
 
+### Version 4.2.2 /\ 12-7-26 Polishing, themed mode seperation, performance fix and security
+* **Better Seperation of Map Types**
+  * Ideas in Mind Map, Players in Sports, Devices in Smart Home, Elements in Floor Plan. Every button, panel, export and tooltip (or atleast 98% of them and working towards 100%)
+  * Add Node opens on the mode's own shapes, and dragging + Node or + Rack onto the canvas drops the mode's shape instead of a server
+  * A new tab keeps the file's mode. Skip on its welcome screen no longer sends it back to Network
+  * Markdown export uses the mode's words and skips empty network fields, and import reads every mode
+  * Port Map only lists real connections
+  * Offset labels and sports shapes are named the same in Core and Networkening
+
+* **Faster**
+  * Dragging on big maps is about 6x faster
+  * Big maps redraw 2 to 3 times faster. A 600 node map with 1,800 labels went from 650 ms to 180 ms per redraw
+  * Saves are smaller, the nodes are no longer written into the file three times
+
+* **New Stuff**
+  * Each tab keeps its own undo history
+  * Rack IP / Network Range shows on the map
+  * Zones are numbered per tab, walls finish with Enter or a double click
+  * M key shows or hides the minimap
+  * PNG and SVG exports are named after the map and tab with your local date
+  * Animation toggles, selection box style and your theme preset now save with the file
+  * Importing an encrypted HTML file asks for its password
+  * Skip to canvas link and names on every button for screen readers
+  * Core node labels default to 18 and 13 px like Networkening
+
+* **Security**
+  * Both files carry a strict Content Security Policy. No inline scripts or click handlers, only the file's own code runs, checked by hash
+  * Fixed an issue where opening an encrypted file and saving it saved it unencrypted (Networkening)
+  * Fixed an issue where an icon inside a shared file could send the app to another website. Icons can only contain SVG now (Networkening)
+  * Snapshots and drafts now belong to each file. Another map opened in the same browser can't see or restore them
+  * Encryption passwords need at least 8 characters
+  * Encrypted saves no longer show layer names
+  * Saving never writes an open note's decrypted text into the file, and a new note starts empty
+  * Shared files can no longer set the status check interval to 0 and flood a device. Before you agree, the prompt shows the interval and every host on every tab, with the full address of custom checks (Networkening)
+  * Status checks stop on timeout and keep it between 0.5 and 30 seconds (Networkening)
+  * CSV and audit log exports are guarded against spreadsheet formulas
+  * Imports are checked before they are used: node fields, rack units, U heights, ids like __proto__, and audit logs (merged instead of replacing yours)
+  * Encrypted files need at least 1000 key iterations (Core)
+  * Custom languages stay in your browser, a file can't carry one in
+  * Password prompts hide what you type
+  * The audit log stays out of browser storage, and only a file's own entries load with it
+  * Opening a draft always asks first, even on a blank file
+  * Icon libraries are pinned to exact versions, and inlined icons can't carry page wide styles (Networkening)
+  * The help no longer loads an icon from the internet when the file opens (Networkening)
+
+* **Networkening Edition**
+  * Status checks, sounds and notifications only show and run in Network Topology mode
+  * Online and Offline are now Reachable and Unreachable, which is what a browser can actually tell
+  * Status pill no longer covers the minimap or its Map button
+  * Status counts only include devices that were actually checked
+  * A status check URL ending in / no longer checks //favicon.ico
+  * A missing icon tag shows Icon not found and a ? badge instead of a blank one
+  * CSV export writes icon tags as icon:library:name instead of [object Object], and CSV import reads them back
+  * Autosave keeps the current tab's images, and rollback restore brings them back
+  * Cloning a node can't overwrite another one with a similar name
+  * View only inspect shows notes and icon tags properly, and turning view only off brings the phone toolbars back
+  * Leaving rack view returns to your last zoom and position
+  * Opening a line, zone or label closes the image panel
+  * Drawing a wall freehand shows the wall pattern while you draw
+  * Arrow keys move zones and text labels too
+  * Layer filter makes hidden items unclickable
+  * Undo marks the file as changed
+  * New note titles follow your language
+
+* **Bug Fixes**
+  * Fixed undo after switching tabs copying one tab over another
+  * Fixed undo after a full import mixing two maps together
+  * Fixed saving with a note or dialog open, which saved it open and left notes stuck read only
+  * Undo after dragging a group puts zones, labels and lines back too (Core)
+  * Pasted and cloned items get their own tags, notes and points instead of sharing them with the original. Clones keep Hosted On (Core)
+  * Playing a recording can be undone and marks the file as changed
+  * Rollback versions are real copies and restore correctly
+  * One undo per drag or slider move, and a plain click no longer adds one
+  * Undo covers adding, deleting and renaming images
+  * A bad import is checked first and no longer leaves a half replaced map
+  * CSV import handles notes with line breaks, quotes and pipes, so the file's own exports import cleanly. Add mode checks fields like a full import
+  * Empty Role can be clicked and filled in again
+  * Canvas gradient works after Start Mapping
+  * Rack Canvas settings only show in network mode
+  * Printing with pop ups blocked tells you instead of failing
+  * Dragging several nodes against the canvas edge keeps them together
+  * Animation toggles work before Settings has been opened
+  * Icon tags survive save and reopen
+  * Markdown export keeps colours exactly
+  * Light theme PNG export, PNG bounds and minimap sizing fixed
+  * Legends no longer show a row for walls
+  * Tabs dialog counts update right away on a new tab
+  * Tools reset when you change tabs, Escape exits the active tool
+  * A cleared text label gets its default text back, pasted texts get their own ids
+  * Toolbars wrap instead of overlapping on small screens
+  * On phones the minimap starts closed and stays small when opened
+  * Export filenames no longer repeat the tab name
+  * Same button names in both editions
+  * Cmd shortcuts work on a Mac, and Ctrl+Shift+Z redoes
+  * View only mode can't be edited from the keyboard
+  * Zone, line and label drags redraw once a frame and no longer pile up listeners
+  * The welcome screen no longer stacks click handlers every time it opens
+  * Search only dims lines when neither end matches
+  * A cancelled touch ends a drag instead of leaving it stuck
+  * Notes search works with plain global notes (Core)
+  * Saved themes no longer carry canvas size, layer names or the mapping mode
+  * Names with a $ sign show correctly in messages
+  * Odd ids no longer break rename, resize or rotate
+  * Placeholder text in fields is easier to read
+  * Port Map CSV, note types, Click to add, tooltips and snapshot names follow your language, and a few labels lost their hyphens
+  * Language data cleaned up, a few labels were listed twice and some note titles never showed
+
 ### Version 4.2.1 /\ 11-12-26 Custom racks sizes, a few additions and bug fixes
 * **Custom Rack Sizes** ([#53](https://github.com/gelatinescreams/The-One-File/issues/53)) Thanks @Otterface 
   * Racks can now be any size from 1U to 100U. Pick "Custom size" when adding a rack or in the rack's side panel

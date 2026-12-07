@@ -1,7 +1,10 @@
 #!/bin/sh
 set -e
-chown -R appuser:appgroup /app/data
-if ! su-exec appuser test -w /app/data; then
+DATA=/app/data
+if [ "$(stat -c %U "$DATA" 2>/dev/null)" != "appuser" ]; then
+  chown -R appuser:appgroup "$DATA"
+fi
+if ! su-exec appuser test -w "$DATA"; then
   echo "FATAL: /app/data is not writable by appuser" >&2
   exit 1
 fi

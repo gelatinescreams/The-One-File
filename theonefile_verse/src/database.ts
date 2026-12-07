@@ -1,5 +1,5 @@
 import { Database } from "bun:sqlite";
-import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync } from "fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, chmodSync } from "fs";
 import { join } from "path";
 import { randomBytes } from "crypto";
 
@@ -14,9 +14,14 @@ const ROOMS_DIR = join(DATA_DIR, "rooms");
 const ADMIN_CONFIG_PATH = join(DATA_DIR, "admin.json");
 const SETTINGS_PATH = join(DATA_DIR, "settings.json");
 
-if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
+try { process.umask(0o077); } catch {  }
+if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+try { chmodSync(DATA_DIR, 0o700); } catch {  }
 
 const db = new Database(DB_PATH);
+for (const f of [DB_PATH, `${DB_PATH}-wal`, `${DB_PATH}-shm`]) {
+  try { if (existsSync(f)) chmodSync(f, 0o600); } catch {  }
+}
 db.exec("PRAGMA journal_mode = WAL");
 db.exec("PRAGMA foreign_keys = ON");
 db.exec("PRAGMA synchronous = NORMAL");
@@ -24,17 +29,6 @@ db.exec("PRAGMA busy_timeout = 5000");
 db.exec("PRAGMA cache_size = -16000");
 db.exec("PRAGMA mmap_size = 134217728");
 db.exec("PRAGMA temp_store = MEMORY");
-
-function migrateAddColumn(table: string, column: string, definition: string) {
-  try {
-    const cols = db.prepare(`PRAGMA table_info(${table})`).all() as any[];
-    if (!cols.some((c: any) => c.name === column)) {
-      db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
-    }
-  } catch (e: any) {
-    console.error(`Migration error (${table}.${column}):`, e.message);
-  }
-}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS rooms (
@@ -51,8 +45,6 @@ db.exec(`
   )
 `);
 
-migrateAddColumn("rooms", "owner_user_id", "TEXT");
-migrateAddColumn("rooms", "allow_guests", "INTEGER NOT NULL DEFAULT 1");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS assets (
@@ -73,8 +65,6 @@ db.exec(`
   )
 `);
 db.exec(`CREATE INDEX IF NOT EXISTS idx_room_assets_hash ON room_assets(asset_hash)`);
-migrateAddColumn("assets", "unref_since", "TEXT");
-db.exec(`CREATE INDEX IF NOT EXISTS idx_assets_unref_since ON assets(unref_since)`);
 
 export interface AssetRow {
   hash: string;
@@ -122,6 +112,10 @@ export function reconcileRoomAssets(roomId: string, hashes: string[], createdAt:
     }
   });
   tx();
+}
+
+export function roomHasAsset(roomId: string, hash: string): boolean {
+  return !!db.prepare(`SELECT 1 FROM room_assets WHERE room_id = ? AND asset_hash = ?`).get(roomId, hash);
 }
 
 export function getAssetRefCount(hash: string): number {
@@ -468,13 +462,6 @@ db.exec(`
 db.exec(`CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`);
 db.exec(`CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)`);
 
-migrateAddColumn("users", "failed_login_attempts", "INTEGER NOT NULL DEFAULT 0");
-migrateAddColumn("users", "locked_until", "TEXT");
-migrateAddColumn("users", "totp_secret", "TEXT");
-migrateAddColumn("users", "totp_enabled", "INTEGER NOT NULL DEFAULT 0");
-migrateAddColumn("users", "totp_backup_codes", "TEXT");
-migrateAddColumn("users", "pending_email", "TEXT");
-migrateAddColumn("users", "pending_email_token", "TEXT");
 
 export function backfillRoomOwners(): number {
   try {
@@ -488,10 +475,6 @@ export function backfillRoomOwners(): number {
     console.error("Migration error (rooms.owner_user_id backfill):", e.message);
     return 0;
   }
-}
-{
-  const n = backfillRoomOwners();
-  if (n > 0) console.log(`[DB] Backfilled owner_user_id on ${n} legacy room(s)`);
 }
 
 db.exec(`
@@ -542,7 +525,6 @@ db.exec(`
 
 db.exec(`CREATE INDEX IF NOT EXISTS idx_user_tokens_hash ON user_tokens(token_hash)`);
 db.exec(`CREATE INDEX IF NOT EXISTS idx_user_tokens_user ON user_tokens(user_id)`);
-migrateAddColumn("user_tokens", "failed_attempts", "INTEGER NOT NULL DEFAULT 0");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS smtp_configs (
@@ -565,7 +547,6 @@ db.exec(`
   )
 `);
 
-migrateAddColumn("smtp_configs", "allow_insecure_tls", "INTEGER NOT NULL DEFAULT 0");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS oidc_providers (
@@ -641,7 +622,6 @@ db.exec(`
 
 db.exec(`CREATE INDEX IF NOT EXISTS idx_oidc_states_expires ON oidc_states(expires_at)`);
 
-migrateAddColumn("oidc_states", "post_login_redirect", "TEXT");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS csrf_tokens (
@@ -653,9 +633,7 @@ db.exec(`
 `);
 
 db.exec(`CREATE INDEX IF NOT EXISTS idx_csrf_tokens_expires ON csrf_tokens(expires_at)`);
-migrateAddColumn("csrf_tokens", "bound_to", "TEXT");
 
-migrateAddColumn("users", "totp_last_step", "INTEGER");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS invites (
@@ -681,6 +659,86 @@ db.exec(`
 `);
 
 db.exec(`CREATE INDEX IF NOT EXISTS idx_email_rate_limits_lookup ON email_rate_limits(email, action, created_at)`);
+
+export interface Migration { version: number; name: string; up: () => void }
+
+function addColumn(table: string, column: string, definition: string): void {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as any[];
+  if (!cols.some((c: any) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
+export const MIGRATIONS: Migration[] = [
+  {
+    version: 1,
+    name: "legacy added columns",
+    up: () => {
+      addColumn("rooms", "owner_user_id", "TEXT");
+      addColumn("rooms", "allow_guests", "INTEGER NOT NULL DEFAULT 1");
+      addColumn("assets", "unref_since", "TEXT");
+      addColumn("users", "failed_login_attempts", "INTEGER NOT NULL DEFAULT 0");
+      addColumn("users", "locked_until", "TEXT");
+      addColumn("users", "totp_secret", "TEXT");
+      addColumn("users", "totp_enabled", "INTEGER NOT NULL DEFAULT 0");
+      addColumn("users", "totp_backup_codes", "TEXT");
+      addColumn("users", "pending_email", "TEXT");
+      addColumn("users", "pending_email_token", "TEXT");
+      addColumn("user_tokens", "failed_attempts", "INTEGER NOT NULL DEFAULT 0");
+      addColumn("smtp_configs", "allow_insecure_tls", "INTEGER NOT NULL DEFAULT 0");
+      addColumn("oidc_states", "post_login_redirect", "TEXT");
+      addColumn("csrf_tokens", "bound_to", "TEXT");
+      addColumn("users", "totp_last_step", "INTEGER");
+      db.exec(`CREATE INDEX IF NOT EXISTS idx_assets_unref_since ON assets(unref_since)`);
+    }
+  },
+  {
+    version: 2,
+    name: "room members and default role",
+    up: () => {
+      addColumn("rooms", "default_role", "TEXT NOT NULL DEFAULT 'editor'");
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS room_members (
+          room_id TEXT NOT NULL,
+          user_id TEXT NOT NULL,
+          role TEXT NOT NULL CHECK (role IN ('owner', 'editor', 'viewer')),
+          added_by TEXT,
+          created_at TEXT NOT NULL,
+          PRIMARY KEY (room_id, user_id),
+          FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
+        )
+      `);
+      db.exec(`CREATE INDEX IF NOT EXISTS idx_room_members_user ON room_members(user_id)`);
+    }
+  }
+];
+
+export function schemaVersion(): number {
+  return ((db.prepare(`PRAGMA user_version`).get() as any)?.user_version ?? 0) as number;
+}
+
+export function runMigrations(): { from: number; to: number; applied: string[] } {
+  const from = schemaVersion();
+  const applied: string[] = [];
+  for (const m of [...MIGRATIONS].sort((a, b) => a.version - b.version)) {
+    if (m.version <= schemaVersion()) continue;
+    db.transaction(() => {
+      m.up();
+      db.exec(`PRAGMA user_version = ${m.version}`);
+    })();
+    applied.push(`${m.version} ${m.name}`);
+  }
+  const to = schemaVersion();
+  if (applied.length) console.log(`[DB] Schema migrated from version ${from} to ${to}: ${applied.join(", ")}`);
+  return { from, to, applied };
+}
+
+runMigrations();
+
+{
+  const n = backfillRoomOwners();
+  if (n > 0) console.log(`[DB] Backfilled owner_user_id on ${n} legacy room(s)`);
+}
 
 export interface OidcState {
   state: string;
@@ -723,6 +781,7 @@ export interface Room {
   topology: any;
   ownerUserId: string | null;
   allowGuests: boolean;
+  defaultRole?: 'editor' | 'viewer';
 }
 
 export interface AuditLog {
@@ -889,8 +948,8 @@ export interface EmailLog {
 }
 
 const stmtInsertRoom = db.prepare(`
-  INSERT INTO rooms (id, created, last_activity, creator_id, password_hash, destruct_mode, destruct_value, topology, owner_user_id, allow_guests)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO rooms (id, created, last_activity, creator_id, password_hash, destruct_mode, destruct_value, topology, owner_user_id, allow_guests, default_role)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 const stmtUpdateRoom = db.prepare(`
@@ -901,8 +960,14 @@ const stmtUpdateRoomSettings = db.prepare(`
   UPDATE rooms SET allow_guests = ?, owner_user_id = ? WHERE id = ?
 `);
 
+const ROOM_META_COLS = "id, created, last_activity, creator_id, password_hash, destruct_mode, destruct_value, owner_user_id, allow_guests, default_role";
+
 const stmtGetRoom = db.prepare(`
-  SELECT * FROM rooms WHERE id = ?
+  SELECT ${ROOM_META_COLS} FROM rooms WHERE id = ?
+`);
+
+const stmtGetRoomTopology = db.prepare(`
+  SELECT topology FROM rooms WHERE id = ?
 `);
 
 const stmtDeleteRoom = db.prepare(`
@@ -910,15 +975,15 @@ const stmtDeleteRoom = db.prepare(`
 `);
 
 const stmtListRooms = db.prepare(`
-  SELECT * FROM rooms ORDER BY created DESC
+  SELECT ${ROOM_META_COLS} FROM rooms ORDER BY created DESC
 `);
 
 const stmtListRoomsPaginated = db.prepare(`
-  SELECT * FROM rooms ORDER BY created DESC LIMIT ? OFFSET ?
+  SELECT ${ROOM_META_COLS} FROM rooms ORDER BY created DESC LIMIT ? OFFSET ?
 `);
 
 const stmtSearchRooms = db.prepare(`
-  SELECT * FROM rooms WHERE id LIKE ? ESCAPE '\\' OR creator_id LIKE ? ESCAPE '\\' ORDER BY created DESC LIMIT ? OFFSET ?
+  SELECT ${ROOM_META_COLS} FROM rooms WHERE id LIKE ? ESCAPE '\\' OR creator_id LIKE ? ESCAPE '\\' ORDER BY created DESC LIMIT ? OFFSET ?
 `);
 
 const stmtCountRooms = db.prepare(`
@@ -1009,19 +1074,98 @@ const stmtGetOldAutoBackups = db.prepare(`
   SELECT * FROM backups WHERE auto_generated = 1 ORDER BY created_at DESC LIMIT -1 OFFSET ?
 `);
 
+export function snapshotDatabaseTo(path: string): void {
+  if (existsSync(path)) unlinkSync(path);
+  db.prepare("VACUUM INTO ?").run(path);
+}
+
+export async function snapshotDatabaseToAsync(path: string, timeoutMs = 30 * 60 * 1000): Promise<void> {
+  if (existsSync(path)) unlinkSync(path);
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("./backup-worker.ts", import.meta.url).href);
+  } catch {
+    snapshotDatabaseTo(path);
+    return;
+  }
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("database snapshot timed out")), timeoutMs);
+      worker.onmessage = (e: MessageEvent) => {
+        clearTimeout(timer);
+        if (e.data && e.data.ok) resolve(); else reject(new Error((e.data && e.data.error) || "database snapshot failed"));
+      };
+      worker.onerror = (e: any) => { clearTimeout(timer); reject(new Error(e?.message || "database snapshot worker failed")); };
+      worker.postMessage({ dbPath: DB_PATH, out: path });
+    });
+  } finally {
+    worker.terminate();
+  }
+}
+
+export function getRoomTopologyJson(id: string): string | null {
+  const row = stmtGetRoomTopology.get(id) as { topology: string | null } | null;
+  return row && row.topology ? row.topology : null;
+}
+
 function rowToRoom(row: any): Room | null {
   if (!row) return null;
-  return {
+  const room: any = {
     id: row.id,
     created: row.created,
     lastActivity: row.last_activity,
     creatorId: row.creator_id,
     passwordHash: row.password_hash,
     destruct: { mode: row.destruct_mode, value: row.destruct_value },
-    topology: row.topology ? JSON.parse(row.topology) : null,
     ownerUserId: row.owner_user_id || null,
-    allowGuests: row.allow_guests !== 0
+    allowGuests: row.allow_guests !== 0,
+    defaultRole: row.default_role === 'viewer' ? 'viewer' : 'editor'
   };
+  let loaded = false;
+  let topology: any = null;
+  Object.defineProperty(room, "topology", {
+    enumerable: true,
+    configurable: true,
+    get() {
+      if (!loaded) {
+        loaded = true;
+        const raw = getRoomTopologyJson(row.id);
+        topology = raw ? JSON.parse(raw) : null;
+      }
+      return topology;
+    },
+    set(v: any) { loaded = true; topology = v; }
+  });
+  return room as Room;
+}
+
+const stmtSetRoomDefaultRole = db.prepare(`UPDATE rooms SET default_role = ? WHERE id = ?`);
+export function setRoomDefaultRole(id: string, role: 'editor' | 'viewer'): boolean {
+  return stmtSetRoomDefaultRole.run(role, id).changes > 0;
+}
+
+export type RoomMemberRole = 'owner' | 'editor' | 'viewer';
+export interface RoomMember { roomId: string; userId: string; role: RoomMemberRole; addedBy: string | null; createdAt: string; email?: string; displayName?: string | null }
+
+const stmtGetRoomMember = db.prepare(`SELECT role FROM room_members WHERE room_id = ? AND user_id = ?`);
+export function getRoomMemberRole(roomId: string, userId: string): RoomMemberRole | null {
+  const row = stmtGetRoomMember.get(roomId, userId) as any;
+  return row ? row.role as RoomMemberRole : null;
+}
+
+export function listRoomMembers(roomId: string): RoomMember[] {
+  const rows = db.prepare(`SELECT m.room_id, m.user_id, m.role, m.added_by, m.created_at, u.email, u.display_name
+    FROM room_members m LEFT JOIN users u ON u.id = m.user_id WHERE m.room_id = ? ORDER BY m.created_at`).all(roomId) as any[];
+  return rows.map(r => ({ roomId: r.room_id, userId: r.user_id, role: r.role, addedBy: r.added_by, createdAt: r.created_at, email: r.email || undefined, displayName: r.display_name ?? null }));
+}
+
+export function setRoomMember(roomId: string, userId: string, role: RoomMemberRole, addedBy: string | null): void {
+  db.prepare(`INSERT INTO room_members (room_id, user_id, role, added_by, created_at) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(room_id, user_id) DO UPDATE SET role = excluded.role`).run(roomId, userId, role, addedBy, new Date().toISOString());
+}
+
+export function removeRoomMember(roomId: string, userId: string): boolean {
+  return db.prepare(`DELETE FROM room_members WHERE room_id = ? AND user_id = ?`).run(roomId, userId).changes > 0;
 }
 
 export function createRoom(room: Room): void {
@@ -1035,7 +1179,8 @@ export function createRoom(room: Room): void {
     room.destruct.value,
     room.topology ? JSON.stringify(room.topology) : null,
     room.ownerUserId || null,
-    room.allowGuests ? 1 : 0
+    room.allowGuests ? 1 : 0,
+    room.defaultRole === 'viewer' ? 'viewer' : 'editor'
   );
 }
 
@@ -1459,15 +1604,15 @@ export function createUser(user: User): void {
 }
 
 export function adminExternallyConfigured(): boolean {
-  return !!process.env.ADMIN_PASSWORD || getSetting('admin_password_hash') !== null;
+  return (!!process.env.ADMIN_PASSWORD && !process.env.ADMIN_EMAIL) || getSetting('admin_password_hash') !== null;
 }
 
-export function createUserAtomic(user: User): { created: boolean; wasFirst: boolean; promoted: boolean } {
+export function createUserAtomic(user: User, allowFirstUserPromotion = false): { created: boolean; wasFirst: boolean; promoted: boolean } {
   db.run('BEGIN IMMEDIATE');
   try {
     const count = countUsers();
     const wasFirst = count === 0;
-    const promoted = wasFirst && !adminExternallyConfigured();
+    const promoted = allowFirstUserPromotion && wasFirst && !adminExternallyConfigured();
     if (promoted) {
       user.role = 'admin';
       user.emailVerified = true;
@@ -1631,8 +1776,15 @@ export function deleteSessionByTokenHash(tokenHash: string): boolean {
   return stmtDeleteSessionByToken.run(tokenHash).changes > 0;
 }
 
+let sessionsRevokedHook: ((userId: string) => void) | null = null;
+export function onUserSessionsRevoked(fn: (userId: string) => void): void {
+  sessionsRevokedHook = fn;
+}
+
 export function deleteAllUserSessions(userId: string): number {
-  return stmtDeleteSessionsByUser.run(userId).changes;
+  const changes = stmtDeleteSessionsByUser.run(userId).changes;
+  if (sessionsRevokedHook) { try { sessionsRevokedHook(userId); } catch {  } }
+  return changes;
 }
 
 export function cleanupExpiredSessions(): number {
@@ -1982,6 +2134,14 @@ export function countEmailLogsByStatus(status: string): number {
 
 export function clearEmailLogs(): number {
   return db.exec(`DELETE FROM email_logs`).changes;
+}
+
+export function pruneLogsOlderThan(cutoffIso: string): number {
+  let n = 0;
+  n += db.prepare(`DELETE FROM audit_logs WHERE timestamp < ?`).run(cutoffIso).changes;
+  n += db.prepare(`DELETE FROM activity_logs WHERE timestamp < ?`).run(cutoffIso).changes;
+  n += db.prepare(`DELETE FROM email_logs WHERE sent_at < ?`).run(cutoffIso).changes;
+  return n;
 }
 
 export function clearAuditLogs(): number {

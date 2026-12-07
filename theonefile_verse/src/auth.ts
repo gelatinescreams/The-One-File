@@ -83,7 +83,7 @@ export async function registerUser(
   displayName?: string,
   baseUrl?: string,
   inviteCode?: string | null,
-  options: { bypassRegistrationGate?: boolean } = {}
+  options: { bypassRegistrationGate?: boolean; promoteFirstUser?: boolean } = {}
 ): Promise<{ success: boolean; userId?: string; error?: string; requiresVerification?: boolean; pendingApproval?: boolean }> {
   const normalizedEmail = normalizeEmail(email);
   const emailValidation = validateEmail(normalizedEmail);
@@ -150,7 +150,7 @@ export async function registerUser(
     pendingEmailToken: null
   };
 
-  const { wasFirst: isFirstUser, promoted } = db.createUserAtomic(user);
+  const { wasFirst: isFirstUser, promoted } = db.createUserAtomic(user, options.promoteFirstUser === true);
   if (inviteHash && !db.consumeInvite(inviteHash, user.id)) {
     db.deleteUser(user.id);
     return { success: false, error: "Registration requires a valid invitation code" };
@@ -231,7 +231,7 @@ export function checkInviteCode(code: string | null, email: string): { valid: bo
 }
 
 export function listInvites(): (Omit<db.Invite, 'codeHash'>)[] {
-  return db.listInvites().map(({ codeHash, ...rest }) => rest);
+  return db.listInvites().map(({ codeHash: _codeHash, ...rest }) => rest);
 }
 
 export function revokeInvite(id: string): boolean {
@@ -622,6 +622,12 @@ async function normalizeResponseTime(startTime: number): Promise<void> {
   }
 }
 
+function queueMail(send: () => Promise<unknown>): void {
+  setTimeout(() => {
+    Promise.resolve().then(send).catch((e: any) => console.error("[Mail] queued send failed:", e?.message || e));
+  }, 0);
+}
+
 export async function requestPasswordReset(
   email: string,
   baseUrl: string
@@ -652,7 +658,7 @@ export async function requestPasswordReset(
   });
 
   const resetUrl = `${baseUrl}/auth/reset-password?token=${token}`;
-  await mailer.sendPasswordResetEmail(user.email!, user.displayName || 'User', resetUrl);
+  queueMail(() => mailer.sendPasswordResetEmail(user.email!, user.displayName || 'User', resetUrl));
 
   await normalizeResponseTime(startTime);
   return { success: true };
@@ -741,7 +747,7 @@ export async function requestMagicLink(
   });
 
   const loginUrl = `${baseUrl}/auth/magic-link?token=${token}`;
-  await mailer.sendMagicLinkEmail(user.email!, user.displayName || 'User', loginUrl);
+  queueMail(() => mailer.sendMagicLinkEmail(user.email!, user.displayName || 'User', loginUrl));
 
   await normalizeResponseTime(startTime);
   return { success: true };
@@ -814,7 +820,7 @@ export async function changePassword(
   userId: string,
   currentPassword: string,
   newPassword: string,
-  currentSessionToken?: string
+  _currentSessionToken?: string
 ): Promise<{ success: boolean; error?: string }> {
   const user = db.getUserById(userId);
   if (!user) {

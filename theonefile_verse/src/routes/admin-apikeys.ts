@@ -1,5 +1,7 @@
 import * as db from "../database";
 import { getClientIP, apiError, validateAdminOrApiKey, readJsonLimited, withoutSecretSettings } from "../security";
+import { isInstanceSettingKey } from "../config";
+import { roomJsonWithRawTopology } from "../rooms";
 import { securityHeaders } from "../security";
 import { hashApiKey } from "../tokens";
 import { generateSecureToken } from "../oidc";
@@ -62,13 +64,29 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       return Response.json({ error: "Unauthorized" }, { status: 401, headers: corsHeaders });
     }
     const fullScope = !!user || !!apiKey?.permissions.includes("admin");
-    const rooms = fullScope ? db.listRooms() : db.listRooms().map((r: any) => ({ ...r, passwordHash: null, hasPassword: !!r.passwordHash }));
-    const settings: Record<string, any> = withoutSecretSettings(db.getAllSettings());
+    const rooms = db.listRooms();
+    const all = db.getAllSettings();
+    const settings: Record<string, any> = {};
+    for (const [k, v] of Object.entries(withoutSecretSettings(all))) if (isInstanceSettingKey(k)) settings[k] = v;
     if (!fullScope) delete settings.webhookUrl;
-    const exportData = { version: 1, exportedAt: new Date().toISOString(), rooms, settings };
     const actor = user ? user.id : `apikey:${apiKey!.name}`;
     db.addAuditLog({ timestamp: new Date().toISOString(), action: "data_exported", actor, actorIp: getClientIP(req), details: { roomCount: rooms.length } });
-    return new Response(JSON.stringify(exportData, null, 2), { headers: { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="theonefile_export_${new Date().toISOString().slice(0, 10)}.json"`, ...securityHeaders } });
+    const enc = new TextEncoder();
+    let i = -1;
+    const body = new ReadableStream({
+      pull(controller) {
+        if (i === -1) { controller.enqueue(enc.encode(`{"version":1,"exportedAt":${JSON.stringify(new Date().toISOString())},"rooms":[`)); i = 0; return; }
+        if (i < rooms.length) {
+          const r = rooms[i];
+          controller.enqueue(enc.encode((i ? "," : "") + roomJsonWithRawTopology(r, !fullScope)));
+          i++;
+          return;
+        }
+        controller.enqueue(enc.encode(`],"settings":${JSON.stringify(settings)}}`));
+        controller.close();
+      }
+    });
+    return new Response(body, { headers: { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="theonefile_export_${new Date().toISOString().slice(0, 10)}.json"`, ...securityHeaders } });
   }
 
   return null;

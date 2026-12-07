@@ -9,8 +9,11 @@ COPY public/vendor ./public/vendor
 COPY entrypoint.sh ./
 RUN mkdir -p /app/data/rooms /app/data/backups /app/public && \
     addgroup -S appgroup && adduser -S appuser -G appgroup && \
-    chown -R appuser:appgroup /app && \
-    chmod +x /app/entrypoint.sh
+    chown -R root:root /app && \
+    chmod -R a+rX,go-w /app && \
+    chown -R appuser:appgroup /app/data && \
+    chmod 0755 /app/entrypoint.sh
+ENV NODE_ENV=production
 EXPOSE 10101
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
   CMD wget --quiet --tries=1 --spider "http://127.0.0.1:${PORT:-10101}/api/health" || exit 1

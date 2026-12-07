@@ -1,15 +1,35 @@
 services:
   theonefile_verse:
-    image: ghcr.io/gelatinescreams/theonefile_verse:latest
+    image: ghcr.io/gelatinescreams/theonefile_verse:2.1.2
     ports:
-      - "10101:10101"
+      - "127.0.0.1:10101:10101"
     volumes:
       - ./data:/app/data
     environment:
       - PORT=10101
       - DATA_DIR=/app/data
       - UPDATE_INTERVAL=24
-      - REDIS_URL=redis://redis:6379
+      - REDIS_URL=redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - BACKUP_KEY=${BACKUP_KEY:-}
+      - METRICS_TOKEN=${METRICS_TOKEN:-}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-}
+      - PUBLIC_URL=${PUBLIC_URL:-}
+      - TRUSTED_PROXY_COUNT=${TRUSTED_PROXY_COUNT:-}
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
+      - CORS_ORIGIN=${CORS_ORIGIN:-}
+      - SKIP_UPDATE=${SKIP_UPDATE:-}
+      - LOG_FORMAT=${LOG_FORMAT:-}
+      - CSP_STRICT_REMOTE=${CSP_STRICT_REMOTE:-}
+      - CSP_IMG_HOSTS=${CSP_IMG_HOSTS:-}
+      - CSP_CONNECT_HOSTS=${CSP_CONNECT_HOSTS:-}
+      - PROBE_ALLOW_OWN_SUBNETS=${PROBE_ALLOW_OWN_SUBNETS:-}
+      - OIDC_CLOCK_SKEW_SECONDS=${OIDC_CLOCK_SKEW_SECONDS:-}
+      - BACKUP_ENABLED=${BACKUP_ENABLED:-}
+      - BACKUP_INTERVAL_HOURS=${BACKUP_INTERVAL_HOURS:-}
+      - BACKUP_RETENTION=${BACKUP_RETENTION:-}
+      - MAX_ROOM_CONNECTIONS=${MAX_ROOM_CONNECTIONS:-}
     depends_on:
       redis:
         condition: service_healthy
@@ -31,6 +51,9 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -39,16 +62,22 @@ services:
       - CHOWN
       - SETUID
       - SETGID
-      - NET_RAW
     networks:
       - internal
+      - edge
 
   redis:
     image: redis:8-alpine
     volumes:
       - redis_data:/data
       - ./redis.conf:/usr/local/etc/redis/redis.conf:ro
-    command: redis-server /usr/local/etc/redis/redis.conf
+    environment:
+      - REDISCLI_AUTH=${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    command: ["sh", "-c", "umask 077 && printf 'requirepass %s\\n' \"$$REDIS_PASSWORD\" > /tmp/auth.conf && chown redis:redis /tmp/auth.conf && exec docker-entrypoint.sh redis-server /usr/local/etc/redis/redis.conf --include /tmp/auth.conf"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -82,4 +111,7 @@ volumes:
 
 networks:
   internal:
+    driver: bridge
+    internal: true
+  edge:
     driver: bridge

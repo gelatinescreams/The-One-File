@@ -3,6 +3,7 @@ import { join } from "path";
 import * as db from "./database";
 import * as auth from "./auth";
 import pkg from "../package.json";
+import { envBool, envInt } from "./env";
 
 export const APP_VERSION = pkg.version || "unknown";
 export const PORT = parseInt(process.env.PORT || "10101");
@@ -12,13 +13,26 @@ export const ADMIN_CONFIG_PATH = join(DATA_DIR, "admin.json");
 export const SETTINGS_PATH = join(DATA_DIR, "settings.json");
 
 export const ENV_UPDATE_INTERVAL = parseInt(process.env.UPDATE_INTERVAL || "0");
-export const ENV_SKIP_UPDATE = process.env.SKIP_UPDATE === "true";
-export const ENV_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+export const ENV_SKIP_UPDATE = envBool(process.env, "SKIP_UPDATE", false);
+export const ENV_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim();
+export const ENV_BOOTSTRAP_PASSWORD = ENV_ADMIN_EMAIL ? (process.env.ADMIN_PASSWORD || "") : "";
+export const ENV_ADMIN_PASSWORD = ENV_ADMIN_EMAIL ? "" : (process.env.ADMIN_PASSWORD || "");
 export const ENV_TRUSTED_PROXY_COUNT = process.env.TRUSTED_PROXY_COUNT ? parseInt(process.env.TRUSTED_PROXY_COUNT) : null;
 export const ENV_PUBLIC_URL = process.env.PUBLIC_URL || "";
 export const ENV_TRUSTED_PROXIES = process.env.TRUSTED_PROXIES ? process.env.TRUSTED_PROXIES.split(",").map(s => s.trim()).filter(Boolean) : null;
 
-export const REDIS_FANOUT = process.env.REDIS_FANOUT === "true" && !!process.env.REDIS_URL;
+export const REDIS_FANOUT = envBool(process.env, "REDIS_FANOUT", false) && !!process.env.REDIS_URL;
+
+export const ENV_BACKUP_KEY = (process.env.BACKUP_KEY || "").trim();
+export const ENV_BACKUP_INTERVAL_HOURS = envInt(process.env, "BACKUP_INTERVAL_HOURS", 24);
+export const ENV_BACKUP_RETENTION = envInt(process.env, "BACKUP_RETENTION", 7);
+
+export function applyBackupEnv(s: InstanceSettings): void {
+  if (!ENV_BACKUP_KEY) return;
+  s.backupEnabled = envBool(process.env, "BACKUP_ENABLED", true);
+  if (process.env.BACKUP_INTERVAL_HOURS) s.backupIntervalHours = ENV_BACKUP_INTERVAL_HOURS;
+  if (process.env.BACKUP_RETENTION) s.backupRetentionCount = ENV_BACKUP_RETENTION;
+}
 
 export const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -60,6 +74,7 @@ export interface InstanceSettings {
   defaultRoomTheme: string;
   forceWelcomeModal: boolean;
   probeEnabled: boolean;
+  probeAdminOnly: boolean;
   discoveryEnabled: boolean;
   discoveryAdminOnly: boolean;
   discoveryAllowPublicRanges: boolean;
@@ -71,6 +86,7 @@ export interface InstanceSettings {
   maxGuestRoomSizeMB: number;
   maxGuestRooms: number;
   maxTotalRoomStorageMB: number;
+  logRetentionDays: number;
 }
 
 export const defaultSettings: InstanceSettings = {
@@ -102,6 +118,7 @@ export const defaultSettings: InstanceSettings = {
   defaultRoomTheme: "",
   forceWelcomeModal: false,
   probeEnabled: true,
+  probeAdminOnly: false,
   discoveryEnabled: true,
   discoveryAdminOnly: true,
   discoveryAllowPublicRanges: false,
@@ -112,8 +129,31 @@ export const defaultSettings: InstanceSettings = {
   maxAssetsTotalGB: 5,
   maxGuestRoomSizeMB: 5,
   maxGuestRooms: 300,
-  maxTotalRoomStorageMB: 4096
+  maxTotalRoomStorageMB: 4096,
+  logRetentionDays: 90
 };
+
+const SETTING_KEYS = new Set(Object.keys(defaultSettings));
+
+export function isInstanceSettingKey(key: string): boolean {
+  return SETTING_KEYS.has(key);
+}
+
+const RAW_STRING_SETTING_KEYS = ["theOneFileHash", "inviteSigningKey", "admin_password_hash", "admin_created_at", "lastUpdateTimestamp", "latestFetchedVersion", "latestGitHubVersion", "lastVersionCheck", "encryption_key"];
+
+export function repairSettingRows(): number {
+  let fixed = 0;
+  for (const key of RAW_STRING_SETTING_KEYS) {
+    const v = db.getSetting(key);
+    if (typeof v !== "string" || v.length < 2 || v[0] !== '"' || v[v.length - 1] !== '"') continue;
+    let inner: unknown;
+    try { inner = JSON.parse(v); } catch { continue; }
+    if (typeof inner !== "string") continue;
+    db.setSetting(key, inner);
+    fixed++;
+  }
+  return fixed;
+}
 
 export function loadSettings(): InstanceSettings {
   const allSettings = db.getAllSettings();
@@ -121,13 +161,18 @@ export function loadSettings(): InstanceSettings {
     if (existsSync(SETTINGS_PATH)) {
       try {
         const saved = JSON.parse(readFileSync(SETTINGS_PATH, "utf-8"));
-        return { ...defaultSettings, ...saved };
+        const result = { ...defaultSettings };
+        if (saved && typeof saved === "object") {
+          for (const key of Object.keys(saved)) if (SETTING_KEYS.has(key)) (result as any)[key] = saved[key];
+        }
+        return result;
       } catch (e: any) { console.error("[Settings]", e.message); return { ...defaultSettings }; }
     }
     return { ...defaultSettings };
   }
   const result = { ...defaultSettings };
   for (const [key, value] of Object.entries(allSettings)) {
+    if (!SETTING_KEYS.has(key)) continue;
     try {
       (result as any)[key] = JSON.parse(value);
     } catch {
@@ -138,11 +183,13 @@ export function loadSettings(): InstanceSettings {
 }
 
 export function saveSettings(settings: InstanceSettings): void {
-  for (const [key, value] of Object.entries(settings)) {
-    db.setSetting(key, JSON.stringify(value));
+  for (const key of SETTING_KEYS) {
+    if (!(key in settings)) continue;
+    db.setSetting(key, JSON.stringify((settings as any)[key]));
   }
 }
 
+try { repairSettingRows(); } catch (e: any) { console.error("[Settings]", e.message); }
 let instanceSettings = loadSettings();
 
 if (ENV_SKIP_UPDATE) instanceSettings.skipUpdates = true;
@@ -150,6 +197,7 @@ if (ENV_UPDATE_INTERVAL > 0) instanceSettings.updateIntervalHours = ENV_UPDATE_I
 if (ENV_TRUSTED_PROXY_COUNT !== null) instanceSettings.trustedProxyCount = ENV_TRUSTED_PROXY_COUNT;
 if (ENV_TRUSTED_PROXIES !== null) instanceSettings.trustedProxies = ENV_TRUSTED_PROXIES;
 if (ENV_PUBLIC_URL) instanceSettings.publicUrl = ENV_PUBLIC_URL;
+applyBackupEnv(instanceSettings);
 
 export function getSettings(): InstanceSettings { return instanceSettings; }
 export function updateSettings(s: InstanceSettings): void { instanceSettings = s; }
@@ -193,6 +241,7 @@ export function reloadSettings(): void {
   if (ENV_TRUSTED_PROXY_COUNT !== null) instanceSettings.trustedProxyCount = ENV_TRUSTED_PROXY_COUNT;
   if (ENV_TRUSTED_PROXIES !== null) instanceSettings.trustedProxies = ENV_TRUSTED_PROXIES;
   if (ENV_PUBLIC_URL) instanceSettings.publicUrl = ENV_PUBLIC_URL;
+  applyBackupEnv(instanceSettings);
 }
 
 export function loadAdminConfig(): AdminConfig | null {

@@ -1,8 +1,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/License-Unlicense-576169?style=for-the-badge&labelColor=01284b" alt="License: Unlicense">
-  <img src="https://img.shields.io/badge/TheOneFile-4.2.1-blue" alt="TheOneFile 4.2.1">
+  <img src="https://img.shields.io/badge/TheOneFile-4.2.2-blue" alt="TheOneFile 4.2.2">
   <a href="https://github.com/gelatinescreams/The-One-File/tree/main/theonefile_verse">
-  <img src="https://img.shields.io/badge/TheOneFile_Verse-2.1.1-blue" alt="TheOneFile_Verse Docker Version 2.1.1">
+  <img src="https://img.shields.io/badge/TheOneFile_Verse-2.1.2-blue" alt="TheOneFile_Verse Docker Version 2.1.2">
   </a>
 </p>
 
@@ -21,6 +21,19 @@ There can only be One File. Map networks, smart homes, sports plays, mind maps, 
 | [![Homelab demo](assets/screens/homelab.jpg)](https://therecanonlybe.one/demos/homelab?edition=networkening) **Homelab** | [![Corporate demo](assets/screens/corporate.jpg)](https://therecanonlybe.one/demos/corporate?edition=networkening) **Corporate** | [![Smart home demo](assets/screens/smarthome.jpg)](https://therecanonlybe.one/demos/smarthome?edition=networkening) **Smart Home** |
 | [![Floor plan demo](assets/screens/floorplan.jpg)](https://therecanonlybe.one/demos/floorplan?edition=networkening) **Floor Plan** | [![Mind map demo](assets/screens/mindmap.jpg)](https://therecanonlybe.one/demos/mindmap?edition=networkening) **Mind Map** | [![Sports playbook demo](assets/screens/sports.jpg)](https://therecanonlybe.one/demos/sports?edition=networkening) **Sports** |
 
+### Version 4.2.2 /\ 12-7-26 : Polishing, themed mode seperation, performance fix and security
+* **Better Seperation of Map Types**
+  * Ideas in Mind Map, Players in Sports, Devices in Smart Home, Elements in Floor Plan. Every button, panel, export and tooltip (or atleast 98% of them and working towards 100%)
+* **Performance, tweaks, additions**
+  * About 6x faster dragging and 2 to 3x faster redraws on big maps
+  * undo per tab, numbered zones
+  * M key for the minimap
+  * rack IPs on the map
+* **Bug & Security Fixes**
+  * safer CSV and checked imports
+  * Cmd shortcuts on Mac, view only locked from the keyboard, icon tags in CSV and a pile more
+  * See [Changelog](changelog.md) for full update details
+
 ### Version 4.2.1 /\ 11-11-26 : Custom racks sizes, a few additions and bug fixes
 * **Custom Rack Sizes** ([#53](https://github.com/gelatinescreams/The-One-File/issues/53)) Thanks @Otterface 
   * Racks can now be any size from 1U to 100U. Pick "Custom size" when adding a rack or in the rack's side panel
@@ -37,6 +50,11 @@ There can only be One File. Map networks, smart homes, sports plays, mind maps, 
 * **Core Edition & Networkening**
   * Tons fixes. Thank you to everyone testing!
   * See [Changelog](changelog.md) for full update details
+
+### TheOneFile_Verse /\ 2.1.2 12-7-26 : Room roles, invite links, lighter sync and a hardened server
+* **Includes The One File 4.2.2**. Owner, editor and viewer roles, invite links, edits about 4x lighter in big rooms, backups that don't freeze the server, metrics and a big security pass
+* **Heads up**: first run setup needs the token from the server log, and the example compose changed (read only, pinned to 2.1.2, set `PUBLIC_URL` behind https)
+  * See [TheOneFile_Verse changelog](theonefile_verse/changelog.md) for details
 
 ### TheOneFile_Verse /\ 2.1.1 11-11-26 : Locked down, custom racks, smooth VR and quieter logs
 * **Includes The One File 4.2.1**, plus a big security pass. **Set PUBLIC_URL**, password reset and magic link emails won't send without it
@@ -107,7 +125,7 @@ There can only be One File. Map networks, smart homes, sports plays, mind maps, 
 | **[selfh.st/icons](https://selfh.st/icons/)** |  | ✓ | ✓ |
 | **Auto Status Checking** |  | ✓ | ✓ |
 | **Live Ping/Health Status** |  | ✓ | ✓ |
-| **Real time, multi user collaboration** |  | ✓ | ✓ |
+| **Real time, multi user collaboration** |  | ✓ (when hosted on TheOneFile_Verse) | ✓ |
 
 ### Docker & TheOneFile_Verse
 
@@ -234,13 +252,15 @@ Open `http://localhost:10101`
 
 ![The NAS goes down and comes back up on the homelab map](assets/clips/status-flip.gif)
 
-* **Live status indicators** on nodes (online/offline/checking)
+* **Live status indicators** on nodes (reachable, unreachable, checking)
 * **Manual ping/status check** for individual nodes
 * **Auto Status Checking** with configurable intervals (5-3600 seconds)
 * Status check scheduling with next check timer
 * Last run timestamp tracking
 * Per node ping enable/disable settings
 * Visual ping indicators with color coding
+* Status checks only run in Network Topology mode
+* A note on accuracy: checks run from your browser without CORS access, so the browser cannot read the reply. Reachable means the host answered, not that the service behind it is healthy. A firewall, a certificate error or a slow host can make a working service look unreachable. Devices that send http to https with a self signed certificate, like many routers and NAS boxes, show as unreachable. Point the node at the https address once your browser trusts it.
 
 ### Connections
 * Smart routed lines between nodes
@@ -274,7 +294,7 @@ Open `http://localhost:10101`
 **Industry Standard Protection:**
 * **AES 256 GCM** encryption (authenticated encryption with 256 bit keys)
 * **PBKDF2** key derivation with:
-  * 200,000 iterations (protection against brute force attacks)
+  * 600,000 iterations for new saves (files saved with the older 200,000 still open)
   * SHA 256 hashing algorithm
   * Cryptographically secure random 16 byte salt per file
   * Unique 12 byte initialization vector (IV) per encryption
@@ -284,7 +304,7 @@ Open `http://localhost:10101`
 * **Non recoverable** no backdoors, no password reset, no recovery options
   * If you forget your password, your data is permanently inaccessible
   * This is a feature, not a bug so your data stays protected
-* **3 attempt limit** on decryption to prevent brute force attempts
+* **3 tries per prompt** on decryption, then the file stays locked until it is reopened. The iteration count above is what slows down guessing, so pick a strong password
 * **Encrypted data format**: Salt + IV + ciphertext embedded directly in the HTML file
 
 ### Mobile Experience

@@ -1,9 +1,8 @@
 import { join } from "path";
-import { unlink } from "fs/promises";
 import * as db from "../database";
 import { getClientIP, validateAdminOrApiKey } from "../security";
 import { securityHeaders } from "../security";
-import { createBackup, restoreBackup, getBackupsDir } from "../rooms";
+import { createBackup, restoreBackup, getBackupsDir, removeBackupFiles } from "../rooms";
 
 export async function handle(req: Request, path: string, url: URL, corsHeaders: Record<string, string>): Promise<Response | null> {
   if (path === "/api/admin/backups" && req.method === "GET") {
@@ -68,9 +67,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
     const backups = db.listBackups();
     const backup = backups.find(b => b.id === backupId);
     if (!backup) return Response.json({ error: "Backup not found" }, { status: 404, headers: corsHeaders });
-    const BACKUPS_DIR = getBackupsDir();
-    const backupPath = join(BACKUPS_DIR, backup.filename);
-    try { await unlink(backupPath); } catch {}
+    await removeBackupFiles(backup.filename);
     db.deleteBackupRecord(backupId);
     const actor = user ? user.id : `apikey:${apiKey!.name}`;
     db.addAuditLog({ timestamp: new Date().toISOString(), action: "backup_deleted", actor, actorIp: getClientIP(req), targetType: "backup", targetId: backupId });

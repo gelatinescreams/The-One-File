@@ -1,5 +1,92 @@
 ### TheOneFile_Verse changelog
 
+**12/7/26 Theonefile_verse 2.1.2** : **Room roles, invite links, lighter sync and a hardened server**
+
+* **Heads up before you update**
+  * First run setup needs the one time token printed in the server log, or set `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+  * The example compose changed a lot. It publishes on `127.0.0.1:10101` (point your reverse proxy at it), needs `REDIS_PASSWORD` in `.env`, runs read only and is pinned to `2.1.2`. Change the tag when you upgrade
+  * Behind https, set `PUBLIC_URL` and `TRUSTED_PROXY_COUNT=1` in `.env`. (The compose now actually passes them in!)
+  * App updates from GitHub and app files uploaded in the admin panel now live in `/app/data/app`, not inside the image
+  * Logs are JSON in Docker. `LOG_FORMAT=text` for the old ones
+  * Bad environment values now stop the server with a clear message (thanks to tiersraw43)
+  * The database upgrades itself on start, back to 1.4
+  * The client now sends its ws token when the socket opens. Sockets without one are refused, so update the app and server together
+  * Discovery and deep scan need a signed in user who can edit the room
+  * Probes and discovery refuse loopback, link local and the server's own networks. `PROBE_ALLOW_OWN_SUBNETS=true` for host networking
+
+* **Rooms and Sharing**
+  * Owner, editor and viewer roles per room, managed from **Members and Sharing** in the room menu
+  * Invite links with a role and an expiry, revoke them all in one click. Guests who joined with a revoked link lose that access right away
+  * Default role per room, guests included
+  * Room invitation emails when an owner adds a member by email
+  * Deleting a room disconnects everyone in it and tells them, instead of letting them keep editing a room that is gone
+  * If someone else picks what the room maps while your welcome screen is open, it closes instead of letting Start flip the whole room back to Network
+
+* **Faster**
+  * Refactored how changes are sent and saved on edit, so big rooms stay fast
+  * Each edit in a big room costs about a quarter of what it did. A 3 MB room went from about 930 ms to about 200 ms per edit
+  * Big rooms no longer reparse the whole map on every message
+  * Room lists, exports and backups don't load every map at once
+
+* **Backups**
+  * Encrypted daily backups when `BACKUP_KEY` is set
+  * Backups also write a full database snapshot and the 3D assets, and run on time across restarts
+  * FIXED: Backups no longer freeze the server, and restore reads big files in pieces instead of all at once
+  * Backups keep each room's default role, view only lock and members
+
+* **Prometheus**
+  * `/metrics` for Prometheus, protected by `METRICS_TOKEN`, with event loop delay and time per room edit
+  * Request ids on every response and log line
+  * Log retention setting, 90 days by default
+  * "Probing For Admins Only" switch in the dashboard
+  * Running more than one server (`REDIS_FANOUT`)? Edits made at the same time on different servers are now merged instead of one wiping out the other
+  * Shutdown lets running requests finish and closes rooms cleanly
+  * Assets support ETag and Range requests
+
+* **Security**
+  * Fixed an issue where one crafted message could freeze the whole server for minutes
+  * Guest messages far over the size limit are refused before any work is done on them
+  * Sockets that haven't signed in can only send a tiny sign in message. Every connection has a message and byte budget, and one IP can hold 30 at once
+  * Signing out everywhere, a password reset or a disabled account now closes that person's open rooms
+  * Viewers can't start network discovery or deep scans
+  * Adding members by email is rate limited, and each address gets a limited number of invitation emails
+  * A plain sign up never becomes admin by itself
+  * Uploaded 3D assets are only served to people who can open the room, and are no longer cached publicly
+  * Without a ws token, a connection can't pick its own user id
+  * Guests can't replace a whole room bigger than the guest limit
+  * Room pages allow no inline scripts, and room content can't carry handler attributes
+  * `/api/health` only says ok to anonymous callers
+  * Redirects carry the security headers
+  * Containers run with a read only root, and the Redis password stays out of the process list
+  * Saving settings no longer brings back old auth modes, revoked invites or view only states, and invite links survive a restart
+  * Read only API keys can't see the invite signing key
+  * Magic links sign in from a confirm page, so mail scanners can't use them up
+  * Reset and magic link replies take the same time whether or not the account exists
+  * Register needs a same origin request
+  * HSTS on every HTTPS response, Secure on room cookies over HTTPS
+  * Database files are readable only by the server
+  * IPv6 rate limits apply per /64
+  * Images only publish after the checks pass
+  * Sign in provider requests time out after 10 seconds
+
+* **Bug Fixes**
+  * The same person in two tabs works. Both tabs load, and closing one no longer drops you from the room (thanks @ariespeers)
+  * Busy rooms always save within 5 seconds
+  * Live status checks work inside rooms. `CSP_STRICT_REMOTE=true` to lock them down
+  * An admin turning view only on or off updates everyone in the room right away
+  * Exported files no longer try to load Verse scripts
+  * A crash exits with an error code so Docker restarts it
+  * Resync requests are limited, and Redis no longer gets a copy of every save
+  * Errors return JSON with the request id instead of a bare 500
+  * SSO sign in for an email that already has an account says so
+  * Logout clears both cookies
+  * Unknown paths return 404, and HEAD requests work and report the right size
+  * Timed out discovery tools are stopped, and results reach whoever is in the room
+  * Secret encryption no longer spends 280 ms per email or TOTP sign in
+  * Updates from GitHub are checked, size limited and time out
+  * The ws token limit is per user and higher
+  * The start up log explains when `ADMIN_PASSWORD` without `ADMIN_EMAIL` is locking the whole instance
+
 **11/11/26 Theonefile_verse 2.1.1** : **Locked down, custom racks, smooth VR and quieter logs**
 
 * **Heads up before you update**

@@ -1,9 +1,9 @@
 import * as db from "../database";
-import { getSettings, updateSettings, saveSettings, validateAdminPath, ENV_ADMIN_PASSWORD, APP_VERSION, MAX_ROOM_SIZE_MB_CEILING, MAX_UPDATE_INTERVAL_HOURS, normalizeOrigin, ENV_TRUSTED_PROXY_COUNT, ENV_TRUSTED_PROXIES } from "../config";
-import { getClientIP, apiError, validateAdminUser, validateAdminOrApiKey, validateRequestCsrf, csrfReject, readJsonLimited, tooLargeResponse, redactForAudit } from "../security";
+import { getSettings, updateSettings, saveSettings, validateAdminPath, ENV_ADMIN_PASSWORD, MAX_ROOM_SIZE_MB_CEILING, MAX_UPDATE_INTERVAL_HOURS, normalizeOrigin, ENV_TRUSTED_PROXY_COUNT, ENV_TRUSTED_PROXIES } from "../config";
+import { getClientIP, apiError, validateAdminOrApiKey, validateRequestCsrf, csrfReject, readJsonLimited, tooLargeResponse, redactForAudit } from "../security";
 import { runAssetSweepNow } from "../assets";
 import { hostResolvesPublic } from "../net-guard";
-import { hashPassword, theOneFileHtml, currentFileVersion, extractThemePresets, computeSha256Hash, validateTheOneFileHtml, fetchLatestFromGitHub, getExpectedTheOneFileHash, setExpectedTheOneFileHash, setTheOneFileHtml, getTheOneFilePath, restartUpdateTimer, clearUpdateTimer, isValidWebhookUrl, restartBackupTimer, extractVersionFromHtml, isNewerVersion } from "../rooms";
+import { hashPassword, theOneFileHtml, currentFileVersion, extractThemePresets, computeSha256Hash, validateTheOneFileHtml, fetchLatestFromGitHub, getExpectedTheOneFileHash, setExpectedTheOneFileHash, setTheOneFileHtml, storeUploadedTheOneFile, restartUpdateTimer, clearUpdateTimer, isValidWebhookUrl, restartBackupTimer, extractVersionFromHtml, isNewerVersion } from "../rooms";
 
 const GITHUB_RAW_URL = "https://raw.githubusercontent.com/gelatinescreams/The-One-File/main/theonefile-networkening.html";
 
@@ -183,6 +183,12 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (typeof body.probeEnabled === "boolean") {
         settings.probeEnabled = body.probeEnabled;
       }
+      if (typeof body.logRetentionDays === "number" && Number.isFinite(body.logRetentionDays)) {
+        settings.logRetentionDays = Math.max(0, Math.min(3650, Math.round(body.logRetentionDays)));
+      }
+      if (typeof body.probeAdminOnly === "boolean") {
+        settings.probeAdminOnly = body.probeAdminOnly;
+      }
       if (typeof body.enable3d === "boolean") {
         settings.enable3d = body.enable3d;
       }
@@ -360,8 +366,7 @@ export async function handle(req: Request, path: string, url: URL, corsHeaders: 
       if (!validationResult.valid) {
         return Response.json({ error: validationResult.error }, { status: 400, headers: corsHeaders });
       }
-      const theOneFilePath = getTheOneFilePath();
-      await Bun.write(theOneFilePath, html);
+      await storeUploadedTheOneFile(html);
       setTheOneFileHtml(html);
       setExpectedTheOneFileHash(await computeSha256Hash(html));
       const settings = getSettings();

@@ -163,28 +163,29 @@ THEONEFILE_CONFIG-->
 #THEONEFILE_CONFIG:{ ... complete JSON backup ... }
 #
 # Topology Title - Node List
-# Exported from The One File on 2025-01-15T10:30:00.000Z
-# NOTE: CSV contains nodes only. Use Markdown or JSON for full topology.
-#
-name,ip,role,shape,tags,layer,mac,rackUnit,uHeight,assignedRack,rackCapacity,isRack,locked,groupId,x,y,size,notes,styles
-Core Router,10.0.0.1,Router,router,network;critical,physical,00:11:22:33:44:55,,,,,false,false,,500,300,55,Note 1|Note 2,"{...}"
-Web Server,10.0.1.10,Web Server,server,production,physical,,,,,,false,false,,700,400,50,,
+# Exported from The One File on 2026-11-20T10:30:00.000Z
+id,name,ip,role,shape,tags,layer,mac,rackUnit,uHeight,assignedRack,rackCapacity,isRack,locked,groupId,x,y,size,notes,styles,hostedOn,connects
+core-router,Core Router,10.0.0.1,Router,router,network;critical,layer1,00:11:22:33:44:55,,1,,,false,false,,500,300,55,Note 1|Note 2,"{...}",,web-server(eth0>eth1)
+web-server,Web Server,10.0.1.10,Web Server,server,production,layer1,,,1,,,false,false,,700,400,50,,,,
 ```
+
+The first line holds a full JSON backup. When it is present, import offers a full restore of every tab and setting. Without it, the rows are added to the open map: a row whose `id` matches an existing node updates that node, and any other row creates a new node.
 
 ### Columns
 
 | Column | Required | Description | Format |
 |--------|----------|-------------|--------|
+| id | No | Node ID, used to update existing nodes and to link rows | Letters, numbers, `_ . : -` |
 | name | Yes | Display name of node | Text |
 | ip | No | IP address | Text |
 | role | No | Role or description | Text |
 | shape | No | Node shape | circle, server, router, switch, firewall, cloud, database |
-| tags | No | Tags for filtering | Semicolon separated |
-| layer | No | Network layer | physical, logical, security, application |
+| tags | No | Tags for filtering | Semicolon separated. Icon tags are written as `icon:library:name` (Networkening) |
+| layer | No | Layer | layer1 to layer4 (physical, logical, security, application also accepted) |
 | mac | No | MAC address | Text |
 | rackUnit | No | Rack unit position | Text |
 | uHeight | No | Height in rack units | Number |
-| assignedRack | No | Rack node ID | Text |
+| assignedRack | No | Rack node ID or name | Text |
 | rackCapacity | No | Rack capacity | Number |
 | isRack | No | Is this a rack node | true or false |
 | locked | No | Movement locked | true or false |
@@ -192,8 +193,12 @@ Web Server,10.0.1.10,Web Server,server,production,physical,,,,,,false,false,,700
 | x | No | Horizontal position | Number |
 | y | No | Vertical position | Number |
 | size | No | Node size | Number |
-| notes | No | Node notes | Pipe separated |
+| notes | No | Node notes, only applied to new nodes | Pipe separated |
 | styles | No | Custom styles | JSON string |
+| hostedOn | No | Host node ID or name | Text |
+| connects | No | Connections from this node | Semicolon separated node IDs or names, each with optional ports as `target(fromPort>toPort)` |
+
+Imported values are checked the same way as other imports: rack units, U heights and rack capacities that are out of range are corrected, and notes are cleaned.
 
 ### Use Cases
 

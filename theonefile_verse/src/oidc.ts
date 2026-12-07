@@ -1,3 +1,4 @@
+import { envBool } from "./env";
 import * as db from "./database";
 import { readFileSync, writeFileSync, existsSync, chmodSync } from "fs";
 import { join } from "path";
@@ -16,9 +17,9 @@ function isProductionModeAtBoot(): boolean {
   } catch { return false; }
 }
 
-const DEBUG_OIDC = process.env.DEBUG_OIDC === 'true' && !isProductionModeAtBoot();
+const DEBUG_OIDC = envBool(process.env, 'DEBUG_OIDC', false) && !isProductionModeAtBoot();
 
-if (process.env.DEBUG_OIDC === 'true' && isProductionModeAtBoot()) {
+if (envBool(process.env, 'DEBUG_OIDC', false) && isProductionModeAtBoot()) {
   console.warn('[Security] DEBUG_OIDC is ignored because production mode is enabled.');
   console.warn('[Security] OIDC debug logging stays disabled to avoid exposing sensitive data in logs.');
 }
@@ -31,14 +32,9 @@ function logOidcError(message: string, ...args: any[]): void {
   }
 }
 
-function logOidcDebug(message: string, ...args: any[]): void {
-  if (DEBUG_OIDC) {
-    console.log('[OIDC]', message, ...args);
-  }
-}
-
 const MAX_OIDC_STATES = 10000;
 const OIDC_STATE_TTL_MS = 10 * 60 * 1000;
+const OIDC_FETCH_TIMEOUT_MS = 10000;
 const ID_TOKEN_CLOCK_SKEW_MS = parseInt(process.env.OIDC_CLOCK_SKEW_SECONDS || '120') * 1000;
 const CSRF_TOKEN_TTL_MS = 60 * 60 * 1000;
 const MAX_CSRF_TOKENS = 10000;
@@ -94,31 +90,6 @@ function base64UrlEncode(buffer: Uint8Array): string {
 const ENCRYPTION_KEY_LENGTH = 32;
 const PBKDF2_ITERATIONS = 600000;
 const PBKDF2_SALT_LENGTH = 16;
-const encryptionKey: CryptoKey | null = null;
-
-async function deriveKeyFromSecret(secret: string, salt: Uint8Array): Promise<CryptoKey> {
-  const encoder = new TextEncoder();
-  const keyMaterial = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(secret),
-    'PBKDF2',
-    false,
-    ['deriveBits', 'deriveKey']
-  );
-
-  return await crypto.subtle.deriveKey(
-    {
-      name: 'PBKDF2',
-      salt: salt as BufferSource,
-      iterations: PBKDF2_ITERATIONS,
-      hash: 'SHA-256'
-    },
-    keyMaterial,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
-}
 
 export function checkEncryptionConfig(): string | null {
   const envKey = process.env.ENCRYPTION_KEY;
@@ -206,7 +177,26 @@ function loadOrCreateKeyFile(): string {
   return keyHex;
 }
 
-async function getEncryptionKey(salt: Uint8Array): Promise<CryptoKey> {
+const derivedKeyCache: Map<string, Promise<CryptoKey>> = new Map();
+const DERIVED_KEY_CACHE_MAX = 256;
+let processSalt: Uint8Array | null = null;
+
+function saltHex(salt: Uint8Array): string {
+  return Array.from(salt, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function getEncryptionKey(salt: Uint8Array): Promise<CryptoKey> {
+  const id = saltHex(salt);
+  const hit = derivedKeyCache.get(id);
+  if (hit) return hit;
+  if (derivedKeyCache.size >= DERIVED_KEY_CACHE_MAX) derivedKeyCache.clear();
+  const p = deriveEncryptionKey(salt);
+  derivedKeyCache.set(id, p);
+  p.catch(() => derivedKeyCache.delete(id));
+  return p;
+}
+
+async function deriveEncryptionKey(salt: Uint8Array): Promise<CryptoKey> {
   const keyMaterial = await getEncryptionKeyMaterial();
 
   const importedKey = await crypto.subtle.importKey(
@@ -232,7 +222,8 @@ async function getEncryptionKey(salt: Uint8Array): Promise<CryptoKey> {
 }
 
 export async function encryptSecret(plaintext: string): Promise<string> {
-  const salt = crypto.getRandomValues(new Uint8Array(PBKDF2_SALT_LENGTH));
+  if (!processSalt) processSalt = crypto.getRandomValues(new Uint8Array(PBKDF2_SALT_LENGTH));
+  const salt = processSalt;
   const key = await getEncryptionKey(salt);
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const encoder = new TextEncoder();
@@ -312,7 +303,7 @@ async function discoverOidcEndpoints(issuerUrl: string): Promise<OidcDiscovery |
       return null;
     }
     const wellKnownUrl = issuerUrl.replace(/\/$/, '') + '/.well-known/openid-configuration';
-    const res = await fetch(wellKnownUrl);
+    const res = await fetch(wellKnownUrl, { signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS) });
     if (!res.ok) return null;
     const disc = await res.json();
     if (!disc.authorization_endpoint || !disc.token_endpoint) return null;
@@ -473,6 +464,7 @@ export async function exchangeCodeForTokens(
 
   try {
     const tokenRes = await fetch(tokenUrl, {
+      signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS),
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: tokenParams.toString()
@@ -505,6 +497,7 @@ export async function exchangeCodeForTokens(
 
     if (!userInfo && userinfoUrl) {
       const userInfoRes = await fetch(userinfoUrl, {
+      signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS),
         headers: { 'Authorization': `Bearer ${tokens.access_token}` }
       });
 
@@ -555,7 +548,7 @@ async function fetchJwks(jwksUri: string): Promise<JsonWebKey[]> {
 
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
-      const res = await fetch(jwksUri);
+      const res = await fetch(jwksUri, { signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS) });
       if (!res.ok) {
         if (attempt < maxRetries - 1) {
           const jitter = new Uint32Array(1); crypto.getRandomValues(jitter);
@@ -882,6 +875,12 @@ export async function processOidcCallback(
     return { success: false, error: 'Registration requires an invitation', postLoginRedirect };
   }
 
+  const normalizedEmail = userInfo.email ? userInfo.email.toLowerCase().trim() : null;
+  if (normalizedEmail && db.getUserByEmail(normalizedEmail)) {
+    db.logAuthEvent('oidc_login_email_conflict', null, ipAddress, { provider: provider.name, providerUserId: userInfo.sub });
+    return { success: false, error: 'An account with this email already exists. Sign in with your password, then link this provider from your profile.', postLoginRedirect };
+  }
+
   const userId = crypto.randomUUID();
   const now = new Date().toISOString();
 
@@ -992,7 +991,7 @@ export function generateSecureToken(bytes: number = 32): string {
 export async function validateUserSessionToken(
   token: string,
   currentIP?: string,
-  currentUserAgent?: string
+  _currentUserAgent?: string
 ): Promise<db.User | null> {
   const tokenHash = await hashToken(token);
   const session = db.getSessionByTokenHash(tokenHash);
@@ -1073,6 +1072,7 @@ export async function refreshOidcTokens(linkId: string): Promise<{
     }
 
     const tokenRes = await fetch(tokenUrl, {
+      signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS),
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString()
@@ -1145,6 +1145,7 @@ export async function revokeUserOidcTokens(userId: string): Promise<void> {
           if (clientSecret) params.set('client_secret', clientSecret);
 
           await fetch(revocationUrl, {
+      signal: AbortSignal.timeout(OIDC_FETCH_TIMEOUT_MS),
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: params.toString()

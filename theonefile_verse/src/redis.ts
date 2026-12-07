@@ -278,30 +278,6 @@ export async function removeUserPresence(roomId: string, userId: string): Promis
   }
 }
 
-export async function setRoomStateCache(roomId: string, state: any, ttlSeconds: number = 3600): Promise<boolean> {
-  if (!client || !isConnected) return false;
-
-  try {
-    await client.setEx(`roomstate:${roomId}`, ttlSeconds, JSON.stringify(state));
-    return true;
-  } catch (err: any) {
-    console.error("[Redis] Set room state cache failed:", err.message);
-    return false;
-  }
-}
-
-export async function getRoomStateCache(roomId: string): Promise<any | null> {
-  if (!client || !isConnected) return null;
-
-  try {
-    const data = await client.get(`roomstate:${roomId}`);
-    return data ? JSON.parse(data) : null;
-  } catch (err: any) {
-    console.error("[Redis] Get room state cache failed:", err.message);
-    return null;
-  }
-}
-
 export async function deleteRoomStateCache(roomId: string): Promise<boolean> {
   if (!client || !isConnected) return false;
 
