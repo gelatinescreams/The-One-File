@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to attach the files to
+        description: Release tag to attach the files to (the files come from the branch picked above)
         required: true
 
 permissions:
@@ -20,10 +20,10 @@ jobs:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Checkout the release
+      - name: Checkout the files to attach
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag }}
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref }}
 
       - name: Check both files are there
         run: |
