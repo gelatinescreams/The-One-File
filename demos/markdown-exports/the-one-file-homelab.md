@@ -17,7 +17,7 @@
       "assignedRack": "",
       "hostedOn": "",
       "isRack": false,
-      "locked": false,
+      "locked": true,
       "groupId": null,
       "ping": {
         "enabled": false,
@@ -47,7 +47,7 @@
       "assignedRack": "",
       "hostedOn": "",
       "isRack": false,
-      "locked": false,
+      "locked": true,
       "groupId": null,
       "ping": {
         "enabled": false,
@@ -227,7 +227,7 @@
       "hostedOn": "",
       "isRack": false,
       "locked": false,
-      "groupId": null,
+      "groupId": "grp-cluster",
       "ping": {
         "enabled": false,
         "protocol": "http",
@@ -257,7 +257,7 @@
       "hostedOn": "",
       "isRack": false,
       "locked": false,
-      "groupId": null,
+      "groupId": "grp-cluster",
       "ping": {
         "enabled": false,
         "protocol": "http",
@@ -717,10 +717,10 @@
   "edgeData": {
     "list": [
       {
-        "id": "edge-net-20",
+        "id": "edge-net-22",
         "from": "internet",
         "to": "ont",
-        "width": 5,
+        "width": 5.8,
         "color": "#22c55e",
         "direction": "none",
         "type": "main",
@@ -734,10 +734,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-21",
+        "id": "edge-net-23",
         "from": "ont",
         "to": "opnsense",
-        "width": 5,
+        "width": 5.8,
         "color": "#22c55e",
         "direction": "none",
         "type": "main",
@@ -751,10 +751,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-22",
+        "id": "edge-net-24",
         "from": "opnsense",
         "to": "core",
-        "width": 6,
+        "width": 7,
         "color": "#3b82f6",
         "direction": "none",
         "type": "main",
@@ -768,10 +768,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-23",
+        "id": "edge-net-25",
         "from": "wireguard",
         "to": "laptop",
-        "width": 4,
+        "width": 4.7,
         "color": "#a855f7",
         "direction": "both",
         "type": "main",
@@ -788,10 +788,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-24",
+        "id": "edge-net-26",
         "from": "core",
         "to": "pve1",
-        "width": 5,
+        "width": 5.8,
         "color": "#3b82f6",
         "direction": "none",
         "type": "main",
@@ -805,10 +805,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-25",
+        "id": "edge-net-27",
         "from": "core",
         "to": "pve2",
-        "width": 5,
+        "width": 5.8,
         "color": "#3b82f6",
         "direction": "none",
         "type": "main",
@@ -822,10 +822,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-26",
+        "id": "edge-net-28",
         "from": "core",
         "to": "nas",
-        "width": 5,
+        "width": 5.8,
         "color": "#3b82f6",
         "direction": "none",
         "type": "main",
@@ -839,10 +839,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-27",
+        "id": "edge-net-29",
         "from": "core",
         "to": "poe",
-        "width": 5,
+        "width": 5.8,
         "color": "#3b82f6",
         "direction": "none",
         "type": "main",
@@ -857,44 +857,44 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-28",
-        "from": "poe",
-        "to": "ap1",
-        "width": 4,
-        "color": "#14b8a6",
-        "direction": "none",
-        "type": "main",
-        "notes": [],
-        "fromPort": "",
-        "toPort": "",
-        "lineStyle": "solid",
-        "routing": "straight",
-        "label": "2.5GbE PoE",
-        "_pairIndex": 0,
-        "_pairTotal": 1
-      },
-      {
-        "id": "edge-net-29",
-        "from": "poe",
-        "to": "ap2",
-        "width": 4,
-        "color": "#14b8a6",
-        "direction": "none",
-        "type": "main",
-        "notes": [],
-        "fromPort": "",
-        "toPort": "",
-        "lineStyle": "solid",
-        "routing": "straight",
-        "label": "2.5GbE PoE",
-        "_pairIndex": 0,
-        "_pairTotal": 1
-      },
-      {
         "id": "edge-net-30",
         "from": "poe",
+        "to": "ap1",
+        "width": 4.7,
+        "color": "#14b8a6",
+        "direction": "none",
+        "type": "main",
+        "notes": [],
+        "fromPort": "",
+        "toPort": "",
+        "lineStyle": "solid",
+        "routing": "straight",
+        "label": "2.5GbE PoE",
+        "_pairIndex": 0,
+        "_pairTotal": 1
+      },
+      {
+        "id": "edge-net-31",
+        "from": "poe",
+        "to": "ap2",
+        "width": 4.7,
+        "color": "#14b8a6",
+        "direction": "none",
+        "type": "main",
+        "notes": [],
+        "fromPort": "",
+        "toPort": "",
+        "lineStyle": "solid",
+        "routing": "straight",
+        "label": "2.5GbE PoE",
+        "_pairIndex": 0,
+        "_pairTotal": 1
+      },
+      {
+        "id": "edge-net-32",
+        "from": "poe",
         "to": "kvm",
-        "width": 4,
+        "width": 4.7,
         "color": "#14b8a6",
         "direction": "none",
         "type": "main",
@@ -908,10 +908,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-31",
+        "id": "edge-net-33",
         "from": "ap1",
         "to": "zigbee",
-        "width": 4,
+        "width": 4.7,
         "color": "#14b8a6",
         "direction": "none",
         "type": "main",
@@ -925,10 +925,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-32",
+        "id": "edge-net-34",
         "from": "ap1",
         "to": "doorbell",
-        "width": 4,
+        "width": 4.7,
         "color": "#94a3b8",
         "direction": "none",
         "type": "main",
@@ -938,47 +938,47 @@
         "lineStyle": "dotted",
         "routing": "straight",
         "label": "VLAN 30",
-        "_pairIndex": 0,
-        "_pairTotal": 1
-      },
-      {
-        "id": "edge-net-33",
-        "from": "ap2",
-        "to": "tv",
-        "width": 4,
-        "color": "#94a3b8",
-        "direction": "none",
-        "type": "main",
-        "notes": [],
-        "fromPort": "",
-        "toPort": "",
-        "lineStyle": "dotted",
-        "routing": "straight",
-        "label": "VLAN 30",
-        "_pairIndex": 0,
-        "_pairTotal": 1
-      },
-      {
-        "id": "edge-net-34",
-        "from": "ap2",
-        "to": "thermo",
-        "width": 4,
-        "color": "#94a3b8",
-        "direction": "none",
-        "type": "main",
-        "notes": [],
-        "fromPort": "",
-        "toPort": "",
-        "lineStyle": "dotted",
-        "routing": "straight",
         "_pairIndex": 0,
         "_pairTotal": 1
       },
       {
         "id": "edge-net-35",
+        "from": "ap2",
+        "to": "tv",
+        "width": 4.7,
+        "color": "#94a3b8",
+        "direction": "none",
+        "type": "main",
+        "notes": [],
+        "fromPort": "",
+        "toPort": "",
+        "lineStyle": "dotted",
+        "routing": "straight",
+        "label": "VLAN 30",
+        "_pairIndex": 0,
+        "_pairTotal": 1
+      },
+      {
+        "id": "edge-net-36",
+        "from": "ap2",
+        "to": "thermo",
+        "width": 4.7,
+        "color": "#94a3b8",
+        "direction": "none",
+        "type": "main",
+        "notes": [],
+        "fromPort": "",
+        "toPort": "",
+        "lineStyle": "dotted",
+        "routing": "straight",
+        "_pairIndex": 0,
+        "_pairTotal": 1
+      },
+      {
+        "id": "edge-net-37",
         "from": "pbs",
         "to": "nas",
-        "width": 4,
+        "width": 4.7,
         "color": "#f97316",
         "direction": "forward",
         "type": "main",
@@ -992,10 +992,10 @@
         "_pairTotal": 1
       },
       {
-        "id": "edge-net-36",
+        "id": "edge-net-38",
         "from": "nas",
         "to": "offsite",
-        "width": 4,
+        "width": 4.7,
         "color": "#f97316",
         "direction": "forward",
         "type": "main",
@@ -1016,11 +1016,11 @@
   "rectData": {
     "list": [
       {
-        "id": "rect-net-7",
-        "x": 40,
-        "y": 1000,
-        "width": 960,
-        "height": 560,
+        "id": "rect-net-9",
+        "x": 150,
+        "y": 1486,
+        "width": 1316,
+        "height": 764,
         "color": "#3b82f6",
         "style": "filled",
         "lineStyle": "dashed",
@@ -1029,11 +1029,11 @@
         "notes": []
       },
       {
-        "id": "rect-net-10",
-        "x": 1040,
-        "y": 1000,
-        "width": 520,
-        "height": 560,
+        "id": "rect-net-12",
+        "x": 1520,
+        "y": 1486,
+        "width": 713,
+        "height": 764,
         "color": "#f59e0b",
         "style": "filled",
         "lineStyle": "dashed",
@@ -1042,11 +1042,11 @@
         "notes": []
       },
       {
-        "id": "rect-net-13",
-        "x": 1600,
-        "y": 1000,
-        "width": 520,
-        "height": 560,
+        "id": "rect-net-15",
+        "x": 2288,
+        "y": 1486,
+        "width": 712,
+        "height": 764,
         "color": "#10b981",
         "style": "filled",
         "lineStyle": "dashed",
@@ -1055,11 +1055,11 @@
         "notes": []
       },
       {
-        "id": "rect-net-16",
-        "x": 2160,
-        "y": 1000,
-        "width": 520,
-        "height": 560,
+        "id": "rect-net-18",
+        "x": 3055,
+        "y": 1486,
+        "width": 713,
+        "height": 764,
         "color": "#a855f7",
         "style": "filled",
         "lineStyle": "dashed",
@@ -1073,10 +1073,10 @@
     "list": [
       {
         "id": "text-net-1",
-        "x": 60,
-        "y": 110,
+        "x": 177,
+        "y": 273,
         "content": "Willow Creek Homelab",
-        "fontSize": 46,
+        "fontSize": 63,
         "color": "#e2e8f0",
         "fontWeight": "bold",
         "fontStyle": "normal",
@@ -1088,10 +1088,10 @@
       },
       {
         "id": "text-net-2",
-        "x": 60,
-        "y": 160,
+        "x": 177,
+        "y": 341,
         "content": "Network overview with VLANs, Proxmox, storage and remote access",
-        "fontSize": 20,
+        "fontSize": 27,
         "color": "#94a3b8",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1103,10 +1103,10 @@
       },
       {
         "id": "text-net-3",
-        "x": 60,
-        "y": 200,
+        "x": 177,
+        "y": 395,
         "content": "Layers: Physical, Services, Security, Apps",
-        "fontSize": 16,
+        "fontSize": 22,
         "color": "#64748b",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1118,10 +1118,10 @@
       },
       {
         "id": "text-net-4",
-        "x": 1400,
-        "y": 150,
+        "x": 2014,
+        "y": 327,
         "content": "Published through the reverse proxy",
-        "fontSize": 22,
+        "fontSize": 30,
         "color": "#93c5fd",
         "fontWeight": "bold",
         "fontStyle": "normal",
@@ -1133,10 +1133,10 @@
       },
       {
         "id": "text-net-5",
-        "x": 1400,
-        "y": 190,
+        "x": 2014,
+        "y": 382,
         "content": "Jellyfin at media.lab.home.arpa\nImmich at photos.lab.home.arpa\nVaultwarden at vault.lab.home.arpa\nUptime Kuma at status.lab.home.arpa\nHome Assistant at ha.lab.home.arpa",
-        "fontSize": 17,
+        "fontSize": 23,
         "color": "#cbd5e1",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1147,11 +1147,26 @@
         "opacity": 1
       },
       {
-        "id": "text-net-6",
-        "x": 2000,
-        "y": 190,
+        "id": "text-net-7",
+        "x": 177,
+        "y": 450,
+        "content": "Recording: press play to watch Home Assistant live migrate to pve2 and back",
+        "fontSize": 23,
+        "color": "#94a3b8",
+        "fontWeight": "normal",
+        "fontStyle": "italic",
+        "textAlign": "start",
+        "textDecoration": "none",
+        "bgColor": "#000000",
+        "bgEnabled": false,
+        "opacity": 1
+      },
+      {
+        "id": "text-net-8",
+        "x": 2836,
+        "y": 450,
         "content": "LAN and WireGuard only.\nNothing is port forwarded.\nDNS: AdGuard Home rewrites\n*.lab.home.arpa to 10.10.20.80",
-        "fontSize": 17,
+        "fontSize": 23,
         "color": "#94a3b8",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1162,11 +1177,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-8",
-        "x": 58,
-        "y": 1034,
+        "id": "text-net-10",
+        "x": 183,
+        "y": 1549,
         "content": "Servers  VLAN 20",
-        "fontSize": 24,
+        "fontSize": 41,
         "color": "#3b82f6",
         "fontWeight": "bold",
         "fontStyle": "normal",
@@ -1177,11 +1192,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-9",
-        "x": 58,
-        "y": 1064,
+        "id": "text-net-11",
+        "x": 183,
+        "y": 1601,
         "content": "10.10.20.0/24  Proxmox cluster, storage, core services",
-        "fontSize": 16,
+        "fontSize": 27,
         "color": "#94a3b8",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1192,11 +1207,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-11",
-        "x": 1058,
-        "y": 1034,
+        "id": "text-net-13",
+        "x": 1553,
+        "y": 1549,
         "content": "Mgmt  VLAN 10",
-        "fontSize": 24,
+        "fontSize": 41,
         "color": "#f59e0b",
         "fontWeight": "bold",
         "fontStyle": "normal",
@@ -1207,11 +1222,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-12",
-        "x": 1058,
-        "y": 1064,
+        "id": "text-net-14",
+        "x": 1553,
+        "y": 1601,
         "content": "10.10.10.0/24  switches, APs, out of band",
-        "fontSize": 16,
+        "fontSize": 27,
         "color": "#94a3b8",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1222,11 +1237,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-14",
-        "x": 1618,
-        "y": 1034,
+        "id": "text-net-16",
+        "x": 2321,
+        "y": 1549,
         "content": "IoT  VLAN 30",
-        "fontSize": 24,
+        "fontSize": 41,
         "color": "#10b981",
         "fontWeight": "bold",
         "fontStyle": "normal",
@@ -1237,41 +1252,11 @@
         "opacity": 1
       },
       {
-        "id": "text-net-15",
-        "x": 1618,
-        "y": 1064,
-        "content": "10.10.30.0/24  internet only, no LAN access",
-        "fontSize": 16,
-        "color": "#94a3b8",
-        "fontWeight": "normal",
-        "fontStyle": "normal",
-        "textAlign": "start",
-        "textDecoration": "none",
-        "bgColor": "#000000",
-        "bgEnabled": false,
-        "opacity": 1
-      },
-      {
         "id": "text-net-17",
-        "x": 2178,
-        "y": 1034,
-        "content": "Guest  VLAN 40",
-        "fontSize": 24,
-        "color": "#a855f7",
-        "fontWeight": "bold",
-        "fontStyle": "normal",
-        "textAlign": "start",
-        "textDecoration": "none",
-        "bgColor": "#000000",
-        "bgEnabled": false,
-        "opacity": 1
-      },
-      {
-        "id": "text-net-18",
-        "x": 2178,
-        "y": 1064,
-        "content": "10.10.40.0/24  client isolation on",
-        "fontSize": 16,
+        "x": 2321,
+        "y": 1601,
+        "content": "10.10.30.0/24  internet only, no LAN access",
+        "fontSize": 27,
         "color": "#94a3b8",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1283,10 +1268,40 @@
       },
       {
         "id": "text-net-19",
-        "x": 2200,
-        "y": 1400,
+        "x": 3088,
+        "y": 1549,
+        "content": "Guest  VLAN 40",
+        "fontSize": 41,
+        "color": "#a855f7",
+        "fontWeight": "bold",
+        "fontStyle": "normal",
+        "textAlign": "start",
+        "textDecoration": "none",
+        "bgColor": "#000000",
+        "bgEnabled": false,
+        "opacity": 1
+      },
+      {
+        "id": "text-net-20",
+        "x": 3088,
+        "y": 1601,
+        "content": "10.10.40.0/24  client isolation on",
+        "fontSize": 27,
+        "color": "#94a3b8",
+        "fontWeight": "normal",
+        "fontStyle": "normal",
+        "textAlign": "start",
+        "textDecoration": "none",
+        "bgColor": "#000000",
+        "bgEnabled": false,
+        "opacity": 1
+      },
+      {
+        "id": "text-net-21",
+        "x": 3110,
+        "y": 2032,
         "content": "Guest SSID is broadcast by both APs.\nInternet only, 50 Mbps per client,\nportal disabled.",
-        "fontSize": 17,
+        "fontSize": 23,
         "color": "#c4b5fd",
         "fontWeight": "normal",
         "fontStyle": "normal",
@@ -1299,7 +1314,25 @@
     ]
   },
   "imageData": {
-    "list": []
+    "list": [
+      {
+        "id": "img-net-6",
+        "name": "Lab badge",
+        "x": 3207.5,
+        "y": 150.5,
+        "width": 641,
+        "height": 229,
+        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNTYwIDIwMCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjU1NiIgaGVpZ2h0PSIxOTYiIHJ4PSIxOCIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjY0IiBmaWxsPSIjMzhiZGY4IiBvcGFjaXR5PSIwLjE4IiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iNiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTI0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzOGJkZjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlc8L3RleHQ+PHRleHQgeD0iMTkwIiB5PSI5NiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjFmNWY5Ij5XaWxsb3cgQ3JlZWsgTGFiPC90ZXh0Pjx0ZXh0IHg9IjE5MCIgeT0iMTQyIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM5NGEzYjgiPlNpbmNlIDIwMTksIDIyIHNlcnZpY2VzPC90ZXh0Pjwvc3ZnPg==",
+        "opacity": 1,
+        "border": "none",
+        "shadow": "none",
+        "notes": [
+          "Printed on the rack door and the label maker tape."
+        ],
+        "baseWidth": 641,
+        "baseHeight": 229
+      }
+    ]
   },
   "edgeLegend": {
     "#22c55e": "WAN and internet",
@@ -1313,134 +1346,285 @@
   "zonePresets": {},
   "nodePositions": {
     "internet": {
-      "x": 1020,
-      "y": 170
+      "x": 1493,
+      "y": 286
     },
     "ont": {
-      "x": 1020,
-      "y": 380
+      "x": 1493,
+      "y": 641
     },
     "opnsense": {
-      "x": 1020,
-      "y": 640
+      "x": 1493,
+      "y": 995
     },
     "wireguard": {
-      "x": 1600,
-      "y": 640
+      "x": 2288,
+      "y": 995
     },
     "laptop": {
-      "x": 2200,
-      "y": 640
+      "x": 3110,
+      "y": 995
     },
     "offsite": {
-      "x": 330,
-      "y": 640
+      "x": 547,
+      "y": 995
     },
     "core": {
-      "x": 1020,
-      "y": 880
+      "x": 1493,
+      "y": 1323
     },
     "pve1": {
-      "x": 200,
-      "y": 1160
+      "x": 369,
+      "y": 1705
     },
     "pve2": {
-      "x": 520,
-      "y": 1160
+      "x": 808,
+      "y": 1705
     },
     "nas": {
-      "x": 840,
-      "y": 1160
+      "x": 1246,
+      "y": 1705
     },
     "haos": {
-      "x": 140,
-      "y": 1420
+      "x": 260,
+      "y": 2059
     },
     "docker": {
-      "x": 300,
-      "y": 1420
+      "x": 506,
+      "y": 2059
     },
     "adguard": {
-      "x": 470,
-      "y": 1420
+      "x": 739,
+      "y": 2059
     },
     "caddy": {
-      "x": 640,
-      "y": 1420
+      "x": 972,
+      "y": 2059
     },
     "pbs": {
-      "x": 840,
-      "y": 1420
+      "x": 1246,
+      "y": 2059
     },
     "poe": {
-      "x": 1190,
-      "y": 1160
+      "x": 1726,
+      "y": 1705
     },
     "ap1": {
-      "x": 1430,
-      "y": 1160
+      "x": 2055,
+      "y": 1705
     },
     "kvm": {
-      "x": 1190,
-      "y": 1420
+      "x": 1726,
+      "y": 2059
     },
     "ap2": {
-      "x": 1430,
-      "y": 1420
+      "x": 2055,
+      "y": 2059
     },
     "zigbee": {
-      "x": 1740,
-      "y": 1160
+      "x": 2480,
+      "y": 1705
     },
     "doorbell": {
-      "x": 1980,
-      "y": 1160
+      "x": 2809,
+      "y": 1705
     },
     "tv": {
-      "x": 1740,
-      "y": 1420
+      "x": 2480,
+      "y": 2059
     },
     "thermo": {
-      "x": 1980,
-      "y": 1420
+      "x": 2809,
+      "y": 2059
     },
     "guest1": {
-      "x": 2300,
-      "y": 1160
+      "x": 3247,
+      "y": 1705
     },
     "guest2": {
-      "x": 2540,
-      "y": 1160
+      "x": 3576,
+      "y": 1705
     }
   },
   "nodeSizes": {
-    "internet": 70,
-    "ont": 52,
-    "opnsense": 58,
-    "wireguard": 48,
-    "laptop": 50,
-    "offsite": 52,
-    "core": 56,
-    "pve1": 54,
-    "pve2": 54,
-    "nas": 54,
-    "haos": 40,
-    "docker": 40,
-    "adguard": 40,
-    "caddy": 40,
-    "pbs": 40,
-    "poe": 50,
-    "ap1": 46,
-    "kvm": 42,
-    "ap2": 46,
-    "zigbee": 42,
-    "doorbell": 42,
-    "tv": 42,
-    "thermo": 42,
-    "guest1": 44,
-    "guest2": 40
+    "internet": 95,
+    "ont": 71,
+    "opnsense": 79,
+    "wireguard": 65,
+    "laptop": 68,
+    "offsite": 71,
+    "core": 76,
+    "pve1": 74,
+    "pve2": 74,
+    "nas": 74,
+    "haos": 55,
+    "docker": 55,
+    "adguard": 55,
+    "caddy": 55,
+    "pbs": 55,
+    "poe": 68,
+    "ap1": 63,
+    "kvm": 57,
+    "ap2": 63,
+    "zigbee": 57,
+    "doorbell": 57,
+    "tv": 57,
+    "thermo": 57,
+    "guest1": 60,
+    "guest2": 55
   },
-  "nodeStyles": {},
+  "nodeStyles": {
+    "internet": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "ont": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "opnsense": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "wireguard": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "laptop": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "offsite": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "core": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "pve1": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "pve2": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "nas": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "haos": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "docker": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "adguard": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "caddy": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "pbs": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "poe": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "ap1": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "kvm": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "ap2": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "zigbee": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "doorbell": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "tv": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "thermo": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "guest1": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    },
+    "guest2": {
+      "all": {
+        "titleSize": 30,
+        "subSize": 22
+      }
+    }
+  },
   "page": {
     "title": "Willow Creek Homelab",
     "background": "",
@@ -1514,7 +1698,7 @@
     "showPortLabels": true,
     "snapToGrid": true,
     "canvasWidth": 4000,
-    "canvasHeight": 3000,
+    "canvasHeight": 2400,
     "layerNames": {
       "layer1": "Physical",
       "layer2": "Services",
@@ -1527,20 +1711,30 @@
     "autoPingInterval": 60
   },
   "canvas": {
-    "zoom": 1.8155410312273057,
-    "panX": 258.4000000000001,
-    "panY": -21.200000000000045
+    "zoom": 0.9803921568627451,
+    "panX": -40,
+    "panY": -330
   },
   "savedTopologyView": {
-    "zoom": 1.8155410312273057,
-    "panX": 258.4000000000001,
-    "panY": -21.200000000000045
+    "zoom": 0.9803921568627451,
+    "panX": -40,
+    "panY": -330
   },
   "tabViews": {
     "main": {
-      "zoom": 1.8155410312273057,
-      "panX": 258.4000000000001,
-      "panY": -21.200000000000045
+      "zoom": 0.9803921568627451,
+      "panX": -40,
+      "panY": -330
+    },
+    "tab-homelab-rack": {
+      "zoom": 0.9803921568627451,
+      "panX": -40,
+      "panY": -380
+    },
+    "tab-homelab-iot": {
+      "zoom": 0.9803921568627451,
+      "panX": -40,
+      "panY": -380
     }
   },
   "documentTabs": [
@@ -1564,7 +1758,7 @@
           "assignedRack": "",
           "hostedOn": "",
           "isRack": false,
-          "locked": false,
+          "locked": true,
           "groupId": null,
           "ping": {
             "enabled": false,
@@ -1594,7 +1788,7 @@
           "assignedRack": "",
           "hostedOn": "",
           "isRack": false,
-          "locked": false,
+          "locked": true,
           "groupId": null,
           "ping": {
             "enabled": false,
@@ -1774,7 +1968,7 @@
           "hostedOn": "",
           "isRack": false,
           "locked": false,
-          "groupId": null,
+          "groupId": "grp-cluster",
           "ping": {
             "enabled": false,
             "protocol": "http",
@@ -1804,7 +1998,7 @@
           "hostedOn": "",
           "isRack": false,
           "locked": false,
-          "groupId": null,
+          "groupId": "grp-cluster",
           "ping": {
             "enabled": false,
             "protocol": "http",
@@ -2264,10 +2458,10 @@
       "edges": {
         "list": [
           {
-            "id": "edge-net-20",
+            "id": "edge-net-22",
             "from": "internet",
             "to": "ont",
-            "width": 5,
+            "width": 5.8,
             "color": "#22c55e",
             "direction": "none",
             "type": "main",
@@ -2281,10 +2475,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-21",
+            "id": "edge-net-23",
             "from": "ont",
             "to": "opnsense",
-            "width": 5,
+            "width": 5.8,
             "color": "#22c55e",
             "direction": "none",
             "type": "main",
@@ -2298,10 +2492,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-22",
+            "id": "edge-net-24",
             "from": "opnsense",
             "to": "core",
-            "width": 6,
+            "width": 7,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -2315,10 +2509,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-23",
+            "id": "edge-net-25",
             "from": "wireguard",
             "to": "laptop",
-            "width": 4,
+            "width": 4.7,
             "color": "#a855f7",
             "direction": "both",
             "type": "main",
@@ -2335,10 +2529,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-24",
+            "id": "edge-net-26",
             "from": "core",
             "to": "pve1",
-            "width": 5,
+            "width": 5.8,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -2352,10 +2546,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-25",
+            "id": "edge-net-27",
             "from": "core",
             "to": "pve2",
-            "width": 5,
+            "width": 5.8,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -2369,10 +2563,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-26",
+            "id": "edge-net-28",
             "from": "core",
             "to": "nas",
-            "width": 5,
+            "width": 5.8,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -2386,10 +2580,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-27",
+            "id": "edge-net-29",
             "from": "core",
             "to": "poe",
-            "width": 5,
+            "width": 5.8,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -2404,44 +2598,44 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-28",
-            "from": "poe",
-            "to": "ap1",
-            "width": 4,
-            "color": "#14b8a6",
-            "direction": "none",
-            "type": "main",
-            "notes": [],
-            "fromPort": "",
-            "toPort": "",
-            "lineStyle": "solid",
-            "routing": "straight",
-            "label": "2.5GbE PoE",
-            "_pairIndex": 0,
-            "_pairTotal": 1
-          },
-          {
-            "id": "edge-net-29",
-            "from": "poe",
-            "to": "ap2",
-            "width": 4,
-            "color": "#14b8a6",
-            "direction": "none",
-            "type": "main",
-            "notes": [],
-            "fromPort": "",
-            "toPort": "",
-            "lineStyle": "solid",
-            "routing": "straight",
-            "label": "2.5GbE PoE",
-            "_pairIndex": 0,
-            "_pairTotal": 1
-          },
-          {
             "id": "edge-net-30",
             "from": "poe",
+            "to": "ap1",
+            "width": 4.7,
+            "color": "#14b8a6",
+            "direction": "none",
+            "type": "main",
+            "notes": [],
+            "fromPort": "",
+            "toPort": "",
+            "lineStyle": "solid",
+            "routing": "straight",
+            "label": "2.5GbE PoE",
+            "_pairIndex": 0,
+            "_pairTotal": 1
+          },
+          {
+            "id": "edge-net-31",
+            "from": "poe",
+            "to": "ap2",
+            "width": 4.7,
+            "color": "#14b8a6",
+            "direction": "none",
+            "type": "main",
+            "notes": [],
+            "fromPort": "",
+            "toPort": "",
+            "lineStyle": "solid",
+            "routing": "straight",
+            "label": "2.5GbE PoE",
+            "_pairIndex": 0,
+            "_pairTotal": 1
+          },
+          {
+            "id": "edge-net-32",
+            "from": "poe",
             "to": "kvm",
-            "width": 4,
+            "width": 4.7,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -2455,10 +2649,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-31",
+            "id": "edge-net-33",
             "from": "ap1",
             "to": "zigbee",
-            "width": 4,
+            "width": 4.7,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -2472,10 +2666,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-32",
+            "id": "edge-net-34",
             "from": "ap1",
             "to": "doorbell",
-            "width": 4,
+            "width": 4.7,
             "color": "#94a3b8",
             "direction": "none",
             "type": "main",
@@ -2485,47 +2679,47 @@
             "lineStyle": "dotted",
             "routing": "straight",
             "label": "VLAN 30",
-            "_pairIndex": 0,
-            "_pairTotal": 1
-          },
-          {
-            "id": "edge-net-33",
-            "from": "ap2",
-            "to": "tv",
-            "width": 4,
-            "color": "#94a3b8",
-            "direction": "none",
-            "type": "main",
-            "notes": [],
-            "fromPort": "",
-            "toPort": "",
-            "lineStyle": "dotted",
-            "routing": "straight",
-            "label": "VLAN 30",
-            "_pairIndex": 0,
-            "_pairTotal": 1
-          },
-          {
-            "id": "edge-net-34",
-            "from": "ap2",
-            "to": "thermo",
-            "width": 4,
-            "color": "#94a3b8",
-            "direction": "none",
-            "type": "main",
-            "notes": [],
-            "fromPort": "",
-            "toPort": "",
-            "lineStyle": "dotted",
-            "routing": "straight",
             "_pairIndex": 0,
             "_pairTotal": 1
           },
           {
             "id": "edge-net-35",
+            "from": "ap2",
+            "to": "tv",
+            "width": 4.7,
+            "color": "#94a3b8",
+            "direction": "none",
+            "type": "main",
+            "notes": [],
+            "fromPort": "",
+            "toPort": "",
+            "lineStyle": "dotted",
+            "routing": "straight",
+            "label": "VLAN 30",
+            "_pairIndex": 0,
+            "_pairTotal": 1
+          },
+          {
+            "id": "edge-net-36",
+            "from": "ap2",
+            "to": "thermo",
+            "width": 4.7,
+            "color": "#94a3b8",
+            "direction": "none",
+            "type": "main",
+            "notes": [],
+            "fromPort": "",
+            "toPort": "",
+            "lineStyle": "dotted",
+            "routing": "straight",
+            "_pairIndex": 0,
+            "_pairTotal": 1
+          },
+          {
+            "id": "edge-net-37",
             "from": "pbs",
             "to": "nas",
-            "width": 4,
+            "width": 4.7,
             "color": "#f97316",
             "direction": "forward",
             "type": "main",
@@ -2539,10 +2733,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-net-36",
+            "id": "edge-net-38",
             "from": "nas",
             "to": "offsite",
-            "width": 4,
+            "width": 4.7,
             "color": "#f97316",
             "direction": "forward",
             "type": "main",
@@ -2562,134 +2756,285 @@
       },
       "positions": {
         "internet": {
-          "x": 1020,
-          "y": 170
+          "x": 1493,
+          "y": 286
         },
         "ont": {
-          "x": 1020,
-          "y": 380
+          "x": 1493,
+          "y": 641
         },
         "opnsense": {
-          "x": 1020,
-          "y": 640
+          "x": 1493,
+          "y": 995
         },
         "wireguard": {
-          "x": 1600,
-          "y": 640
+          "x": 2288,
+          "y": 995
         },
         "laptop": {
-          "x": 2200,
-          "y": 640
+          "x": 3110,
+          "y": 995
         },
         "offsite": {
-          "x": 330,
-          "y": 640
+          "x": 547,
+          "y": 995
         },
         "core": {
-          "x": 1020,
-          "y": 880
+          "x": 1493,
+          "y": 1323
         },
         "pve1": {
-          "x": 200,
-          "y": 1160
+          "x": 369,
+          "y": 1705
         },
         "pve2": {
-          "x": 520,
-          "y": 1160
+          "x": 808,
+          "y": 1705
         },
         "nas": {
-          "x": 840,
-          "y": 1160
+          "x": 1246,
+          "y": 1705
         },
         "haos": {
-          "x": 140,
-          "y": 1420
+          "x": 260,
+          "y": 2059
         },
         "docker": {
-          "x": 300,
-          "y": 1420
+          "x": 506,
+          "y": 2059
         },
         "adguard": {
-          "x": 470,
-          "y": 1420
+          "x": 739,
+          "y": 2059
         },
         "caddy": {
-          "x": 640,
-          "y": 1420
+          "x": 972,
+          "y": 2059
         },
         "pbs": {
-          "x": 840,
-          "y": 1420
+          "x": 1246,
+          "y": 2059
         },
         "poe": {
-          "x": 1190,
-          "y": 1160
+          "x": 1726,
+          "y": 1705
         },
         "ap1": {
-          "x": 1430,
-          "y": 1160
+          "x": 2055,
+          "y": 1705
         },
         "kvm": {
-          "x": 1190,
-          "y": 1420
+          "x": 1726,
+          "y": 2059
         },
         "ap2": {
-          "x": 1430,
-          "y": 1420
+          "x": 2055,
+          "y": 2059
         },
         "zigbee": {
-          "x": 1740,
-          "y": 1160
+          "x": 2480,
+          "y": 1705
         },
         "doorbell": {
-          "x": 1980,
-          "y": 1160
+          "x": 2809,
+          "y": 1705
         },
         "tv": {
-          "x": 1740,
-          "y": 1420
+          "x": 2480,
+          "y": 2059
         },
         "thermo": {
-          "x": 1980,
-          "y": 1420
+          "x": 2809,
+          "y": 2059
         },
         "guest1": {
-          "x": 2300,
-          "y": 1160
+          "x": 3247,
+          "y": 1705
         },
         "guest2": {
-          "x": 2540,
-          "y": 1160
+          "x": 3576,
+          "y": 1705
         }
       },
       "sizes": {
-        "internet": 70,
-        "ont": 52,
-        "opnsense": 58,
-        "wireguard": 48,
-        "laptop": 50,
-        "offsite": 52,
-        "core": 56,
-        "pve1": 54,
-        "pve2": 54,
-        "nas": 54,
-        "haos": 40,
-        "docker": 40,
-        "adguard": 40,
-        "caddy": 40,
-        "pbs": 40,
-        "poe": 50,
-        "ap1": 46,
-        "kvm": 42,
-        "ap2": 46,
-        "zigbee": 42,
-        "doorbell": 42,
-        "tv": 42,
-        "thermo": 42,
-        "guest1": 44,
-        "guest2": 40
+        "internet": 95,
+        "ont": 71,
+        "opnsense": 79,
+        "wireguard": 65,
+        "laptop": 68,
+        "offsite": 71,
+        "core": 76,
+        "pve1": 74,
+        "pve2": 74,
+        "nas": 74,
+        "haos": 55,
+        "docker": 55,
+        "adguard": 55,
+        "caddy": 55,
+        "pbs": 55,
+        "poe": 68,
+        "ap1": 63,
+        "kvm": 57,
+        "ap2": 63,
+        "zigbee": 57,
+        "doorbell": 57,
+        "tv": 57,
+        "thermo": 57,
+        "guest1": 60,
+        "guest2": 55
       },
-      "styles": {},
+      "styles": {
+        "internet": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "ont": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "opnsense": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "wireguard": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "laptop": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "offsite": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "core": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "pve1": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "pve2": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "nas": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "haos": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "docker": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "adguard": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "caddy": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "pbs": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "poe": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "ap1": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "kvm": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "ap2": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "zigbee": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "doorbell": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "tv": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "thermo": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "guest1": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        },
+        "guest2": {
+          "all": {
+            "titleSize": 30,
+            "subSize": 22
+          }
+        }
+      },
       "legend": {
         "#22c55e": "WAN and internet",
         "#3b82f6": "10GbE backbone",
@@ -2701,11 +3046,11 @@
       "rects": {
         "list": [
           {
-            "id": "rect-net-7",
-            "x": 40,
-            "y": 1000,
-            "width": 960,
-            "height": 560,
+            "id": "rect-net-9",
+            "x": 150,
+            "y": 1486,
+            "width": 1316,
+            "height": 764,
             "color": "#3b82f6",
             "style": "filled",
             "lineStyle": "dashed",
@@ -2714,11 +3059,11 @@
             "notes": []
           },
           {
-            "id": "rect-net-10",
-            "x": 1040,
-            "y": 1000,
-            "width": 520,
-            "height": 560,
+            "id": "rect-net-12",
+            "x": 1520,
+            "y": 1486,
+            "width": 713,
+            "height": 764,
             "color": "#f59e0b",
             "style": "filled",
             "lineStyle": "dashed",
@@ -2727,11 +3072,11 @@
             "notes": []
           },
           {
-            "id": "rect-net-13",
-            "x": 1600,
-            "y": 1000,
-            "width": 520,
-            "height": 560,
+            "id": "rect-net-15",
+            "x": 2288,
+            "y": 1486,
+            "width": 712,
+            "height": 764,
             "color": "#10b981",
             "style": "filled",
             "lineStyle": "dashed",
@@ -2740,11 +3085,11 @@
             "notes": []
           },
           {
-            "id": "rect-net-16",
-            "x": 2160,
-            "y": 1000,
-            "width": 520,
-            "height": 560,
+            "id": "rect-net-18",
+            "x": 3055,
+            "y": 1486,
+            "width": 713,
+            "height": 764,
             "color": "#a855f7",
             "style": "filled",
             "lineStyle": "dashed",
@@ -2758,10 +3103,10 @@
         "list": [
           {
             "id": "text-net-1",
-            "x": 60,
-            "y": 110,
+            "x": 177,
+            "y": 273,
             "content": "Willow Creek Homelab",
-            "fontSize": 46,
+            "fontSize": 63,
             "color": "#e2e8f0",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -2773,10 +3118,10 @@
           },
           {
             "id": "text-net-2",
-            "x": 60,
-            "y": 160,
+            "x": 177,
+            "y": 341,
             "content": "Network overview with VLANs, Proxmox, storage and remote access",
-            "fontSize": 20,
+            "fontSize": 27,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2788,10 +3133,10 @@
           },
           {
             "id": "text-net-3",
-            "x": 60,
-            "y": 200,
+            "x": 177,
+            "y": 395,
             "content": "Layers: Physical, Services, Security, Apps",
-            "fontSize": 16,
+            "fontSize": 22,
             "color": "#64748b",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2803,10 +3148,10 @@
           },
           {
             "id": "text-net-4",
-            "x": 1400,
-            "y": 150,
+            "x": 2014,
+            "y": 327,
             "content": "Published through the reverse proxy",
-            "fontSize": 22,
+            "fontSize": 30,
             "color": "#93c5fd",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -2818,10 +3163,10 @@
           },
           {
             "id": "text-net-5",
-            "x": 1400,
-            "y": 190,
+            "x": 2014,
+            "y": 382,
             "content": "Jellyfin at media.lab.home.arpa\nImmich at photos.lab.home.arpa\nVaultwarden at vault.lab.home.arpa\nUptime Kuma at status.lab.home.arpa\nHome Assistant at ha.lab.home.arpa",
-            "fontSize": 17,
+            "fontSize": 23,
             "color": "#cbd5e1",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2832,11 +3177,26 @@
             "opacity": 1
           },
           {
-            "id": "text-net-6",
-            "x": 2000,
-            "y": 190,
+            "id": "text-net-7",
+            "x": 177,
+            "y": 450,
+            "content": "Recording: press play to watch Home Assistant live migrate to pve2 and back",
+            "fontSize": 23,
+            "color": "#94a3b8",
+            "fontWeight": "normal",
+            "fontStyle": "italic",
+            "textAlign": "start",
+            "textDecoration": "none",
+            "bgColor": "#000000",
+            "bgEnabled": false,
+            "opacity": 1
+          },
+          {
+            "id": "text-net-8",
+            "x": 2836,
+            "y": 450,
             "content": "LAN and WireGuard only.\nNothing is port forwarded.\nDNS: AdGuard Home rewrites\n*.lab.home.arpa to 10.10.20.80",
-            "fontSize": 17,
+            "fontSize": 23,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2847,11 +3207,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-8",
-            "x": 58,
-            "y": 1034,
+            "id": "text-net-10",
+            "x": 183,
+            "y": 1549,
             "content": "Servers  VLAN 20",
-            "fontSize": 24,
+            "fontSize": 41,
             "color": "#3b82f6",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -2862,11 +3222,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-9",
-            "x": 58,
-            "y": 1064,
+            "id": "text-net-11",
+            "x": 183,
+            "y": 1601,
             "content": "10.10.20.0/24  Proxmox cluster, storage, core services",
-            "fontSize": 16,
+            "fontSize": 27,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2877,11 +3237,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-11",
-            "x": 1058,
-            "y": 1034,
+            "id": "text-net-13",
+            "x": 1553,
+            "y": 1549,
             "content": "Mgmt  VLAN 10",
-            "fontSize": 24,
+            "fontSize": 41,
             "color": "#f59e0b",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -2892,11 +3252,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-12",
-            "x": 1058,
-            "y": 1064,
+            "id": "text-net-14",
+            "x": 1553,
+            "y": 1601,
             "content": "10.10.10.0/24  switches, APs, out of band",
-            "fontSize": 16,
+            "fontSize": 27,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2907,11 +3267,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-14",
-            "x": 1618,
-            "y": 1034,
+            "id": "text-net-16",
+            "x": 2321,
+            "y": 1549,
             "content": "IoT  VLAN 30",
-            "fontSize": 24,
+            "fontSize": 41,
             "color": "#10b981",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -2922,41 +3282,11 @@
             "opacity": 1
           },
           {
-            "id": "text-net-15",
-            "x": 1618,
-            "y": 1064,
-            "content": "10.10.30.0/24  internet only, no LAN access",
-            "fontSize": 16,
-            "color": "#94a3b8",
-            "fontWeight": "normal",
-            "fontStyle": "normal",
-            "textAlign": "start",
-            "textDecoration": "none",
-            "bgColor": "#000000",
-            "bgEnabled": false,
-            "opacity": 1
-          },
-          {
             "id": "text-net-17",
-            "x": 2178,
-            "y": 1034,
-            "content": "Guest  VLAN 40",
-            "fontSize": 24,
-            "color": "#a855f7",
-            "fontWeight": "bold",
-            "fontStyle": "normal",
-            "textAlign": "start",
-            "textDecoration": "none",
-            "bgColor": "#000000",
-            "bgEnabled": false,
-            "opacity": 1
-          },
-          {
-            "id": "text-net-18",
-            "x": 2178,
-            "y": 1064,
-            "content": "10.10.40.0/24  client isolation on",
-            "fontSize": 16,
+            "x": 2321,
+            "y": 1601,
+            "content": "10.10.30.0/24  internet only, no LAN access",
+            "fontSize": 27,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2968,10 +3298,40 @@
           },
           {
             "id": "text-net-19",
-            "x": 2200,
-            "y": 1400,
+            "x": 3088,
+            "y": 1549,
+            "content": "Guest  VLAN 40",
+            "fontSize": 41,
+            "color": "#a855f7",
+            "fontWeight": "bold",
+            "fontStyle": "normal",
+            "textAlign": "start",
+            "textDecoration": "none",
+            "bgColor": "#000000",
+            "bgEnabled": false,
+            "opacity": 1
+          },
+          {
+            "id": "text-net-20",
+            "x": 3088,
+            "y": 1601,
+            "content": "10.10.40.0/24  client isolation on",
+            "fontSize": 27,
+            "color": "#94a3b8",
+            "fontWeight": "normal",
+            "fontStyle": "normal",
+            "textAlign": "start",
+            "textDecoration": "none",
+            "bgColor": "#000000",
+            "bgEnabled": false,
+            "opacity": 1
+          },
+          {
+            "id": "text-net-21",
+            "x": 3110,
+            "y": 2032,
             "content": "Guest SSID is broadcast by both APs.\nInternet only, 50 Mbps per client,\nportal disabled.",
-            "fontSize": 17,
+            "fontSize": 23,
             "color": "#c4b5fd",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -2984,7 +3344,25 @@
         ]
       },
       "images": {
-        "list": []
+        "list": [
+          {
+            "id": "img-net-6",
+            "name": "Lab badge",
+            "x": 3207.5,
+            "y": 150.5,
+            "width": 641,
+            "height": 229,
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNTYwIDIwMCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjU1NiIgaGVpZ2h0PSIxOTYiIHJ4PSIxOCIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjY0IiBmaWxsPSIjMzhiZGY4IiBvcGFjaXR5PSIwLjE4IiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iNiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTI0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzOGJkZjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlc8L3RleHQ+PHRleHQgeD0iMTkwIiB5PSI5NiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjFmNWY5Ij5XaWxsb3cgQ3JlZWsgTGFiPC90ZXh0Pjx0ZXh0IHg9IjE5MCIgeT0iMTQyIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM5NGEzYjgiPlNpbmNlIDIwMTksIDIyIHNlcnZpY2VzPC90ZXh0Pjwvc3ZnPg==",
+            "opacity": 1,
+            "border": "none",
+            "shadow": "none",
+            "notes": [
+              "Printed on the rack door and the label maker tape."
+            ],
+            "baseWidth": 641,
+            "baseHeight": 229
+          }
+        ]
       },
       "pageState": {
         "title": "Willow Creek Homelab",
@@ -3059,7 +3437,7 @@
         "showPortLabels": true,
         "snapToGrid": true,
         "canvasWidth": 4000,
-        "canvasHeight": 3000,
+        "canvasHeight": 2400,
         "layerNames": {
           "layer1": "Physical",
           "layer2": "Services",
@@ -3070,7 +3448,8 @@
         "showHostedOnLinks": true,
         "autoPingEnabled": false,
         "autoPingInterval": 60
-      }
+      },
+      "k": 1.3636363636363635
     },
     {
       "id": "tab-homelab-rack",
@@ -3104,7 +3483,7 @@
             "status": "unknown",
             "lastCheck": null
           },
-          "rackCapacity": 20,
+          "rackCapacity": "20",
           "rackFaceView": "split"
         },
         "rack-mini": {
@@ -3136,7 +3515,7 @@
             "status": "unknown",
             "lastCheck": null
           },
-          "rackCapacity": 8,
+          "rackCapacity": "8",
           "rackNumbering": "top"
         },
         "rk-patch": {
@@ -3586,7 +3965,7 @@
           "mac": "",
           "rackUnit": "6",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer2",
           "assignedRack": "rack-mini",
           "hostedOn": "",
           "isRack": false,
@@ -3613,7 +3992,7 @@
           "mac": "",
           "rackUnit": "5",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer2",
           "assignedRack": "rack-mini",
           "hostedOn": "",
           "isRack": false,
@@ -3665,7 +4044,7 @@
           "mac": "",
           "rackUnit": "3",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer4",
           "assignedRack": "rack-mini",
           "hostedOn": "",
           "isRack": false,
@@ -3861,10 +4240,10 @@
       "edges": {
         "list": [
           {
-            "id": "edge-rack-8",
+            "id": "edge-rack-9",
             "from": "x-internet",
             "to": "rk-ont",
-            "width": 5,
+            "width": 6.3,
             "color": "#22c55e",
             "direction": "none",
             "type": "main",
@@ -3878,10 +4257,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-9",
+            "id": "edge-rack-10",
             "from": "rk-ont",
             "to": "rk-fw",
-            "width": 4,
+            "width": 5.1,
             "color": "#22c55e",
             "direction": "none",
             "type": "main",
@@ -3893,13 +4272,13 @@
             "lineStyle": "solid",
             "routing": "straight",
             "_pairIndex": 0,
-            "_pairTotal": 8
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-10",
+            "id": "edge-rack-11",
             "from": "rk-fw",
             "to": "rk-core",
-            "width": 4,
+            "width": 5.1,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -3910,14 +4289,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 1,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-11",
+            "id": "edge-rack-12",
             "from": "rk-core",
             "to": "rk-pve1",
-            "width": 4,
+            "width": 5.1,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -3928,14 +4307,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 2,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-12",
+            "id": "edge-rack-13",
             "from": "rk-core",
             "to": "rk-pve2",
-            "width": 4,
+            "width": 5.1,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -3946,14 +4325,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 3,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-13",
+            "id": "edge-rack-14",
             "from": "rk-core",
             "to": "rk-nas",
-            "width": 4,
+            "width": 5.1,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -3964,14 +4343,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 4,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-14",
+            "id": "edge-rack-15",
             "from": "rk-core",
             "to": "rk-poe",
-            "width": 4,
+            "width": 5.1,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -3982,14 +4361,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 5,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-15",
+            "id": "edge-rack-16",
             "from": "rk-poe",
             "to": "rk-patch",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4000,14 +4379,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 6,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-16",
+            "id": "edge-rack-17",
             "from": "rk-patch",
             "to": "x-ap1",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4021,10 +4400,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-17",
+            "id": "edge-rack-18",
             "from": "rk-patch",
             "to": "x-ap2",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4038,10 +4417,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-18",
+            "id": "edge-rack-19",
             "from": "rk-patch",
             "to": "x-desk",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4055,10 +4434,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-19",
+            "id": "edge-rack-20",
             "from": "rk-ups",
             "to": "rk-nas",
-            "width": 4,
+            "width": 5.1,
             "color": "#f97316",
             "direction": "none",
             "type": "main",
@@ -4069,14 +4448,14 @@
             "toPort": "",
             "lineStyle": "dotted",
             "routing": "straight",
-            "_pairIndex": 7,
-            "_pairTotal": 8
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-20",
+            "id": "edge-rack-21",
             "from": "rk-core",
             "to": "mr-switch",
-            "width": 5,
+            "width": 6.3,
             "color": "#3b82f6",
             "direction": "none",
             "type": "main",
@@ -4090,10 +4469,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-21",
+            "id": "edge-rack-22",
             "from": "mr-switch",
             "to": "mr-pc1",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4105,31 +4484,13 @@
             "lineStyle": "solid",
             "routing": "straight",
             "_pairIndex": 0,
-            "_pairTotal": 4
-          },
-          {
-            "id": "edge-rack-22",
-            "from": "mr-switch",
-            "to": "mr-pc2",
-            "width": 4,
-            "color": "#14b8a6",
-            "direction": "none",
-            "type": "main",
-            "notes": [
-              "2.5GbE"
-            ],
-            "fromPort": "",
-            "toPort": "",
-            "lineStyle": "solid",
-            "routing": "straight",
-            "_pairIndex": 1,
-            "_pairTotal": 4
+            "_pairTotal": 1
           },
           {
             "id": "edge-rack-23",
             "from": "mr-switch",
-            "to": "mr-pc3",
-            "width": 4,
+            "to": "mr-pc2",
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4140,14 +4501,32 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 2,
-            "_pairTotal": 4
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
             "id": "edge-rack-24",
             "from": "mr-switch",
+            "to": "mr-pc3",
+            "width": 5.1,
+            "color": "#14b8a6",
+            "direction": "none",
+            "type": "main",
+            "notes": [
+              "2.5GbE"
+            ],
+            "fromPort": "",
+            "toPort": "",
+            "lineStyle": "solid",
+            "routing": "straight",
+            "_pairIndex": 0,
+            "_pairTotal": 1
+          },
+          {
+            "id": "edge-rack-25",
+            "from": "mr-switch",
             "to": "mr-pi",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4158,14 +4537,14 @@
             "toPort": "",
             "lineStyle": "solid",
             "routing": "straight",
-            "_pairIndex": 3,
-            "_pairTotal": 4
+            "_pairIndex": 0,
+            "_pairTotal": 1
           },
           {
-            "id": "edge-rack-25",
+            "id": "edge-rack-26",
             "from": "mr-patch",
             "to": "x-cam",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4179,10 +4558,10 @@
             "_pairTotal": 1
           },
           {
-            "id": "edge-rack-26",
+            "id": "edge-rack-27",
             "from": "mr-patch",
             "to": "x-laptop",
-            "width": 4,
+            "width": 5.1,
             "color": "#14b8a6",
             "direction": "none",
             "type": "main",
@@ -4199,12 +4578,12 @@
       },
       "positions": {
         "rack-main": {
-          "x": 1000,
-          "y": 760
+          "x": 1658,
+          "y": 1287
         },
         "rack-mini": {
-          "x": 1820,
-          "y": 760
+          "x": 2973,
+          "y": 1287
         },
         "rk-patch": {
           "x": 1440,
@@ -4291,33 +4670,33 @@
           "y": 2475
         },
         "x-internet": {
-          "x": 1000,
-          "y": 330
+          "x": 1658,
+          "y": 585
         },
         "x-ap1": {
-          "x": 420,
-          "y": 1200
+          "x": 727,
+          "y": 2006
         },
         "x-ap2": {
-          "x": 760,
-          "y": 1200
+          "x": 1273,
+          "y": 2006
         },
         "x-desk": {
-          "x": 1100,
-          "y": 1200
+          "x": 1818,
+          "y": 2006
         },
         "x-cam": {
-          "x": 1820,
-          "y": 1200
+          "x": 2973,
+          "y": 2006
         },
         "x-laptop": {
-          "x": 2240,
-          "y": 1200
+          "x": 3646,
+          "y": 2006
         }
       },
       "sizes": {
-        "rack-main": 100,
-        "rack-mini": 90,
+        "rack-main": 273,
+        "rack-mini": 241,
         "rk-patch": 26,
         "rk-core": 39,
         "rk-poe": 39,
@@ -4339,14 +4718,26 @@
         "mr-pc3": 80,
         "mr-pi": 80,
         "mr-ups": 80,
-        "x-internet": 66,
-        "x-ap1": 46,
-        "x-ap2": 46,
-        "x-desk": 48,
-        "x-cam": 44,
-        "x-laptop": 46
+        "x-internet": 106,
+        "x-ap1": 74,
+        "x-ap2": 74,
+        "x-desk": 77,
+        "x-cam": 71,
+        "x-laptop": 74
       },
       "styles": {
+        "rack-main": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "rack-mini": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
         "rk-patch": {
           "all": {
             "titleSize": 17,
@@ -4546,6 +4937,42 @@
             "subOffsetX": 200,
             "subOffsetY": -82
           }
+        },
+        "x-internet": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "x-ap1": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "x-ap2": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "x-desk": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "x-cam": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
+        },
+        "x-laptop": {
+          "all": {
+            "titleSize": 35,
+            "subSize": 26
+          }
         }
       },
       "legend": {
@@ -4561,10 +4988,10 @@
         "list": [
           {
             "id": "text-rack-1",
-            "x": 60,
-            "y": 110,
+            "x": 150,
+            "y": 225,
             "content": "Rack Room",
-            "fontSize": 46,
+            "fontSize": 74,
             "color": "#e2e8f0",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -4576,10 +5003,10 @@
           },
           {
             "id": "text-rack-2",
-            "x": 60,
-            "y": 160,
+            "x": 150,
+            "y": 307,
             "content": "A 20U main rack and an 8U 10 inch mini rack, both custom sizes",
-            "fontSize": 20,
+            "fontSize": 32,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -4591,10 +5018,10 @@
           },
           {
             "id": "text-rack-3",
-            "x": 60,
-            "y": 200,
+            "x": 150,
+            "y": 372,
             "content": "Select a rack and press Enter, or double click it, to open Rack View",
-            "fontSize": 16,
+            "fontSize": 26,
             "color": "#64748b",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -4606,10 +5033,10 @@
           },
           {
             "id": "text-rack-4",
-            "x": 60,
-            "y": 560,
+            "x": 150,
+            "y": 960,
             "content": "Main Rack 20U",
-            "fontSize": 26,
+            "fontSize": 42,
             "color": "#4fd1c5",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -4621,10 +5048,10 @@
           },
           {
             "id": "text-rack-5",
-            "x": 60,
-            "y": 600,
+            "x": 150,
+            "y": 1026,
             "content": "Side by side front and rear view\nFront: patch panel, core switch, PoE switch,\ncable manager, OPNsense, PiKVM\nFull depth: pve1, pve2, NAS, UPS\nRear: fiber ONT shelf, switched PDU\nRight rail: 0U vertical PDU",
-            "fontSize": 18,
+            "fontSize": 29,
             "color": "#cbd5e1",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -4636,10 +5063,10 @@
           },
           {
             "id": "text-rack-6",
-            "x": 2080,
-            "y": 560,
+            "x": 3390,
+            "y": 960,
             "content": "Mini Rack 10 inch",
-            "fontSize": 26,
+            "fontSize": 42,
             "color": "#4fd1c5",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -4650,11 +5077,11 @@
             "opacity": 1
           },
           {
-            "id": "text-rack-7",
-            "x": 2080,
-            "y": 600,
+            "id": "text-rack-8",
+            "x": 3390,
+            "y": 1026,
             "content": "8U, numbered top down\nPatch panel and 2.5GbE switch\nThree mini PCs running k3s\nPi shelf and a DC UPS",
-            "fontSize": 18,
+            "fontSize": 29,
             "color": "#cbd5e1",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -4667,7 +5094,25 @@
         ]
       },
       "images": {
-        "list": []
+        "list": [
+          {
+            "id": "img-rack-7",
+            "name": "Rack power draw",
+            "x": 150,
+            "y": 1325.5,
+            "width": 962,
+            "height": 529,
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMzc0IiB2aWV3Qm94PSIwIDAgNjQwIDM3NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYzNiIgaGVpZ2h0PSIzNzAiIHJ4PSIxOCIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNTYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2YxZjVmOSI+UmFjayBwb3dlciBkcmF3PC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIxMTQiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iI2NiZDVlMSI+cHZlMTwvdGV4dD48cmVjdCB4PSIyNTAiIHk9IjkyIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0iIzNiODJmNiIvPjx0ZXh0IHg9IjU2MiIgeT0iMTE0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM5NGEzYjgiPjExOCBXPC90ZXh0Pjx0ZXh0IHg9IjMyIiB5PSIxNjYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iI2NiZDVlMSI+TkFTPC90ZXh0PjxyZWN0IHg9IjI1MCIgeT0iMTQ0IiB3aWR0aD0iMTg4IiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0iI2Y5NzMxNiIvPjx0ZXh0IHg9IjQ1MCIgeT0iMTY2IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM5NGEzYjgiPjc0IFc8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjIxOCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjY2JkNWUxIj5wdmUyPC90ZXh0PjxyZWN0IHg9IjI1MCIgeT0iMTk2IiB3aWR0aD0iMTU1IiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0iIzNiODJmNiIvPjx0ZXh0IHg9IjQxNyIgeT0iMjE4IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM5NGEzYjgiPjYxIFc8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjI3MCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjY2JkNWUxIj5Td2l0Y2hlczwvdGV4dD48cmVjdCB4PSIyNTAiIHk9IjI0OCIgd2lkdGg9Ijk3IiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0iIzE0YjhhNiIvPjx0ZXh0IHg9IjM1OSIgeT0iMjcwIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM5NGEzYjgiPjM4IFc8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjMyMiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjY2JkNWUxIj5NaW5pIHJhY2s8L3RleHQ+PHJlY3QgeD0iMjUwIiB5PSIzMDAiIHdpZHRoPSIxMzIiIGhlaWdodD0iMjgiIHJ4PSI2IiBmaWxsPSIjYTg1NWY3Ii8+PHRleHQgeD0iMzk0IiB5PSIzMjIiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzk0YTNiOCI+NTIgVzwvdGV4dD48L3N2Zz4=",
+            "opacity": 1,
+            "border": "none",
+            "shadow": "none",
+            "notes": [
+              "Measured on the switched PDU over a normal week. Total idle is about 343 W."
+            ],
+            "baseWidth": 962,
+            "baseHeight": 529
+          }
+        ]
       },
       "pageState": {
         "title": "Willow Creek Homelab",
@@ -4742,7 +5187,7 @@
         "showPortLabels": true,
         "snapToGrid": true,
         "canvasWidth": 4000,
-        "canvasHeight": 3000,
+        "canvasHeight": 2300,
         "layerNames": {
           "layer1": "Physical",
           "layer2": "Services",
@@ -4753,7 +5198,8 @@
         "showHostedOnLinks": true,
         "autoPingEnabled": false,
         "autoPingInterval": 60
-      }
+      },
+      "k": 1.6037449612067098
     },
     {
       "id": "tab-homelab-iot",
@@ -4762,7 +5208,7 @@
         "ha": {
           "shape": "hub",
           "name": "Home Assistant",
-          "ip": "10.10.20.30",
+          "ip": "Home Assistant OS",
           "role": "VM on pve1",
           "tags": [
             "automation",
@@ -4790,10 +5236,10 @@
           }
         },
         "mqtt": {
-          "shape": "queue",
+          "shape": "rounded-square",
           "name": "MQTT Broker",
-          "ip": "10.10.20.31:1883",
-          "role": "Mosquitto container",
+          "ip": "Mosquitto 2",
+          "role": "Container on the Docker host",
           "tags": [
             "mqtt"
           ],
@@ -4819,7 +5265,7 @@
         "z2m": {
           "shape": "hub",
           "name": "Zigbee Hub",
-          "ip": "10.10.30.10",
+          "ip": "SLZB 06 coordinator",
           "role": "Zigbee2MQTT",
           "tags": [
             "zigbee"
@@ -4955,7 +5401,7 @@
         "speaker": {
           "shape": "smart-speaker",
           "name": "Kitchen Speaker",
-          "ip": "10.10.30.50",
+          "ip": "Nest Hub",
           "role": "Thread border router",
           "tags": [
             "matter"
@@ -5063,7 +5509,7 @@
         "w-thermo": {
           "shape": "thermostat",
           "name": "Thermostat",
-          "ip": "10.10.30.40",
+          "ip": "Ecobee Premium",
           "role": "",
           "tags": [
             "climate"
@@ -5090,7 +5536,7 @@
         "w-door": {
           "shape": "doorbell",
           "name": "Doorbell",
-          "ip": "10.10.30.20",
+          "ip": "Reolink Doorbell",
           "role": "",
           "tags": [
             "camera"
@@ -5117,7 +5563,7 @@
         "w-vac": {
           "shape": "vacuum",
           "name": "Robot Vacuum",
-          "ip": "10.10.30.60",
+          "ip": "Roborock S8",
           "role": "",
           "tags": [
             "cleaning"
@@ -5144,7 +5590,7 @@
         "w-tv": {
           "shape": "smart-tv",
           "name": "Living Room TV",
-          "ip": "10.10.30.30",
+          "ip": "LG C3",
           "role": "",
           "tags": [
             "media"
@@ -5171,7 +5617,7 @@
         "iot-ap": {
           "shape": "access-point",
           "name": "AP Living Room",
-          "ip": "10.10.10.21",
+          "ip": "U7 Pro",
           "role": "SSID Willow IoT",
           "tags": [
             "wifi"
@@ -5198,7 +5644,7 @@
         "nvr": {
           "shape": "monitor",
           "name": "Frigate NVR",
-          "ip": "10.10.20.32",
+          "ip": "Frigate 0.14",
           "role": "Container, Coral TPU",
           "tags": [
             "camera",
@@ -5230,7 +5676,7 @@
             "id": "edge-iot-12",
             "from": "z2m",
             "to": "z-motion",
-            "width": 4,
+            "width": 5,
             "color": "#84cc16",
             "direction": "none",
             "type": "main",
@@ -5246,7 +5692,7 @@
             "id": "edge-iot-13",
             "from": "z2m",
             "to": "z-leak",
-            "width": 4,
+            "width": 5,
             "color": "#84cc16",
             "direction": "none",
             "type": "main",
@@ -5262,7 +5708,7 @@
             "id": "edge-iot-14",
             "from": "z2m",
             "to": "z-bulb",
-            "width": 4,
+            "width": 5,
             "color": "#84cc16",
             "direction": "none",
             "type": "main",
@@ -5278,7 +5724,7 @@
             "id": "edge-iot-15",
             "from": "z2m",
             "to": "z-valve",
-            "width": 4,
+            "width": 5,
             "color": "#84cc16",
             "direction": "none",
             "type": "main",
@@ -5294,7 +5740,7 @@
             "id": "edge-iot-16",
             "from": "speaker",
             "to": "t-lock",
-            "width": 4,
+            "width": 5,
             "color": "#c084fc",
             "direction": "none",
             "type": "main",
@@ -5310,7 +5756,7 @@
             "id": "edge-iot-17",
             "from": "speaker",
             "to": "t-blind",
-            "width": 4,
+            "width": 5,
             "color": "#c084fc",
             "direction": "none",
             "type": "main",
@@ -5326,7 +5772,7 @@
             "id": "edge-iot-18",
             "from": "speaker",
             "to": "t-plug",
-            "width": 4,
+            "width": 5,
             "color": "#c084fc",
             "direction": "none",
             "type": "main",
@@ -5342,7 +5788,7 @@
             "id": "edge-iot-19",
             "from": "z2m",
             "to": "mqtt",
-            "width": 4,
+            "width": 5,
             "color": "#84cc16",
             "direction": "both",
             "type": "main",
@@ -5359,7 +5805,7 @@
             "id": "edge-iot-20",
             "from": "mqtt",
             "to": "ha",
-            "width": 4,
+            "width": 5,
             "color": "#3b82f6",
             "direction": "both",
             "type": "main",
@@ -5376,7 +5822,7 @@
             "id": "edge-iot-21",
             "from": "speaker",
             "to": "ha",
-            "width": 4,
+            "width": 5,
             "color": "#c084fc",
             "direction": "both",
             "type": "main",
@@ -5393,7 +5839,7 @@
             "id": "edge-iot-22",
             "from": "iot-ap",
             "to": "w-thermo",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "none",
             "type": "main",
@@ -5409,7 +5855,7 @@
             "id": "edge-iot-23",
             "from": "iot-ap",
             "to": "w-vac",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "none",
             "type": "main",
@@ -5425,7 +5871,7 @@
             "id": "edge-iot-24",
             "from": "iot-ap",
             "to": "w-tv",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "none",
             "type": "main",
@@ -5441,7 +5887,7 @@
             "id": "edge-iot-25",
             "from": "iot-ap",
             "to": "w-door",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "none",
             "type": "main",
@@ -5457,7 +5903,7 @@
             "id": "edge-iot-26",
             "from": "iot-ap",
             "to": "ha",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "none",
             "type": "main",
@@ -5474,7 +5920,7 @@
             "id": "edge-iot-27",
             "from": "w-door",
             "to": "nvr",
-            "width": 4,
+            "width": 5,
             "color": "#38bdf8",
             "direction": "forward",
             "type": "main",
@@ -5494,7 +5940,7 @@
             "id": "edge-iot-28",
             "from": "nvr",
             "to": "ha",
-            "width": 4,
+            "width": 5,
             "color": "#3b82f6",
             "direction": "forward",
             "type": "main",
@@ -5511,94 +5957,197 @@
       },
       "positions": {
         "ha": {
-          "x": 1260,
-          "y": 1050
+          "x": 2000,
+          "y": 1668
         },
         "mqtt": {
-          "x": 440,
-          "y": 1050
+          "x": 736,
+          "y": 1668
         },
         "z2m": {
-          "x": 440,
-          "y": 420
+          "x": 736,
+          "y": 698
         },
         "z-motion": {
-          "x": 180,
-          "y": 640
+          "x": 335,
+          "y": 1037
         },
         "z-leak": {
-          "x": 360,
-          "y": 640
+          "x": 613,
+          "y": 1037
         },
         "z-bulb": {
-          "x": 540,
-          "y": 640
+          "x": 890,
+          "y": 1037
         },
         "z-valve": {
-          "x": 720,
-          "y": 640
+          "x": 1168,
+          "y": 1037
         },
         "speaker": {
-          "x": 1260,
-          "y": 420
+          "x": 2000,
+          "y": 698
         },
         "t-lock": {
-          "x": 1020,
-          "y": 640
+          "x": 1630,
+          "y": 1037
         },
         "t-blind": {
-          "x": 1260,
-          "y": 640
+          "x": 2000,
+          "y": 1037
         },
         "t-plug": {
-          "x": 1500,
-          "y": 640
+          "x": 2370,
+          "y": 1037
         },
         "w-thermo": {
-          "x": 1840,
-          "y": 640
+          "x": 2894,
+          "y": 1037
         },
         "w-door": {
-          "x": 2300,
-          "y": 420
+          "x": 3603,
+          "y": 698
         },
         "w-vac": {
-          "x": 2070,
-          "y": 640
+          "x": 3249,
+          "y": 1037
         },
         "w-tv": {
-          "x": 2300,
-          "y": 640
+          "x": 3603,
+          "y": 1037
         },
         "iot-ap": {
-          "x": 1900,
-          "y": 420
+          "x": 2987,
+          "y": 698
         },
         "nvr": {
-          "x": 2080,
-          "y": 1050
+          "x": 3264,
+          "y": 1668
         }
       },
       "sizes": {
-        "ha": 70,
-        "mqtt": 50,
-        "z2m": 50,
-        "z-motion": 40,
-        "z-leak": 40,
-        "z-bulb": 40,
-        "z-valve": 40,
-        "speaker": 50,
-        "t-lock": 40,
-        "t-blind": 40,
-        "t-plug": 40,
-        "w-thermo": 42,
-        "w-door": 46,
-        "w-vac": 42,
-        "w-tv": 42,
-        "iot-ap": 46,
-        "nvr": 50
+        "ha": 108,
+        "mqtt": 77,
+        "z2m": 77,
+        "z-motion": 62,
+        "z-leak": 62,
+        "z-bulb": 62,
+        "z-valve": 62,
+        "speaker": 77,
+        "t-lock": 62,
+        "t-blind": 62,
+        "t-plug": 62,
+        "w-thermo": 65,
+        "w-door": 71,
+        "w-vac": 65,
+        "w-tv": 65,
+        "iot-ap": 71,
+        "nvr": 77
       },
-      "styles": {},
+      "styles": {
+        "ha": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "mqtt": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "z2m": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "z-motion": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "z-leak": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "z-bulb": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "z-valve": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "speaker": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "t-lock": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "t-blind": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "t-plug": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "w-thermo": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "w-door": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "w-vac": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "w-tv": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "iot-ap": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        },
+        "nvr": {
+          "all": {
+            "titleSize": 34,
+            "subSize": 25
+          }
+        }
+      },
       "legend": {
         "#84cc16": "Zigbee mesh",
         "#c084fc": "Thread and Matter",
@@ -5609,10 +6158,10 @@
         "list": [
           {
             "id": "rect-iot-3",
-            "x": 60,
-            "y": 260,
-            "width": 760,
-            "height": 520,
+            "x": 150,
+            "y": 452,
+            "width": 1172,
+            "height": 800,
             "color": "#84cc16",
             "style": "filled",
             "lineStyle": "dashed",
@@ -5622,10 +6171,10 @@
           },
           {
             "id": "rect-iot-6",
-            "x": 880,
-            "y": 260,
-            "width": 760,
-            "height": 520,
+            "x": 1414,
+            "y": 452,
+            "width": 1172,
+            "height": 800,
             "color": "#c084fc",
             "style": "filled",
             "lineStyle": "dashed",
@@ -5635,10 +6184,10 @@
           },
           {
             "id": "rect-iot-9",
-            "x": 1700,
-            "y": 260,
-            "width": 760,
-            "height": 520,
+            "x": 2678,
+            "y": 452,
+            "width": 1172,
+            "height": 800,
             "color": "#38bdf8",
             "style": "filled",
             "lineStyle": "dashed",
@@ -5652,10 +6201,10 @@
         "list": [
           {
             "id": "text-iot-1",
-            "x": 60,
-            "y": 110,
+            "x": 150,
+            "y": 221,
             "content": "IoT and Smart Home",
-            "fontSize": 46,
+            "fontSize": 71,
             "color": "#e2e8f0",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -5667,10 +6216,10 @@
           },
           {
             "id": "text-iot-2",
-            "x": 60,
-            "y": 160,
+            "x": 150,
+            "y": 298,
             "content": "Everything on VLAN 30, controlled by Home Assistant on pve1",
-            "fontSize": 20,
+            "fontSize": 31,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5682,10 +6231,10 @@
           },
           {
             "id": "text-iot-4",
-            "x": 78,
-            "y": 294,
+            "x": 187,
+            "y": 523,
             "content": "Zigbee",
-            "fontSize": 24,
+            "fontSize": 46,
             "color": "#84cc16",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -5697,10 +6246,10 @@
           },
           {
             "id": "text-iot-5",
-            "x": 78,
-            "y": 324,
+            "x": 187,
+            "y": 581,
             "content": "Channel 25, 32 devices",
-            "fontSize": 16,
+            "fontSize": 31,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5712,10 +6261,10 @@
           },
           {
             "id": "text-iot-7",
-            "x": 898,
-            "y": 294,
+            "x": 1451,
+            "y": 523,
             "content": "Thread and Matter",
-            "fontSize": 24,
+            "fontSize": 46,
             "color": "#c084fc",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -5727,10 +6276,10 @@
           },
           {
             "id": "text-iot-8",
-            "x": 898,
-            "y": 324,
+            "x": 1451,
+            "y": 581,
             "content": "Border router in the kitchen speaker",
-            "fontSize": 16,
+            "fontSize": 31,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5742,10 +6291,10 @@
           },
           {
             "id": "text-iot-10",
-            "x": 1718,
-            "y": 294,
+            "x": 2715,
+            "y": 523,
             "content": "Wi Fi IoT",
-            "fontSize": 24,
+            "fontSize": 46,
             "color": "#38bdf8",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -5757,10 +6306,10 @@
           },
           {
             "id": "text-iot-11",
-            "x": 1718,
-            "y": 324,
+            "x": 2715,
+            "y": 581,
             "content": "SSID Willow IoT, 2.4 GHz only",
-            "fontSize": 16,
+            "fontSize": 31,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5772,10 +6321,10 @@
           },
           {
             "id": "text-iot-29",
-            "x": 80,
-            "y": 1250,
+            "x": 1013,
+            "y": 1976,
             "content": "Automations",
-            "fontSize": 24,
+            "fontSize": 37,
             "color": "#e2e8f0",
             "fontWeight": "bold",
             "fontStyle": "normal",
@@ -5787,10 +6336,10 @@
           },
           {
             "id": "text-iot-30",
-            "x": 80,
-            "y": 1290,
+            "x": 1013,
+            "y": 2038,
             "content": "Good night: lock the front door, lights off, arm cameras\nDoorbell: camera on the TV and a phone alert\nLeak: close the water valve, hall light flashes red\nAway: thermostat to eco and start the vacuum",
-            "fontSize": 18,
+            "fontSize": 28,
             "color": "#cbd5e1",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5802,10 +6351,10 @@
           },
           {
             "id": "text-iot-31",
-            "x": 1000,
-            "y": 1290,
+            "x": 2370,
+            "y": 2038,
             "content": "Select Home Assistant to read the full automation notes.",
-            "fontSize": 16,
+            "fontSize": 25,
             "color": "#94a3b8",
             "fontWeight": "normal",
             "fontStyle": "normal",
@@ -5893,42 +6442,818 @@
         "showPortLabels": true,
         "snapToGrid": true,
         "canvasWidth": 4000,
-        "canvasHeight": 3000,
-        "layerNames": {},
+        "canvasHeight": 2300,
+        "layerNames": {
+          "layer1": "Devices",
+          "layer2": "Services",
+          "layer3": "Safety",
+          "layer4": "Automations"
+        },
         "markDuplicateIps": false,
         "showHostedOnLinks": true,
         "autoPingEnabled": false,
         "autoPingInterval": 60
-      }
+      },
+      "k": 1.539764416044345
     }
   ],
   "currentTabIndex": 0,
-  "encryptedSections": {},
+  "encryptedSections": {
+    "Lab conventions": {
+      "encrypted": false,
+      "data": "<h3>Lab conventions</h3><ul><li>Every device gets a DHCP reservation and a DNS name under lab.home.arpa</li><li>VLAN tags: 10 mgmt, 20 servers, 30 IoT, 40 guest, 99 WireGuard</li><li>Hostnames are lowercase, no numbers unless there is a pair</li><li>Nothing is port forwarded. Remote access is WireGuard only</li></ul><h4>Before changing anything</h4><ol><li>Take a Proxmox snapshot</li><li>Export the OPNsense config</li><li>Write it in the change log note</li></ol>"
+    },
+    "Change log": {
+      "encrypted": false,
+      "data": "<h3>Change log</h3><table><thead><tr><th>Date</th><th>Change</th></tr></thead><tbody><tr><td>12-1-26</td><td>Moved the NAS to RAIDZ1 with 4 x 12 TB</td></tr><tr><td>11-18-26</td><td>Added the 10 inch mini rack and the k3s nodes</td></tr><tr><td>11-2-26</td><td>Wi Fi 7 APs replaced the old mesh</td></tr><tr><td>10-9-26</td><td>WireGuard moved from a VM to OPNsense</td></tr></tbody></table>"
+    },
+    "Lab credentials": {
+      "encrypted": true,
+      "data": "ENCRYPTED:{\"v\":2,\"kdf\":\"PBKDF2-SHA256\",\"iter\":600000,\"salt\":\"4/BtwKjH0xrFW+Otkv6avA==\",\"iv\":\"M+/orF/+am3IEiac\",\"ct\":\"CLiInTBw+nQCkogxSaGljkdtsan51TGc3Hy3Eec4CE6PDw6JJSZZDqYoFJDefp4hR7wVOLn6qbR/yxOVPKIVMhS4s8j9YX3u5AvB3TiCDVU+UQg/YdA99L1KQO69yM64FjLeWcWOF5Fygi2mbDoxHGJeG7bGNRWCR8j3vpuYHOrHKatfOpc5z4T547CbVqLV8T5xvafg0E3U312itZ+XtE3fbko1J910ivy7O3p7Dd8AoXMdgxL9T1Wv6JKRNHhcZe0EdwqApQYk+DuVJXW2JSMBE847At7/wI9tsgY4/GZt1rU4xiO9YqrW2LJgsoxEftO+uA7oQINdtHxejh9lFNZXKtRpo+ynIdA3Yernkokv02Irou2RvDlOEfNKEidfFSG0xYe/FZG3wWbbnz/31BihAjuP4xOOV/Lc6twoWgjW6mDksbQDwYd0Do1mbHrdpQ5KkgIce1wOMTM+gZRPc3k8U3RFsazTuVpei/Xj8pEtT6K7RPI5ho2vfoL8EADaSZgfAT7T/4rvu1aX24FyEmvhQKrEwfkPOlooAy3SJLyJOhlSpZGCSfbhF0HGuDOetl5X3S3gQsckiLYWnY/RwhPQt0Moc69jkSs/1GTlRs+n1oWr10pnDLogXMUTexR2VqFfak/2h3Jge5e0r2s=\"}"
+    }
+  },
   "auditLog": [
     {
-      "timestamp": 1794457262766,
+      "timestamp": 1796682785706,
       "type": "export",
       "description": "Exported CSV: willow-creek-homelab.csv",
-      "details": {},
-      "tab": "Network"
-    },
-    {
-      "timestamp": 1794457261296,
-      "type": "import",
-      "description": "Imported JSON: the-one-file-homelab-demo.json (25 nodes, 17 connections)",
       "details": {},
       "tab": "Network"
     }
   ],
   "savedStyleSets": [],
-  "recordings": [],
-  "customLanguage": null
+  "recordings": [
+    {
+      "id": "rec-live-migration",
+      "name": "Live migration: Home Assistant to pve2 and back",
+      "created": "2026-12-07T12:00:00.000Z",
+      "duration": 6200,
+      "frames": [
+        {
+          "time": 0,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 100,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 200,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 300,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 400,
+          "positions": {
+            "haos": {
+              "x": 265,
+              "y": 2055
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 500,
+          "positions": {
+            "haos": {
+              "x": 279,
+              "y": 2042
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 600,
+          "positions": {
+            "haos": {
+              "x": 302,
+              "y": 2020
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 700,
+          "positions": {
+            "haos": {
+              "x": 335,
+              "y": 1989
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 800,
+          "positions": {
+            "haos": {
+              "x": 376,
+              "y": 1952
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 900,
+          "positions": {
+            "haos": {
+              "x": 409,
+              "y": 1921
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1000,
+          "positions": {
+            "haos": {
+              "x": 432,
+              "y": 1899
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1100,
+          "positions": {
+            "haos": {
+              "x": 446,
+              "y": 1886
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1200,
+          "positions": {
+            "haos": {
+              "x": 451,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1300,
+          "positions": {
+            "haos": {
+              "x": 457,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1400,
+          "positions": {
+            "haos": {
+              "x": 474,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1500,
+          "positions": {
+            "haos": {
+              "x": 503,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1600,
+          "positions": {
+            "haos": {
+              "x": 543,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1700,
+          "positions": {
+            "haos": {
+              "x": 594,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1800,
+          "positions": {
+            "haos": {
+              "x": 657,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1900,
+          "positions": {
+            "haos": {
+              "x": 720,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2000,
+          "positions": {
+            "haos": {
+              "x": 771,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2100,
+          "positions": {
+            "haos": {
+              "x": 812,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2200,
+          "positions": {
+            "haos": {
+              "x": 840,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2300,
+          "positions": {
+            "haos": {
+              "x": 857,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2400,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2500,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2600,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2700,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2800,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2900,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3000,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3100,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3200,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3300,
+          "positions": {
+            "haos": {
+              "x": 863,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3400,
+          "positions": {
+            "haos": {
+              "x": 857,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3500,
+          "positions": {
+            "haos": {
+              "x": 840,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3600,
+          "positions": {
+            "haos": {
+              "x": 812,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3700,
+          "positions": {
+            "haos": {
+              "x": 771,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3800,
+          "positions": {
+            "haos": {
+              "x": 720,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3900,
+          "positions": {
+            "haos": {
+              "x": 657,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4000,
+          "positions": {
+            "haos": {
+              "x": 594,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4100,
+          "positions": {
+            "haos": {
+              "x": 543,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4200,
+          "positions": {
+            "haos": {
+              "x": 503,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4300,
+          "positions": {
+            "haos": {
+              "x": 474,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4400,
+          "positions": {
+            "haos": {
+              "x": 457,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4500,
+          "positions": {
+            "haos": {
+              "x": 451,
+              "y": 1882
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4600,
+          "positions": {
+            "haos": {
+              "x": 446,
+              "y": 1886
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4700,
+          "positions": {
+            "haos": {
+              "x": 432,
+              "y": 1899
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4800,
+          "positions": {
+            "haos": {
+              "x": 409,
+              "y": 1921
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4900,
+          "positions": {
+            "haos": {
+              "x": 376,
+              "y": 1952
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5000,
+          "positions": {
+            "haos": {
+              "x": 335,
+              "y": 1989
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5100,
+          "positions": {
+            "haos": {
+              "x": 302,
+              "y": 2020
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5200,
+          "positions": {
+            "haos": {
+              "x": 279,
+              "y": 2042
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5300,
+          "positions": {
+            "haos": {
+              "x": 265,
+              "y": 2055
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5400,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5500,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5600,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5700,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5800,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5900,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 6000,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 6100,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 6200,
+          "positions": {
+            "haos": {
+              "x": 260,
+              "y": 2059
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        }
+      ]
+    }
+  ]
 }
 THEONEFILE_CONFIG-->
 
 # Willow Creek Homelab
 
-> Exported from The One File on 2026-11-12T04:21:02.773Z
+> Exported from The One File on 2026-12-07T22:33:05.720Z
 
 ## Legend
 
@@ -5961,11 +7286,12 @@ THEONEFILE_CONFIG-->
 - **Assigned Rack:** 
 - **Rack Capacity:** 
 - **Is Rack:** false
-- **Locked:** false
-- **Group ID:** 
+- **Locked:** true
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1020, 170
-- **Size:** 70
+- **Position:** 1493, 286
+- **Size:** 95
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### ont
 - **Name:** Fiber ONT
@@ -5980,13 +7306,14 @@ THEONEFILE_CONFIG-->
 - **Assigned Rack:** 
 - **Rack Capacity:** 
 - **Is Rack:** false
-- **Locked:** false
-- **Group ID:** 
+- **Locked:** true
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1020, 380
-- **Size:** 52
+- **Position:** 1493, 641
+- **Size:** 71
 - **Notes:**
   - ISP owned ONT in bridge mode. Public address 198.51.100.24 handed to OPNsense by DHCP.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### opnsense
 - **Name:** OPNsense
@@ -6002,12 +7329,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1020, 640
-- **Size:** 58
+- **Position:** 1493, 995
+- **Size:** 79
 - **Notes:**
   - <h3>OPNsense edge firewall</h3><p>Fanless four port box. 2.5GbE WAN to the ONT, 10GbE trunk to the core switch with every VLAN tagged.</p><ul><li>DHCP and Unbound forwarding to AdGuard Home</li><li>Inter VLAN rules: IoT and Guest can only reach the internet</li><li>WireGuard on UDP 51820 for roaming devices</li><li>Nightly config backup to the NAS</li></ul><table><thead><tr><th>VLAN</th><th>Name</th><th>Subnet</th></tr></thead><tbody><tr><td>10</td><td>Mgmt</td><td>10.10.10.0/24</td></tr><tr><td>20</td><td>Servers</td><td>10.10.20.0/24</td></tr><tr><td>30</td><td>IoT</td><td>10.10.30.0/24</td></tr><tr><td>40</td><td>Guest</td><td>10.10.40.0/24</td></tr><tr><td>99</td><td>WireGuard</td><td>10.10.99.0/24</td></tr></tbody></table><pre><code>[Interface]<br>Address = 10.10.99.1/24<br>ListenPort = 51820<br><br>[Peer]<br># roaming laptop<br>AllowedIPs = 10.10.99.10/32</code></pre>
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### wireguard
 - **Name:** WireGuard
@@ -6024,12 +7352,13 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** opnsense
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1600, 640
-- **Size:** 48
+- **Position:** 2288, 995
+- **Size:** 65
 - **Notes:**
   - Runs on OPNsense. Peers get 10.10.99.0/24 and DNS from AdGuard Home.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### laptop
 - **Name:** Roaming Laptop
@@ -6045,10 +7374,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 2200, 640
-- **Size:** 50
+- **Position:** 3110, 995
+- **Size:** 68
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### offsite
 - **Name:** Offsite Backup
@@ -6064,12 +7394,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 330, 640
-- **Size:** 52
+- **Position:** 547, 995
+- **Size:** 71
 - **Notes:**
   - Encrypted restic repository. 30 daily, 12 monthly snapshots.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### core
 - **Name:** Core Switch
@@ -6085,12 +7416,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1020, 880
-- **Size:** 56
+- **Position:** 1493, 1323
+- **Size:** 76
 - **Notes:**
   - <h3>Port map</h3><ul><li>SFP+ 1: OPNsense trunk</li><li>SFP+ 2: PoE switch</li><li>SFP+ 3 to 5: pve1, pve2, NAS</li><li>SFP+ 8: spare</li></ul>
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### pve1
 - **Name:** pve1
@@ -6106,12 +7438,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** grp-cluster
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 200, 1160
-- **Size:** 54
+- **Position:** 369, 1705
+- **Size:** 74
 - **Notes:**
   - <h3>Proxmox node pve1</h3><ul><li>Ryzen 7, 64 GB ECC, 2 x 1 TB NVMe ZFS mirror</li><li>Dual 10GbE: vmbr0 VLAN aware bridge</li><li>Clustered with pve2, QDevice runs on the NAS</li></ul><pre><code>pvecm status<br>Quorate: Yes<br>Nodes: 2 plus QDevice<br>Total votes: 3</code></pre>
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### pve2
 - **Name:** pve2
@@ -6127,12 +7460,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** grp-cluster
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 520, 1160
-- **Size:** 54
+- **Position:** 808, 1705
+- **Size:** 74
 - **Notes:**
   - Second cluster node. Mini PC, 32 GB RAM, 10GbE through a Thunderbolt adapter.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### nas
 - **Name:** NAS
@@ -6148,12 +7482,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 840, 1160
-- **Size:** 54
+- **Position:** 1246, 1705
+- **Size:** 74
 - **Notes:**
   - <h3>Backups</h3><ol><li>Proxmox Backup Server pulls every VM at 01:00</li><li>NAS snapshots every hour, kept for 48 hours</li><li>Offsite sync at 03:00, encrypted before upload</li></ol><p><b>Rule:</b> three copies, two media, one offsite.</p>
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### haos
 - **Name:** Home Assistant
@@ -6170,10 +7505,11 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** pve1
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 140, 1420
-- **Size:** 40
+- **Position:** 260, 2059
+- **Size:** 55
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### docker
 - **Name:** Docker Host
@@ -6190,12 +7526,13 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** pve1
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 300, 1420
-- **Size:** 40
+- **Position:** 506, 2059
+- **Size:** 55
 - **Notes:**
   - <h3>Containers</h3><ul><li>Jellyfin</li><li>Immich</li><li>Vaultwarden</li><li>Uptime Kuma</li></ul>
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### adguard
 - **Name:** AdGuard Home
@@ -6212,12 +7549,13 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** pve2
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 470, 1420
-- **Size:** 40
+- **Position:** 739, 2059
+- **Size:** 55
 - **Notes:**
   - Primary DNS for every VLAN. Upstream DNS over TLS. Local zone lab.home.arpa.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### caddy
 - **Name:** Reverse Proxy
@@ -6234,12 +7572,13 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** pve2
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 640, 1420
-- **Size:** 40
+- **Position:** 972, 2059
+- **Size:** 55
 - **Notes:**
   - Wildcard certificate for *.lab.home.arpa. Only reachable from LAN and WireGuard.
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### pbs
 - **Name:** Backup Server
@@ -6256,10 +7595,11 @@ THEONEFILE_CONFIG-->
 - **Hosted On:** pve2
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 840, 1420
-- **Size:** 40
+- **Position:** 1246, 2059
+- **Size:** 55
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### poe
 - **Name:** PoE Switch
@@ -6275,10 +7615,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1190, 1160
-- **Size:** 50
+- **Position:** 1726, 1705
+- **Size:** 68
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### ap1
 - **Name:** AP Living Room
@@ -6294,12 +7635,13 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1430, 1160
-- **Size:** 46
+- **Position:** 2055, 1705
+- **Size:** 63
 - **Notes:**
   - SSIDs: Willow (VLAN 10 and 20 by key), Willow IoT (VLAN 30), Willow Guest (VLAN 40).
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### kvm
 - **Name:** PiKVM
@@ -6315,10 +7657,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1190, 1420
-- **Size:** 42
+- **Position:** 1726, 2059
+- **Size:** 57
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### ap2
 - **Name:** AP Office
@@ -6334,10 +7677,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1430, 1420
-- **Size:** 46
+- **Position:** 2055, 2059
+- **Size:** 63
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### zigbee
 - **Name:** Zigbee Hub
@@ -6353,10 +7697,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1740, 1160
-- **Size:** 42
+- **Position:** 2480, 1705
+- **Size:** 57
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### doorbell
 - **Name:** Doorbell
@@ -6372,10 +7717,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1980, 1160
-- **Size:** 42
+- **Position:** 2809, 1705
+- **Size:** 57
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### tv
 - **Name:** Living Room TV
@@ -6391,10 +7737,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1740, 1420
-- **Size:** 42
+- **Position:** 2480, 2059
+- **Size:** 57
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### thermo
 - **Name:** Thermostat
@@ -6410,10 +7757,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 1980, 1420
-- **Size:** 42
+- **Position:** 2809, 2059
+- **Size:** 57
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### guest1
 - **Name:** Guest Laptop
@@ -6429,10 +7777,11 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 2300, 1160
-- **Size:** 44
+- **Position:** 3247, 1705
+- **Size:** 60
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ### guest2
 - **Name:** Guest Phone
@@ -6448,260 +7797,236 @@ THEONEFILE_CONFIG-->
 - **Rack Capacity:** 
 - **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
-- **Position:** 2540, 1160
-- **Size:** 40
+- **Position:** 3576, 1705
+- **Size:** 55
+- **Styles:** `{"all":{"titleSize":30,"subSize":22}}`
 
 ## Connections
 
 - internet --> ont
-  - **ID:** edge-net-20
+  - **ID:** edge-net-22
   - **Label:** 2 Gbps fiber
   - **Color:** #22c55e
-  - **Width:** 5
+  - **Width:** 5.8
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - ont --> opnsense
-  - **ID:** edge-net-21
+  - **ID:** edge-net-23
   - **Label:** 2.5GbE
   - **Color:** #22c55e
-  - **Width:** 5
+  - **Width:** 5.8
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - opnsense --> core
-  - **ID:** edge-net-22
+  - **ID:** edge-net-24
   - **Label:** 10GbE trunk
   - **Color:** #3b82f6
-  - **Width:** 6
+  - **Width:** 7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - wireguard --> laptop
-  - **ID:** edge-net-23
+  - **ID:** edge-net-25
   - **Label:** WireGuard
   - **Color:** #a855f7
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** both
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dashed
-  - **Group ID:** 
   - **Animate:** true
   - **Animation Style:** dots
   - **Animation Speed:** 1.5
 
 - core (SFP+ 3) --> pve1 (enp1s0)
-  - **ID:** edge-net-24
-  - **Label:** 10GbE
-  - **Color:** #3b82f6
-  - **Width:** 5
-  - **Direction:** none
-  - **Routing:** straight
-  - **Type:** main
-  - **Line Style:** solid
-  - **Group ID:** 
-
-- core (SFP+ 4) --> pve2
-  - **ID:** edge-net-25
-  - **Label:** 10GbE
-  - **Color:** #3b82f6
-  - **Width:** 5
-  - **Direction:** none
-  - **Routing:** straight
-  - **Type:** main
-  - **Line Style:** solid
-  - **Group ID:** 
-
-- core (SFP+ 5) --> nas
   - **ID:** edge-net-26
   - **Label:** 10GbE
   - **Color:** #3b82f6
-  - **Width:** 5
+  - **Width:** 5.8
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
+
+- core (SFP+ 4) --> pve2
+  - **ID:** edge-net-27
+  - **Label:** 10GbE
+  - **Color:** #3b82f6
+  - **Width:** 5.8
+  - **Direction:** none
+  - **Routing:** straight
+  - **Type:** main
+  - **Line Style:** solid
+
+- core (SFP+ 5) --> nas
+  - **ID:** edge-net-28
+  - **Label:** 10GbE
+  - **Color:** #3b82f6
+  - **Width:** 5.8
+  - **Direction:** none
+  - **Routing:** straight
+  - **Type:** main
+  - **Line Style:** solid
 
 - core (SFP+ 2) --> poe
-  - **ID:** edge-net-27
+  - **ID:** edge-net-29
   - **Label:** 
   - **Color:** #3b82f6
-  - **Width:** 5
+  - **Width:** 5.8
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
   - **Notes:**
     - 10GbE trunk carrying VLAN 10, 30 and 40
 
 - poe --> ap1
-  - **ID:** edge-net-28
+  - **ID:** edge-net-30
   - **Label:** 2.5GbE PoE
   - **Color:** #14b8a6
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - poe --> ap2
-  - **ID:** edge-net-29
+  - **ID:** edge-net-31
   - **Label:** 2.5GbE PoE
   - **Color:** #14b8a6
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - poe --> kvm
-  - **ID:** edge-net-30
+  - **ID:** edge-net-32
   - **Label:** 1GbE
   - **Color:** #14b8a6
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - ap1 --> zigbee
-  - **ID:** edge-net-31
+  - **ID:** edge-net-33
   - **Label:** VLAN 30
   - **Color:** #14b8a6
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** solid
-  - **Group ID:** 
 
 - ap1 --> doorbell
-  - **ID:** edge-net-32
+  - **ID:** edge-net-34
   - **Label:** VLAN 30
   - **Color:** #94a3b8
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dotted
-  - **Group ID:** 
 
 - ap2 --> tv
-  - **ID:** edge-net-33
+  - **ID:** edge-net-35
   - **Label:** VLAN 30
   - **Color:** #94a3b8
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dotted
-  - **Group ID:** 
 
 - ap2 --> thermo
-  - **ID:** edge-net-34
+  - **ID:** edge-net-36
   - **Label:** 
   - **Color:** #94a3b8
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** none
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dotted
-  - **Group ID:** 
 
 - pbs --> nas
-  - **ID:** edge-net-35
+  - **ID:** edge-net-37
   - **Label:** NFS
   - **Color:** #f97316
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** forward
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dashed
-  - **Group ID:** 
 
 - nas --> offsite
-  - **ID:** edge-net-36
+  - **ID:** edge-net-38
   - **Label:** Nightly sync
   - **Color:** #f97316
-  - **Width:** 4
+  - **Width:** 4.7
   - **Direction:** forward
   - **Routing:** straight
   - **Type:** main
   - **Line Style:** dashed
-  - **Group ID:** 
   - **Animate:** true
   - **Animation Style:** arrows
   - **Animation Speed:** 1.5
 
 ## Zones
 
-### rect-net-7
-- **Position:** 40, 1000
-- **Size:** 960 x 560
+### rect-net-9
+- **Position:** 150, 1486
+- **Size:** 1316 x 764
 - **Color:** #3b82f6
 - **Style:** filled
 - **Line Style:** dashed
-- **Border Color:** 
 - **Border Width:** 2
-- **Group ID:** 
 - **Fill Opacity:** 0.12
 
-### rect-net-10
-- **Position:** 1040, 1000
-- **Size:** 520 x 560
+### rect-net-12
+- **Position:** 1520, 1486
+- **Size:** 713 x 764
 - **Color:** #f59e0b
 - **Style:** filled
 - **Line Style:** dashed
-- **Border Color:** 
 - **Border Width:** 2
-- **Group ID:** 
 - **Fill Opacity:** 0.12
 
-### rect-net-13
-- **Position:** 1600, 1000
-- **Size:** 520 x 560
+### rect-net-15
+- **Position:** 2288, 1486
+- **Size:** 712 x 764
 - **Color:** #10b981
 - **Style:** filled
 - **Line Style:** dashed
-- **Border Color:** 
 - **Border Width:** 2
-- **Group ID:** 
 - **Fill Opacity:** 0.12
 
-### rect-net-16
-- **Position:** 2160, 1000
-- **Size:** 520 x 560
+### rect-net-18
+- **Position:** 3055, 1486
+- **Size:** 713 x 764
 - **Color:** #a855f7
 - **Style:** filled
 - **Line Style:** dashed
-- **Border Color:** 
 - **Border Width:** 2
-- **Group ID:** 
 - **Fill Opacity:** 0.12
 
 ## Text Labels
 
 ### text-net-1
-- **Position:** 60, 110
+- **Position:** 177, 273
 - **Content:** Willow Creek Homelab
-- **Font Size:** 46
+- **Font Size:** 63
 - **Color:** #e2e8f0
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6710,12 +8035,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
 ### text-net-2
-- **Position:** 60, 160
+- **Position:** 177, 341
 - **Content:** Network overview with VLANs, Proxmox, storage and remote access
-- **Font Size:** 20
+- **Font Size:** 27
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6724,12 +8048,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
 ### text-net-3
-- **Position:** 60, 200
+- **Position:** 177, 395
 - **Content:** Layers: Physical, Services, Security, Apps
-- **Font Size:** 16
+- **Font Size:** 22
 - **Color:** #64748b
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6738,12 +8061,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
 ### text-net-4
-- **Position:** 1400, 150
+- **Position:** 2014, 327
 - **Content:** Published through the reverse proxy
-- **Font Size:** 22
+- **Font Size:** 30
 - **Color:** #93c5fd
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6752,12 +8074,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
 ### text-net-5
-- **Position:** 1400, 190
+- **Position:** 2014, 382
 - **Content:** Jellyfin at media.lab.home.arpa<br>Immich at photos.lab.home.arpa<br>Vaultwarden at vault.lab.home.arpa<br>Uptime Kuma at status.lab.home.arpa<br>Home Assistant at ha.lab.home.arpa
-- **Font Size:** 17
+- **Font Size:** 23
 - **Color:** #cbd5e1
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6766,12 +8087,24 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-6
-- **Position:** 2000, 190
+### text-net-7
+- **Position:** 177, 450
+- **Content:** Recording: press play to watch Home Assistant live migrate to pve2 and back
+- **Font Size:** 23
+- **Color:** #94a3b8
+- **Font Weight:** normal
+- **Font Style:** italic
+- **Text Align:** start
+- **Text Decoration:** none
+- **Background Color:** #000000
+- **Background Enabled:** false
+- **Opacity:** 1
+
+### text-net-8
+- **Position:** 2836, 450
 - **Content:** LAN and WireGuard only.<br>Nothing is port forwarded.<br>DNS: AdGuard Home rewrites<br>*.lab.home.arpa to 10.10.20.80
-- **Font Size:** 17
+- **Font Size:** 23
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6780,12 +8113,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-8
-- **Position:** 58, 1034
+### text-net-10
+- **Position:** 183, 1549
 - **Content:** Servers  VLAN 20
-- **Font Size:** 24
+- **Font Size:** 41
 - **Color:** #3b82f6
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6794,12 +8126,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-9
-- **Position:** 58, 1064
+### text-net-11
+- **Position:** 183, 1601
 - **Content:** 10.10.20.0/24  Proxmox cluster, storage, core services
-- **Font Size:** 16
+- **Font Size:** 27
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6808,12 +8139,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-11
-- **Position:** 1058, 1034
+### text-net-13
+- **Position:** 1553, 1549
 - **Content:** Mgmt  VLAN 10
-- **Font Size:** 24
+- **Font Size:** 41
 - **Color:** #f59e0b
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6822,12 +8152,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-12
-- **Position:** 1058, 1064
+### text-net-14
+- **Position:** 1553, 1601
 - **Content:** 10.10.10.0/24  switches, APs, out of band
-- **Font Size:** 16
+- **Font Size:** 27
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6836,12 +8165,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-14
-- **Position:** 1618, 1034
+### text-net-16
+- **Position:** 2321, 1549
 - **Content:** IoT  VLAN 30
-- **Font Size:** 24
+- **Font Size:** 41
 - **Color:** #10b981
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6850,12 +8178,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-15
-- **Position:** 1618, 1064
+### text-net-17
+- **Position:** 2321, 1601
 - **Content:** 10.10.30.0/24  internet only, no LAN access
-- **Font Size:** 16
+- **Font Size:** 27
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6864,12 +8191,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-17
-- **Position:** 2178, 1034
+### text-net-19
+- **Position:** 3088, 1549
 - **Content:** Guest  VLAN 40
-- **Font Size:** 24
+- **Font Size:** 41
 - **Color:** #a855f7
 - **Font Weight:** bold
 - **Font Style:** normal
@@ -6878,12 +8204,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-18
-- **Position:** 2178, 1064
+### text-net-20
+- **Position:** 3088, 1601
 - **Content:** 10.10.40.0/24  client isolation on
-- **Font Size:** 16
+- **Font Size:** 27
 - **Color:** #94a3b8
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6892,12 +8217,11 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-net-19
-- **Position:** 2200, 1400
+### text-net-21
+- **Position:** 3110, 2032
 - **Content:** Guest SSID is broadcast by both APs.<br>Internet only, 50 Mbps per client,<br>portal disabled.
-- **Font Size:** 17
+- **Font Size:** 23
 - **Color:** #c4b5fd
 - **Font Weight:** normal
 - **Font Style:** normal
@@ -6906,5 +8230,19 @@ THEONEFILE_CONFIG-->
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
+
+## Images
+
+### img-net-6
+- **Position:** 3207.5, 150.5
+- **Size:** 641 x 229
+- **Name:** Lab badge
+- **Opacity:** 1
+- **Border:** none
+- **Shadow:** none
+- **Source:** data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNTYwIDIwMCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjU1NiIgaGVpZ2h0PSIxOTYiIHJ4PSIxOCIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjY0IiBmaWxsPSIjMzhiZGY4IiBvcGFjaXR5PSIwLjE4IiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iNiIvPjx0ZXh0IHg9IjEwMCIgeT0iMTI0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzOGJkZjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlc8L3RleHQ+PHRleHQgeD0iMTkwIiB5PSI5NiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZjFmNWY5Ij5XaWxsb3cgQ3JlZWsgTGFiPC90ZXh0Pjx0ZXh0IHg9IjE5MCIgeT0iMTQyIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM5NGEzYjgiPlNpbmNlIDIwMTksIDIyIHNlcnZpY2VzPC90ZXh0Pjwvc3ZnPg==
+- **Base Width:** 641
+- **Base Height:** 229
+- **Notes:**
+  - Printed on the rack door and the label maker tape.
 

@@ -270,8 +270,7 @@
           html = html.replace(/<title>[\s\S]*?<\/title>/i, function () { return '<title>' + demoData.page.title.replace(/[<>&]/g, '') + '</title>'; });
         }
 
-        html = html.replace(/<head[^>]*>/i, function (m) { return m + autosaveBlocker + toolbarPadding; });
-        html = html.replace(/<\/head>/i, function (m) { return switcherScript + m; });
+        html = html.replace(/<head[^>]*>/i, function (m) { return m + autosaveBlocker + switcherScript + toolbarPadding; });
         html = html.replace(/<body[^>]*>/i, function (m) { return m + toolbarHtml; });
 
         var blob = new Blob([html], { type: 'text/html' });

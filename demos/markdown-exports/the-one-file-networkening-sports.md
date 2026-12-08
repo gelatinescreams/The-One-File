@@ -438,12 +438,14 @@
       "name": "",
       "ip": "",
       "role": "",
-      "tags": [],
+      "tags": [
+        "ball"
+      ],
       "notes": [],
       "mac": "",
       "rackUnit": "",
       "uHeight": "1",
-      "layer": "layer1",
+      "layer": "layer3",
       "assignedRack": "",
       "hostedOn": "",
       "isRack": false,
@@ -462,7 +464,7 @@
   "edgeData": {
     "list": [
       {
-        "id": "custom-soccer-3",
+        "id": "custom-soccer-4",
         "type": "custom",
         "color": "#93c5fd",
         "width": 5,
@@ -485,7 +487,7 @@
         "notes": []
       },
       {
-        "id": "custom-soccer-4",
+        "id": "custom-soccer-5",
         "type": "custom",
         "color": "#93c5fd",
         "width": 5,
@@ -508,7 +510,7 @@
         "notes": []
       },
       {
-        "id": "custom-soccer-5",
+        "id": "custom-soccer-6",
         "type": "custom",
         "color": "#93c5fd",
         "width": 5,
@@ -531,7 +533,7 @@
         "notes": []
       },
       {
-        "id": "custom-soccer-6",
+        "id": "custom-soccer-7",
         "type": "custom",
         "color": "#93c5fd",
         "width": 5,
@@ -550,7 +552,7 @@
         "notes": []
       },
       {
-        "id": "custom-soccer-7",
+        "id": "custom-soccer-8",
         "type": "custom",
         "color": "#fde047",
         "width": 5,
@@ -573,7 +575,7 @@
         "notes": []
       },
       {
-        "id": "custom-soccer-8",
+        "id": "custom-soccer-9",
         "type": "custom",
         "color": "#fde047",
         "width": 5,
@@ -633,7 +635,7 @@
         "opacity": 1
       },
       {
-        "id": "text-soccer-9",
+        "id": "text-soccer-10",
         "x": 2440,
         "y": 2120,
         "content": "1. 11 attacks the near post, 9 pins the keeper\n2. Inswinging delivery to the near post\n3. 11 flicks it on, 5 arrives at the back post\n4. 4 blocks the marker on 5",
@@ -650,7 +652,25 @@
     ]
   },
   "imageData": {
-    "list": []
+    "list": [
+      {
+        "id": "img-soccer-3",
+        "name": "Riverside Rovers crest",
+        "x": 380,
+        "y": 700,
+        "width": 260,
+        "height": 304,
+        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iNDIwIiB2aWV3Qm94PSIwIDAgMzYwIDQyMCI+PHBhdGggZD0iTTE4MCAyNCBMMzMwIDcwIEwzMTYgMjUwIFEzMDAgMzUwIDE4MCA0MDAgUTYwIDM1MCA0NCAyNTAgTDMwIDcwIFoiIGZpbGw9IiMxZTNhOGEiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTE4MCA3MCBMMjkwIDEwNCBMMjgwIDI0MCBRMjY4IDMxNiAxODAgMzUyIFE5MiAzMTYgODAgMjQwIEw3MCAxMDQgWiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjE4MCIgeT0iMjM4IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJSPC90ZXh0Pjx0ZXh0IHg9IjE4MCIgeT0iMzAwIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJPVkVSUzwvdGV4dD48L3N2Zz4=",
+        "opacity": 1,
+        "border": "none",
+        "shadow": "none",
+        "notes": [
+          "Club crest. Blue at home, white away."
+        ],
+        "baseWidth": 260,
+        "baseHeight": 304
+      }
+    ]
   },
   "edgeLegend": {
     "#93c5fd": "Player run",
@@ -750,114 +770,136 @@
   "nodeStyles": {
     "s7": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s11": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s9": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s5": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s4": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s10": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s1": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s2": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "s8": {
       "all": {
+        "titleSize": 22,
+        "subSize": 16,
         "circleColor": "#2563eb",
-        "circleBorder": "#bfdbfe",
-        "titleSize": 22
+        "circleBorder": "#bfdbfe"
       }
     },
     "sd9": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sgk": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sd2": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sd3": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sd4": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sd5": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
       }
     },
     "sd6": {
       "all": {
+        "titleSize": 20,
+        "subSize": 16,
         "circleColor": "#dc2626",
-        "circleBorder": "#fecaca",
-        "titleSize": 20
+        "circleBorder": "#fecaca"
+      }
+    },
+    "sball": {
+      "all": {
+        "titleSize": 22,
+        "subSize": 16
       }
     }
   },
@@ -937,33 +979,43 @@
     "layerNames": {
       "layer1": "Offense",
       "layer2": "Defense",
-      "layer3": "Notes",
-      "layer4": "Extra"
+      "layer3": "Ball",
+      "layer4": "Coaching"
     },
     "markDuplicateIps": false,
     "showHostedOnLinks": true,
     "mappingMode": "sports",
     "autoPingEnabled": false,
-    "autoPingInterval": 30,
+    "autoPingInterval": 60,
     "canvasTemplate": "soccer"
   },
   "autoPingEnabled": false,
-  "autoPingInterval": 30,
+  "autoPingInterval": 60,
   "canvas": {
-    "zoom": 1.4895729890764646,
-    "panX": 657.3333333333333,
-    "panY": 492.9999999999999
+    "zoom": 0.970873786407767,
+    "panX": -60,
+    "panY": -45
   },
   "savedTopologyView": {
-    "zoom": 1.4895729890764646,
-    "panX": 657.3333333333333,
-    "panY": 492.9999999999999
+    "zoom": 0.970873786407767,
+    "panX": -60,
+    "panY": -45
   },
   "tabViews": {
     "main": {
-      "zoom": 1.4895729890764646,
-      "panX": 657.3333333333333,
-      "panY": 492.9999999999999
+      "zoom": 0.970873786407767,
+      "panX": -60,
+      "panY": -45
+    },
+    "tab-sports-hoops": {
+      "zoom": 0.970873786407767,
+      "panX": -60,
+      "panY": -45
+    },
+    "tab-sports-football": {
+      "zoom": 0.970873786407767,
+      "panX": -60,
+      "panY": -45
     }
   },
   "documentTabs": [
@@ -1408,12 +1460,14 @@
           "name": "",
           "ip": "",
           "role": "",
-          "tags": [],
+          "tags": [
+            "ball"
+          ],
           "notes": [],
           "mac": "",
           "rackUnit": "",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer3",
           "assignedRack": "",
           "hostedOn": "",
           "isRack": false,
@@ -1432,7 +1486,7 @@
       "edges": {
         "list": [
           {
-            "id": "custom-soccer-3",
+            "id": "custom-soccer-4",
             "type": "custom",
             "color": "#93c5fd",
             "width": 5,
@@ -1455,7 +1509,7 @@
             "notes": []
           },
           {
-            "id": "custom-soccer-4",
+            "id": "custom-soccer-5",
             "type": "custom",
             "color": "#93c5fd",
             "width": 5,
@@ -1478,7 +1532,7 @@
             "notes": []
           },
           {
-            "id": "custom-soccer-5",
+            "id": "custom-soccer-6",
             "type": "custom",
             "color": "#93c5fd",
             "width": 5,
@@ -1501,7 +1555,7 @@
             "notes": []
           },
           {
-            "id": "custom-soccer-6",
+            "id": "custom-soccer-7",
             "type": "custom",
             "color": "#93c5fd",
             "width": 5,
@@ -1520,7 +1574,7 @@
             "notes": []
           },
           {
-            "id": "custom-soccer-7",
+            "id": "custom-soccer-8",
             "type": "custom",
             "color": "#fde047",
             "width": 5,
@@ -1543,7 +1597,7 @@
             "notes": []
           },
           {
-            "id": "custom-soccer-8",
+            "id": "custom-soccer-9",
             "type": "custom",
             "color": "#fde047",
             "width": 5,
@@ -1659,114 +1713,136 @@
       "styles": {
         "s7": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s11": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s9": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s5": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s4": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s10": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s1": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s2": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "s8": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "sd9": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sgk": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sd2": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sd3": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sd4": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sd5": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "sd6": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
+          }
+        },
+        "sball": {
+          "all": {
+            "titleSize": 22,
+            "subSize": 16
           }
         }
       },
@@ -1810,7 +1886,7 @@
             "opacity": 1
           },
           {
-            "id": "text-soccer-9",
+            "id": "text-soccer-10",
             "x": 2440,
             "y": 2120,
             "content": "1. 11 attacks the near post, 9 pins the keeper\n2. Inswinging delivery to the near post\n3. 11 flicks it on, 5 arrives at the back post\n4. 4 blocks the marker on 5",
@@ -1827,7 +1903,25 @@
         ]
       },
       "images": {
-        "list": []
+        "list": [
+          {
+            "id": "img-soccer-3",
+            "name": "Riverside Rovers crest",
+            "x": 380,
+            "y": 700,
+            "width": 260,
+            "height": 304,
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iNDIwIiB2aWV3Qm94PSIwIDAgMzYwIDQyMCI+PHBhdGggZD0iTTE4MCAyNCBMMzMwIDcwIEwzMTYgMjUwIFEzMDAgMzUwIDE4MCA0MDAgUTYwIDM1MCA0NCAyNTAgTDMwIDcwIFoiIGZpbGw9IiMxZTNhOGEiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTE4MCA3MCBMMjkwIDEwNCBMMjgwIDI0MCBRMjY4IDMxNiAxODAgMzUyIFE5MiAzMTYgODAgMjQwIEw3MCAxMDQgWiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjE4MCIgeT0iMjM4IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJSPC90ZXh0Pjx0ZXh0IHg9IjE4MCIgeT0iMzAwIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJPVkVSUzwvdGV4dD48L3N2Zz4=",
+            "opacity": 1,
+            "border": "none",
+            "shadow": "none",
+            "notes": [
+              "Club crest. Blue at home, white away."
+            ],
+            "baseWidth": 260,
+            "baseHeight": 304
+          }
+        ]
       },
       "pageState": {
         "title": "Riverside Rovers Playbook",
@@ -1904,14 +1998,14 @@
         "layerNames": {
           "layer1": "Offense",
           "layer2": "Defense",
-          "layer3": "Notes",
-          "layer4": "Extra"
+          "layer3": "Ball",
+          "layer4": "Coaching"
         },
         "markDuplicateIps": false,
         "showHostedOnLinks": true,
         "mappingMode": "sports",
         "autoPingEnabled": false,
-        "autoPingInterval": 30,
+        "autoPingInterval": 60,
         "canvasTemplate": "soccer"
       }
     },
@@ -2194,12 +2288,14 @@
           "name": "",
           "ip": "",
           "role": "",
-          "tags": [],
+          "tags": [
+            "ball"
+          ],
           "notes": [],
           "mac": "",
           "rackUnit": "",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer3",
           "assignedRack": "",
           "hostedOn": "",
           "isRack": false,
@@ -2373,72 +2469,88 @@
       "styles": {
         "b1": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "b5": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "b2": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "b3": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "b4": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "bx1": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "bx5": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "bx2": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "bx3": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "bx4": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
+          }
+        },
+        "bball": {
+          "all": {
+            "titleSize": 22,
+            "subSize": 16
           }
         }
       },
@@ -2576,8 +2688,8 @@
         "layerNames": {
           "layer1": "Offense",
           "layer2": "Defense",
-          "layer3": "Notes",
-          "layer4": "Extra"
+          "layer3": "Ball",
+          "layer4": "Coaching"
         },
         "markDuplicateIps": false,
         "showHostedOnLinks": true,
@@ -2893,12 +3005,14 @@
           "name": "",
           "ip": "",
           "role": "",
-          "tags": [],
+          "tags": [
+            "ball"
+          ],
           "notes": [],
           "mac": "",
           "rackUnit": "",
           "uHeight": "1",
-          "layer": "layer1",
+          "layer": "layer3",
           "assignedRack": "",
           "hostedOn": "",
           "isRack": false,
@@ -3439,149 +3553,176 @@
       "styles": {
         "flt": {
           "all": {
+            "titleSize": 18,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 18
+            "circleBorder": "#bfdbfe"
           }
         },
         "flg": {
           "all": {
+            "titleSize": 18,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 18
+            "circleBorder": "#bfdbfe"
           }
         },
         "fc": {
           "all": {
+            "titleSize": 18,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 18
+            "circleBorder": "#bfdbfe"
           }
         },
         "frg": {
           "all": {
+            "titleSize": 18,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 18
+            "circleBorder": "#bfdbfe"
           }
         },
         "frt": {
           "all": {
+            "titleSize": 18,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 18
+            "circleBorder": "#bfdbfe"
           }
         },
         "fqb": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "frb": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "fx": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "fte": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "fh": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
           }
         },
         "fz": {
           "all": {
+            "titleSize": 22,
+            "subSize": 16,
             "circleColor": "#2563eb",
-            "circleBorder": "#bfdbfe",
-            "titleSize": 22
+            "circleBorder": "#bfdbfe"
+          }
+        },
+        "ffb": {
+          "all": {
+            "titleSize": 22,
+            "subSize": 16
           }
         },
         "dcb1": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "dcb2": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "dfs": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "dss": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "dlb1": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "dlb2": {
           "all": {
+            "titleSize": 20,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 20
+            "circleBorder": "#fecaca"
           }
         },
         "ddl0": {
           "all": {
+            "titleSize": 16,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 16
+            "circleBorder": "#fecaca"
           }
         },
         "ddl1": {
           "all": {
+            "titleSize": 16,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 16
+            "circleBorder": "#fecaca"
           }
         },
         "ddl2": {
           "all": {
+            "titleSize": 16,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 16
+            "circleBorder": "#fecaca"
           }
         },
         "ddl3": {
           "all": {
+            "titleSize": 16,
+            "subSize": 16,
             "circleColor": "#dc2626",
-            "circleBorder": "#fecaca",
-            "titleSize": 16
+            "circleBorder": "#fecaca"
           }
         }
       },
@@ -3719,8 +3860,8 @@
         "layerNames": {
           "layer1": "Offense",
           "layer2": "Defense",
-          "layer3": "Notes",
-          "layer4": "Extra"
+          "layer3": "Ball",
+          "layer4": "Coaching"
         },
         "markDuplicateIps": false,
         "showHostedOnLinks": true,
@@ -3732,19 +3873,25 @@
     }
   ],
   "currentTabIndex": 0,
-  "encryptedSections": {},
+  "encryptedSections": {
+    "Season plan": {
+      "encrypted": false,
+      "data": "<h3>Season plan</h3><table><thead><tr><th>Week</th><th>Focus</th></tr></thead><tbody><tr><td>1 to 3</td><td>Set pieces and corners</td></tr><tr><td>4 to 6</td><td>Ball screens and spacing</td></tr><tr><td>7 to 9</td><td>Passing concepts against zone</td></tr><tr><td>10</td><td>Review the recordings with the team</td></tr></tbody></table>"
+    },
+    "Coaching points": {
+      "encrypted": false,
+      "data": "<h3>Coaching points</h3><ul><li>Every play has a recording. Press play, then pause on the key moment</li><li>Blue is us, red is them. Dashed lines are runs, dotted lines are the ball</li><li>Hide the Defense layer to show players only their own job</li></ul>"
+    },
+    "Signals": {
+      "encrypted": true,
+      "data": "ENCRYPTED:{\"v\":2,\"kdf\":\"PBKDF2-SHA256\",\"iter\":600000,\"salt\":\"Co0mLH8kMWLrccrKExiKfg==\",\"iv\":\"C8uJKtFa7iOcP9Sg\",\"ct\":\"RngXHd1eNaJi0zNNDwQzqOzbqxWOKTTo3QPLa8RD9KiW9pN4gjyUP2aCY3hl94ALg+IzuP/p82CLk/VeNGuNURGlIkZI3rtxjyXuO6W8QADR/NzHBu6SzGkdDI724BCMXxItouznXTgv5FAPomHa+HkfRlGNWZcpL7OJ+QWHfpRgFfxGoNSFiEiWnxf5qzsVve9s/QJzg4F7KHJ91GLq1TcLPVu0kZg7Tqi3qH6sVQ3dbbZKpEjoRBInZ9v225+UiOycntfzvHjgDMBqzclJD+Pem4jMtnjPatNbdLJqc929XGGCVJ5K3hMjlm57NmM2jHg1gcCO25bXmvEdWvbmqC6SXXw/mJZqM8qhFQbA7qxvY+ZD6PNBMoksAev8bcsGpZKkLCT8NacI2ZP/hv2yBHy0CjuN1Kwpm1AXgncVBjp8RPEs6RTWN4IT5rcYVoCRqZxLAQ==\"}"
+    }
+  },
   "auditLog": [
     {
-      "timestamp": 1794457300533,
+      "timestamp": 1796682894440,
       "type": "export",
       "description": "Exported CSV: riverside-rovers-playbook.csv",
-      "details": {},
-      "tab": "Corner Kick"
-    },
-    {
-      "timestamp": 1794457299060,
-      "type": "import",
-      "description": "Imported JSON: theonefile-networkening-sports-demo.json (17 nodes, 6 connections)",
       "details": {},
       "tab": "Corner Kick"
     }
@@ -3754,16 +3901,12 @@
     {
       "id": "rec-corner-kick",
       "name": "Corner Kick: Near Post Flick",
-      "created": "2026-11-11T12:00:00.000Z",
-      "duration": 5000,
+      "created": "2026-12-07T12:00:00.000Z",
+      "duration": 5300,
       "frames": [
         {
           "time": 0,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3260,
               "y": 1080
@@ -3784,41 +3927,17 @@
               "x": 2760,
               "y": 1420
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3560,
               "y": 1280
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3260,
+              "y": 1400
             },
             "sd4": {
               "x": 3240,
               "y": 1760
-            },
-            "sd5": {
-              "x": 3260,
-              "y": 1400
             },
             "sd6": {
               "x": 3000,
@@ -3827,6 +3946,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -3836,10 +3963,6 @@
         {
           "time": 100,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3260,
               "y": 1080
@@ -3860,41 +3983,17 @@
               "x": 2760,
               "y": 1420
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3560,
               "y": 1280
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3260,
+              "y": 1400
             },
             "sd4": {
               "x": 3240,
               "y": 1760
-            },
-            "sd5": {
-              "x": 3260,
-              "y": 1400
             },
             "sd6": {
               "x": 3000,
@@ -3903,6 +4002,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -3912,10 +4019,6 @@
         {
           "time": 200,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3260,
               "y": 1080
@@ -3936,41 +4039,17 @@
               "x": 2760,
               "y": 1420
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3560,
               "y": 1280
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3260,
+              "y": 1400
             },
             "sd4": {
               "x": 3240,
               "y": 1760
-            },
-            "sd5": {
-              "x": 3260,
-              "y": 1400
             },
             "sd6": {
               "x": 3000,
@@ -3979,6 +4058,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -3988,10 +4075,6 @@
         {
           "time": 300,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3260,
               "y": 1080
@@ -4012,41 +4095,17 @@
               "x": 2760,
               "y": 1420
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3560,
               "y": 1280
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3260,
+              "y": 1400
             },
             "sd4": {
               "x": 3240,
               "y": 1760
-            },
-            "sd5": {
-              "x": 3260,
-              "y": 1400
             },
             "sd6": {
               "x": 3000,
@@ -4055,6 +4114,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4064,86 +4131,6 @@
         {
           "time": 400,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
-            "s11": {
-              "x": 3260,
-              "y": 1080
-            },
-            "s9": {
-              "x": 3150,
-              "y": 1350
-            },
-            "s5": {
-              "x": 3150,
-              "y": 1820
-            },
-            "s4": {
-              "x": 2980,
-              "y": 1620
-            },
-            "s10": {
-              "x": 2760,
-              "y": 1420
-            },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
-            "sd2": {
-              "x": 3560,
-              "y": 1280
-            },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
-            },
-            "sd4": {
-              "x": 3240,
-              "y": 1760
-            },
-            "sd5": {
-              "x": 3260,
-              "y": 1400
-            },
-            "sd6": {
-              "x": 3000,
-              "y": 1300
-            },
-            "sball": {
-              "x": 3600,
-              "y": 520
-            }
-          },
-          "waypoints": {},
-          "rects": [],
-          "texts": []
-        },
-        {
-          "time": 500,
-          "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3264,
               "y": 1082
@@ -4164,41 +4151,17 @@
               "x": 2762,
               "y": 1421
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3560,
               "y": 1280
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3262,
+              "y": 1400
             },
             "sd4": {
               "x": 3241,
               "y": 1760
-            },
-            "sd5": {
-              "x": 3262,
-              "y": 1400
             },
             "sd6": {
               "x": 3001,
@@ -4207,6 +4170,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4214,12 +4185,8 @@
           "texts": []
         },
         {
-          "time": 600,
+          "time": 500,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3275,
               "y": 1088
@@ -4240,41 +4207,17 @@
               "x": 2768,
               "y": 1422
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3561,
               "y": 1278
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3269,
+              "y": 1401
             },
             "sd4": {
               "x": 3242,
               "y": 1759
-            },
-            "sd5": {
-              "x": 3269,
-              "y": 1401
             },
             "sd6": {
               "x": 3003,
@@ -4283,6 +4226,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4290,12 +4241,8 @@
           "texts": []
         },
         {
-          "time": 700,
+          "time": 600,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3294,
               "y": 1099
@@ -4316,41 +4263,17 @@
               "x": 2778,
               "y": 1425
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3561,
               "y": 1276
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3280,
+              "y": 1403
             },
             "sd4": {
               "x": 3245,
               "y": 1758
-            },
-            "sd5": {
-              "x": 3280,
-              "y": 1403
             },
             "sd6": {
               "x": 3008,
@@ -4359,6 +4282,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4366,12 +4297,8 @@
           "texts": []
         },
         {
-          "time": 800,
+          "time": 700,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3320,
               "y": 1113
@@ -4392,41 +4319,17 @@
               "x": 2791,
               "y": 1429
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3562,
               "y": 1273
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3296,
+              "y": 1404
             },
             "sd4": {
               "x": 3249,
               "y": 1756
-            },
-            "sd5": {
-              "x": 3296,
-              "y": 1404
             },
             "sd6": {
               "x": 3013,
@@ -4435,6 +4338,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4442,12 +4353,8 @@
           "texts": []
         },
         {
-          "time": 900,
+          "time": 800,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3354,
               "y": 1132
@@ -4468,41 +4375,17 @@
               "x": 2809,
               "y": 1434
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3563,
               "y": 1270
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3316,
+              "y": 1407
             },
             "sd4": {
               "x": 3254,
               "y": 1753
-            },
-            "sd5": {
-              "x": 3316,
-              "y": 1407
             },
             "sd6": {
               "x": 3021,
@@ -4511,6 +4394,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4518,12 +4409,8 @@
           "texts": []
         },
         {
-          "time": 1000,
+          "time": 900,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3395,
               "y": 1155
@@ -4544,41 +4431,17 @@
               "x": 2830,
               "y": 1440
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3565,
               "y": 1265
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3340,
+              "y": 1410
             },
             "sd4": {
               "x": 3260,
               "y": 1750
-            },
-            "sd5": {
-              "x": 3340,
-              "y": 1410
             },
             "sd6": {
               "x": 3030,
@@ -4587,6 +4450,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4594,12 +4465,8 @@
           "texts": []
         },
         {
-          "time": 1101,
+          "time": 1000,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3436,
               "y": 1178
@@ -4620,41 +4487,17 @@
               "x": 2851,
               "y": 1446
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3567,
               "y": 1260
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3364,
+              "y": 1413
             },
             "sd4": {
               "x": 3266,
               "y": 1747
-            },
-            "sd5": {
-              "x": 3364,
-              "y": 1413
             },
             "sd6": {
               "x": 3039,
@@ -4663,6 +4506,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4670,12 +4521,8 @@
           "texts": []
         },
         {
-          "time": 1205,
+          "time": 1100,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3470,
               "y": 1197
@@ -4696,41 +4543,17 @@
               "x": 2869,
               "y": 1451
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3568,
               "y": 1257
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3384,
+              "y": 1416
             },
             "sd4": {
               "x": 3271,
               "y": 1744
-            },
-            "sd5": {
-              "x": 3384,
-              "y": 1416
             },
             "sd6": {
               "x": 3047,
@@ -4739,6 +4562,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4746,12 +4577,8 @@
           "texts": []
         },
         {
-          "time": 1315,
+          "time": 1200,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3496,
               "y": 1211
@@ -4772,41 +4599,17 @@
               "x": 2883,
               "y": 1455
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3569,
               "y": 1254
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3400,
+              "y": 1418
             },
             "sd4": {
               "x": 3275,
               "y": 1743
-            },
-            "sd5": {
-              "x": 3400,
-              "y": 1418
             },
             "sd6": {
               "x": 3053,
@@ -4815,6 +4618,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4822,12 +4633,8 @@
           "texts": []
         },
         {
-          "time": 1406,
+          "time": 1300,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3515,
               "y": 1222
@@ -4848,41 +4655,17 @@
               "x": 2892,
               "y": 1458
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3569,
               "y": 1252
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3411,
+              "y": 1419
             },
             "sd4": {
               "x": 3278,
               "y": 1741
-            },
-            "sd5": {
-              "x": 3411,
-              "y": 1419
             },
             "sd6": {
               "x": 3057,
@@ -4891,6 +4674,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4898,12 +4689,8 @@
           "texts": []
         },
         {
-          "time": 1506,
+          "time": 1400,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3526,
               "y": 1228
@@ -4924,41 +4711,17 @@
               "x": 2898,
               "y": 1459
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3420,
-              "y": 1460
+            "sd5": {
+              "x": 3418,
+              "y": 1420
             },
             "sd4": {
               "x": 3279,
               "y": 1740
-            },
-            "sd5": {
-              "x": 3418,
-              "y": 1420
             },
             "sd6": {
               "x": 3059,
@@ -4967,6 +4730,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -4974,12 +4745,8 @@
           "texts": []
         },
         {
-          "time": 1606,
+          "time": 1500,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5000,41 +4767,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1500
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3280,
               "y": 1740
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5043,6 +4786,14 @@
             "sball": {
               "x": 3600,
               "y": 520
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1500
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5050,12 +4801,8 @@
           "texts": []
         },
         {
-          "time": 1705,
+          "time": 1600,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5076,41 +4823,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1497
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3283,
               "y": 1740
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5119,6 +4842,14 @@
             "sball": {
               "x": 3599,
               "y": 537
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1497
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5126,12 +4857,8 @@
           "texts": []
         },
         {
-          "time": 1806,
+          "time": 1700,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5152,41 +4879,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3618,
-              "y": 1488
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3294,
               "y": 1738
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5195,6 +4898,14 @@
             "sball": {
               "x": 3594,
               "y": 589
+            },
+            "sgk": {
+              "x": 3618,
+              "y": 1488
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5202,12 +4913,8 @@
           "texts": []
         },
         {
-          "time": 1908,
+          "time": 1800,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5228,41 +4935,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3616,
-              "y": 1473
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3311,
               "y": 1736
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5271,6 +4954,14 @@
             "sball": {
               "x": 3587,
               "y": 676
+            },
+            "sgk": {
+              "x": 3616,
+              "y": 1473
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5278,12 +4969,8 @@
           "texts": []
         },
         {
-          "time": 2010,
+          "time": 1900,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5304,41 +4991,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3612,
-              "y": 1453
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3335,
               "y": 1732
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5347,6 +5010,14 @@
             "sball": {
               "x": 3576,
               "y": 797
+            },
+            "sgk": {
+              "x": 3612,
+              "y": 1453
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5354,12 +5025,8 @@
           "texts": []
         },
         {
-          "time": 2111,
+          "time": 2000,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5380,41 +5047,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3608,
-              "y": 1427
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3365,
               "y": 1728
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5423,6 +5066,14 @@
             "sball": {
               "x": 3564,
               "y": 943
+            },
+            "sgk": {
+              "x": 3608,
+              "y": 1427
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5430,12 +5081,8 @@
           "texts": []
         },
         {
-          "time": 2211,
+          "time": 2100,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5456,41 +5103,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3604,
-              "y": 1407
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3389,
               "y": 1724
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5499,6 +5122,14 @@
             "sball": {
               "x": 3553,
               "y": 1064
+            },
+            "sgk": {
+              "x": 3604,
+              "y": 1407
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5506,12 +5137,8 @@
           "texts": []
         },
         {
-          "time": 2313,
+          "time": 2200,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5532,41 +5159,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3602,
-              "y": 1392
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3406,
               "y": 1722
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5575,6 +5178,14 @@
             "sball": {
               "x": 3546,
               "y": 1151
+            },
+            "sgk": {
+              "x": 3602,
+              "y": 1392
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5582,12 +5193,8 @@
           "texts": []
         },
         {
-          "time": 2400,
+          "time": 2300,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5608,41 +5215,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1383
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3417,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5651,6 +5234,14 @@
             "sball": {
               "x": 3541,
               "y": 1203
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1383
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5658,12 +5249,8 @@
           "texts": []
         },
         {
-          "time": 2500,
+          "time": 2400,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3530,
               "y": 1230
@@ -5684,41 +5271,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
+            "sd5": {
               "x": 3420,
-              "y": 1460
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5727,6 +5290,14 @@
             "sball": {
               "x": 3540,
               "y": 1220
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3420,
+              "y": 1460
             }
           },
           "waypoints": {},
@@ -5734,12 +5305,8 @@
           "texts": []
         },
         {
-          "time": 2600,
+          "time": 2500,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3531,
               "y": 1231
@@ -5760,41 +5327,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3423,
-              "y": 1464
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5803,6 +5346,14 @@
             "sball": {
               "x": 3541,
               "y": 1239
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3423,
+              "y": 1464
             }
           },
           "waypoints": {},
@@ -5810,12 +5361,8 @@
           "texts": []
         },
         {
-          "time": 2700,
+          "time": 2600,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3535,
               "y": 1235
@@ -5836,41 +5383,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3433,
-              "y": 1476
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5879,6 +5402,14 @@
             "sball": {
               "x": 3543,
               "y": 1295
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3433,
+              "y": 1476
             }
           },
           "waypoints": {},
@@ -5886,12 +5417,8 @@
           "texts": []
         },
         {
-          "time": 2800,
+          "time": 2700,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3541,
               "y": 1241
@@ -5912,41 +5439,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3449,
-              "y": 1497
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -5955,6 +5458,14 @@
             "sball": {
               "x": 3547,
               "y": 1389
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3449,
+              "y": 1497
             }
           },
           "waypoints": {},
@@ -5962,12 +5473,8 @@
           "texts": []
         },
         {
-          "time": 2900,
+          "time": 2800,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3549,
               "y": 1249
@@ -5988,41 +5495,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3471,
-              "y": 1523
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6031,6 +5514,14 @@
             "sball": {
               "x": 3553,
               "y": 1511
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3471,
+              "y": 1523
             }
           },
           "waypoints": {},
@@ -6038,12 +5529,8 @@
           "texts": []
         },
         {
-          "time": 3000,
+          "time": 2900,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3555,
               "y": 1255
@@ -6064,41 +5551,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3487,
-              "y": 1544
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6107,6 +5570,70 @@
             "sball": {
               "x": 3557,
               "y": 1605
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3487,
+              "y": 1544
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3000,
+          "positions": {
+            "s11": {
+              "x": 3559,
+              "y": 1259
+            },
+            "s9": {
+              "x": 3480,
+              "y": 1440
+            },
+            "s5": {
+              "x": 3540,
+              "y": 1700
+            },
+            "s4": {
+              "x": 3200,
+              "y": 1600
+            },
+            "s10": {
+              "x": 2900,
+              "y": 1460
+            },
+            "sd2": {
+              "x": 3570,
+              "y": 1250
+            },
+            "sd5": {
+              "x": 3420,
+              "y": 1420
+            },
+            "sd4": {
+              "x": 3420,
+              "y": 1720
+            },
+            "sd6": {
+              "x": 3060,
+              "y": 1380
+            },
+            "sball": {
+              "x": 3559,
+              "y": 1661
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3497,
+              "y": 1556
             }
           },
           "waypoints": {},
@@ -6116,13 +5643,9 @@
         {
           "time": 3100,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
-              "x": 3557,
-              "y": 1257
+              "x": 3560,
+              "y": 1260
             },
             "s9": {
               "x": 3480,
@@ -6140,49 +5663,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3493,
-              "y": 1551
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3558,
-              "y": 1638
+              "x": 3560,
+              "y": 1680
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6192,10 +5699,6 @@
         {
           "time": 3200,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6216,41 +5719,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3499,
-              "y": 1559
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6258,7 +5737,15 @@
             },
             "sball": {
               "x": 3560,
-              "y": 1675
+              "y": 1680
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6268,10 +5755,6 @@
         {
           "time": 3300,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6292,41 +5775,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6335,6 +5794,14 @@
             "sball": {
               "x": 3560,
               "y": 1680
+            },
+            "sgk": {
+              "x": 3600,
+              "y": 1380
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6344,10 +5811,6 @@
         {
           "time": 3400,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6368,49 +5831,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3600,
-              "y": 1380
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3560,
-              "y": 1680
+              "x": 3568,
+              "y": 1673
+            },
+            "sgk": {
+              "x": 3602,
+              "y": 1384
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6420,10 +5867,6 @@
         {
           "time": 3500,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6444,49 +5887,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3602,
-              "y": 1384
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3568,
-              "y": 1673
+              "x": 3591,
+              "y": 1653
+            },
+            "sgk": {
+              "x": 3609,
+              "y": 1398
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6496,10 +5923,6 @@
         {
           "time": 3600,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6520,49 +5943,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3609,
-              "y": 1398
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3591,
-              "y": 1653
+              "x": 3630,
+              "y": 1620
+            },
+            "sgk": {
+              "x": 3620,
+              "y": 1420
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6572,10 +5979,6 @@
         {
           "time": 3700,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6596,49 +5999,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3620,
-              "y": 1420
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3630,
-              "y": 1620
+              "x": 3669,
+              "y": 1587
+            },
+            "sgk": {
+              "x": 3631,
+              "y": 1442
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6648,10 +6035,6 @@
         {
           "time": 3800,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6672,49 +6055,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3631,
-              "y": 1442
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3669,
-              "y": 1587
+              "x": 3692,
+              "y": 1567
+            },
+            "sgk": {
+              "x": 3638,
+              "y": 1456
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6724,10 +6091,6 @@
         {
           "time": 3900,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6748,49 +6111,33 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3638,
-              "y": 1456
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
               "y": 1380
             },
             "sball": {
-              "x": 3692,
-              "y": 1567
+              "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
             }
           },
           "waypoints": {},
@@ -6800,10 +6147,6 @@
         {
           "time": 4000,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6824,41 +6167,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6866,6 +6185,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -6876,10 +6203,6 @@
         {
           "time": 4100,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6900,41 +6223,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -6942,6 +6241,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -6952,10 +6259,6 @@
         {
           "time": 4200,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -6976,41 +6279,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7018,6 +6297,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7028,10 +6315,6 @@
         {
           "time": 4300,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7052,41 +6335,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7094,6 +6353,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7104,10 +6371,6 @@
         {
           "time": 4400,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7128,41 +6391,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7170,6 +6409,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7180,10 +6427,6 @@
         {
           "time": 4500,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7204,41 +6447,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7246,6 +6465,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7256,10 +6483,6 @@
         {
           "time": 4600,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7280,41 +6503,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7322,6 +6521,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7332,10 +6539,6 @@
         {
           "time": 4700,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7356,41 +6559,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7398,6 +6577,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7408,10 +6595,6 @@
         {
           "time": 4800,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7432,41 +6615,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7474,6 +6633,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7484,10 +6651,6 @@
         {
           "time": 4900,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7508,41 +6671,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7550,6 +6689,14 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7560,10 +6707,6 @@
         {
           "time": 5000,
           "positions": {
-            "s7": {
-              "x": 3630,
-              "y": 470
-            },
             "s11": {
               "x": 3560,
               "y": 1260
@@ -7584,41 +6727,17 @@
               "x": 2900,
               "y": 1460
             },
-            "s1": {
-              "x": 440,
-              "y": 1500
-            },
-            "s2": {
-              "x": 1700,
-              "y": 900
-            },
-            "s8": {
-              "x": 1700,
-              "y": 2200
-            },
-            "sd9": {
-              "x": 2100,
-              "y": 1500
-            },
-            "sgk": {
-              "x": 3640,
-              "y": 1460
-            },
             "sd2": {
               "x": 3570,
               "y": 1250
             },
-            "sd3": {
-              "x": 3500,
-              "y": 1560
+            "sd5": {
+              "x": 3420,
+              "y": 1420
             },
             "sd4": {
               "x": 3420,
               "y": 1720
-            },
-            "sd5": {
-              "x": 3420,
-              "y": 1420
             },
             "sd6": {
               "x": 3060,
@@ -7626,6 +6745,182 @@
             },
             "sball": {
               "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5100,
+          "positions": {
+            "s11": {
+              "x": 3560,
+              "y": 1260
+            },
+            "s9": {
+              "x": 3480,
+              "y": 1440
+            },
+            "s5": {
+              "x": 3540,
+              "y": 1700
+            },
+            "s4": {
+              "x": 3200,
+              "y": 1600
+            },
+            "s10": {
+              "x": 2900,
+              "y": 1460
+            },
+            "sd2": {
+              "x": 3570,
+              "y": 1250
+            },
+            "sd5": {
+              "x": 3420,
+              "y": 1420
+            },
+            "sd4": {
+              "x": 3420,
+              "y": 1720
+            },
+            "sd6": {
+              "x": 3060,
+              "y": 1380
+            },
+            "sball": {
+              "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5200,
+          "positions": {
+            "s11": {
+              "x": 3560,
+              "y": 1260
+            },
+            "s9": {
+              "x": 3480,
+              "y": 1440
+            },
+            "s5": {
+              "x": 3540,
+              "y": 1700
+            },
+            "s4": {
+              "x": 3200,
+              "y": 1600
+            },
+            "s10": {
+              "x": 2900,
+              "y": 1460
+            },
+            "sd2": {
+              "x": 3570,
+              "y": 1250
+            },
+            "sd5": {
+              "x": 3420,
+              "y": 1420
+            },
+            "sd4": {
+              "x": 3420,
+              "y": 1720
+            },
+            "sd6": {
+              "x": 3060,
+              "y": 1380
+            },
+            "sball": {
+              "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
+              "y": 1560
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5300,
+          "positions": {
+            "s11": {
+              "x": 3560,
+              "y": 1260
+            },
+            "s9": {
+              "x": 3480,
+              "y": 1440
+            },
+            "s5": {
+              "x": 3540,
+              "y": 1700
+            },
+            "s4": {
+              "x": 3200,
+              "y": 1600
+            },
+            "s10": {
+              "x": 2900,
+              "y": 1460
+            },
+            "sd2": {
+              "x": 3570,
+              "y": 1250
+            },
+            "sd5": {
+              "x": 3420,
+              "y": 1420
+            },
+            "sd4": {
+              "x": 3420,
+              "y": 1720
+            },
+            "sd6": {
+              "x": 3060,
+              "y": 1380
+            },
+            "sball": {
+              "x": 3700,
+              "y": 1560
+            },
+            "sgk": {
+              "x": 3640,
+              "y": 1460
+            },
+            "sd3": {
+              "x": 3500,
               "y": 1560
             }
           },
@@ -7638,8 +6933,8 @@
     {
       "id": "rec-spain-pick-roll",
       "name": "Pick and Roll: Spain Action",
-      "created": "2026-11-11T12:00:00.000Z",
-      "duration": 4601,
+      "created": "2026-12-07T12:00:00.000Z",
+      "duration": 4900,
       "frames": [
         {
           "time": 0,
@@ -7648,45 +6943,33 @@
               "x": 2700,
               "y": 1500
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2660,
+              "y": 1540
             },
             "bx1": {
               "x": 2780,
               "y": 1540
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 2080
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2660,
-              "y": 1540
             }
           },
           "waypoints": {},
@@ -7694,51 +6977,39 @@
           "texts": []
         },
         {
-          "time": 101,
+          "time": 100,
           "positions": {
             "b1": {
               "x": 2700,
               "y": 1500
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2660,
+              "y": 1540
             },
             "bx1": {
               "x": 2780,
               "y": 1540
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 2080
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2660,
-              "y": 1540
             }
           },
           "waypoints": {},
@@ -7746,51 +7017,39 @@
           "texts": []
         },
         {
-          "time": 201,
+          "time": 200,
           "positions": {
             "b1": {
               "x": 2700,
               "y": 1500
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2660,
+              "y": 1540
             },
             "bx1": {
               "x": 2780,
               "y": 1540
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 2080
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2660,
-              "y": 1540
             }
           },
           "waypoints": {},
@@ -7798,51 +7057,39 @@
           "texts": []
         },
         {
-          "time": 301,
+          "time": 300,
           "positions": {
             "b1": {
               "x": 2700,
               "y": 1500
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2660,
+              "y": 1540
             },
             "bx1": {
               "x": 2780,
               "y": 1540
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 2080
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2660,
-              "y": 1540
             }
           },
           "waypoints": {},
@@ -7850,103 +7097,39 @@
           "texts": []
         },
         {
-          "time": 401,
-          "positions": {
-            "b1": {
-              "x": 2700,
-              "y": 1500
-            },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2780,
-              "y": 1540
-            },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 2080
-            },
-            "bx3": {
-              "x": 3420,
-              "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2660,
-              "y": 1540
-            }
-          },
-          "waypoints": {},
-          "rects": [],
-          "texts": []
-        },
-        {
-          "time": 501,
+          "time": 400,
           "positions": {
             "b1": {
               "x": 2705,
               "y": 1495
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2765,
-              "y": 2149
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2665,
+              "y": 1535
             },
             "bx1": {
               "x": 2782,
               "y": 1533
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2765,
+              "y": 2149
             },
             "bx2": {
               "x": 2863,
               "y": 2074
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2665,
-              "y": 1535
             }
           },
           "waypoints": {},
@@ -7954,51 +7137,39 @@
           "texts": []
         },
         {
-          "time": 601,
+          "time": 500,
           "positions": {
             "b1": {
               "x": 2720,
               "y": 1480
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2782,
-              "y": 2115
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2680,
+              "y": 1519
             },
             "bx1": {
               "x": 2790,
               "y": 1512
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2782,
+              "y": 2115
             },
             "bx2": {
               "x": 2874,
               "y": 2054
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2680,
-              "y": 1519
             }
           },
           "waypoints": {},
@@ -8006,51 +7177,39 @@
           "texts": []
         },
         {
-          "time": 701,
+          "time": 600,
           "positions": {
             "b1": {
               "x": 2744,
               "y": 1456
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2809,
-              "y": 2058
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2704,
+              "y": 1493
             },
             "bx1": {
               "x": 2802,
               "y": 1478
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2809,
+              "y": 2058
             },
             "bx2": {
               "x": 2891,
               "y": 2022
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2704,
-              "y": 1493
             }
           },
           "waypoints": {},
@@ -8058,51 +7217,39 @@
           "texts": []
         },
         {
-          "time": 801,
+          "time": 700,
           "positions": {
             "b1": {
               "x": 2779,
               "y": 1421
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2847,
-              "y": 1978
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2739,
+              "y": 1457
             },
             "bx1": {
               "x": 2820,
               "y": 1429
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2847,
+              "y": 1978
             },
             "bx2": {
               "x": 2915,
               "y": 1977
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2739,
-              "y": 1457
             }
           },
           "waypoints": {},
@@ -8110,51 +7257,39 @@
           "texts": []
         },
         {
-          "time": 901,
+          "time": 800,
           "positions": {
             "b1": {
               "x": 2821,
               "y": 1379
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2893,
-              "y": 1882
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2781,
+              "y": 1413
             },
             "bx1": {
               "x": 2840,
               "y": 1371
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2893,
+              "y": 1882
             },
             "bx2": {
               "x": 2945,
               "y": 1923
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2781,
-              "y": 1413
             }
           },
           "waypoints": {},
@@ -8162,51 +7297,39 @@
           "texts": []
         },
         {
-          "time": 1001,
+          "time": 900,
           "positions": {
             "b1": {
               "x": 2856,
               "y": 1344
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2931,
-              "y": 1802
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2816,
+              "y": 1377
             },
             "bx1": {
               "x": 2858,
               "y": 1322
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2931,
+              "y": 1802
             },
             "bx2": {
               "x": 2969,
               "y": 1878
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2816,
-              "y": 1377
             }
           },
           "waypoints": {},
@@ -8214,51 +7337,39 @@
           "texts": []
         },
         {
-          "time": 1101,
+          "time": 1000,
           "positions": {
             "b1": {
               "x": 2880,
               "y": 1320
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2958,
-              "y": 1745
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2840,
+              "y": 1351
             },
             "bx1": {
               "x": 2870,
               "y": 1288
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2958,
+              "y": 1745
             },
             "bx2": {
               "x": 2986,
               "y": 1846
             },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2840,
-              "y": 1351
             }
           },
           "waypoints": {},
@@ -8266,103 +7377,39 @@
           "texts": []
         },
         {
-          "time": 1201,
+          "time": 1100,
           "positions": {
             "b1": {
               "x": 2895,
               "y": 1305
             },
-            "b5": {
-              "x": 2860,
-              "y": 1380
-            },
-            "b2": {
-              "x": 2975,
-              "y": 1711
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2855,
+              "y": 1335
             },
             "bx1": {
               "x": 2878,
               "y": 1267
             },
-            "bx5": {
-              "x": 2960,
-              "y": 1420
+            "b2": {
+              "x": 2975,
+              "y": 1711
             },
             "bx2": {
               "x": 2997,
               "y": 1826
             },
-            "bx3": {
-              "x": 3420,
-              "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2855,
-              "y": 1335
-            }
-          },
-          "waypoints": {},
-          "rects": [],
-          "texts": []
-        },
-        {
-          "time": 1301,
-          "positions": {
-            "b1": {
-              "x": 2900,
-              "y": 1300
-            },
             "b5": {
               "x": 2860,
               "y": 1380
-            },
-            "b2": {
-              "x": 2980,
-              "y": 1700
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
             },
             "bx5": {
               "x": 2960,
               "y": 1420
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2860,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8370,51 +7417,79 @@
           "texts": []
         },
         {
-          "time": 1401,
+          "time": 1200,
+          "positions": {
+            "b1": {
+              "x": 2900,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2860,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2980,
+              "y": 1700
+            },
+            "bx2": {
+              "x": 3000,
+              "y": 1820
+            },
+            "b5": {
+              "x": 2860,
+              "y": 1380
+            },
+            "bx5": {
+              "x": 2960,
+              "y": 1420
+            },
+            "bx3": {
+              "x": 3420,
+              "y": 2150
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1300,
           "positions": {
             "b1": {
               "x": 2906,
               "y": 1300
             },
-            "b5": {
+            "bball": {
               "x": 2866,
-              "y": 1383
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2978,
               "y": 1696
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 2866,
+              "y": 1383
             },
             "bx5": {
               "x": 2966,
               "y": 1419
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2866,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8422,51 +7497,39 @@
           "texts": []
         },
         {
-          "time": 1501,
+          "time": 1400,
           "positions": {
             "b1": {
               "x": 2925,
               "y": 1300
             },
-            "b5": {
-              "x": 2884,
-              "y": 1392
+            "bball": {
+              "x": 2885,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2972,
               "y": 1682
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 2884,
+              "y": 1392
             },
             "bx5": {
               "x": 2984,
               "y": 1416
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2885,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8474,51 +7537,39 @@
           "texts": []
         },
         {
-          "time": 1601,
+          "time": 1500,
           "positions": {
             "b1": {
               "x": 2956,
               "y": 1300
             },
-            "b5": {
-              "x": 2913,
-              "y": 1407
+            "bball": {
+              "x": 2916,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2962,
               "y": 1660
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 2913,
+              "y": 1407
             },
             "bx5": {
               "x": 3013,
               "y": 1411
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2916,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8526,51 +7577,39 @@
           "texts": []
         },
         {
-          "time": 1701,
+          "time": 1600,
           "positions": {
             "b1": {
               "x": 2999,
               "y": 1300
             },
-            "b5": {
-              "x": 2955,
-              "y": 1427
+            "bball": {
+              "x": 2959,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2948,
               "y": 1629
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 2955,
+              "y": 1427
             },
             "bx5": {
               "x": 3055,
               "y": 1404
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2959,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8578,51 +7617,39 @@
           "texts": []
         },
         {
-          "time": 1801,
+          "time": 1700,
           "positions": {
             "b1": {
               "x": 3051,
               "y": 1300
             },
-            "b5": {
-              "x": 3005,
-              "y": 1453
+            "bball": {
+              "x": 3011,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2932,
               "y": 1591
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3005,
+              "y": 1453
             },
             "bx5": {
               "x": 3105,
               "y": 1396
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3011,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8630,51 +7657,39 @@
           "texts": []
         },
         {
-          "time": 1901,
+          "time": 1800,
           "positions": {
             "b1": {
               "x": 3094,
               "y": 1300
             },
-            "b5": {
-              "x": 3047,
-              "y": 1473
+            "bball": {
+              "x": 3054,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2918,
               "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3047,
+              "y": 1473
             },
             "bx5": {
               "x": 3147,
               "y": 1389
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3054,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8682,51 +7697,39 @@
           "texts": []
         },
         {
-          "time": 2001,
+          "time": 1900,
           "positions": {
             "b1": {
               "x": 3125,
               "y": 1300
             },
-            "b5": {
-              "x": 3076,
-              "y": 1488
+            "bball": {
+              "x": 3085,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2908,
               "y": 1538
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3076,
+              "y": 1488
             },
             "bx5": {
               "x": 3176,
               "y": 1384
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3085,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8734,51 +7737,39 @@
           "texts": []
         },
         {
-          "time": 2101,
+          "time": 2000,
           "positions": {
             "b1": {
               "x": 3144,
               "y": 1300
             },
-            "b5": {
-              "x": 3094,
-              "y": 1497
+            "bball": {
+              "x": 3104,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2902,
               "y": 1524
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3094,
+              "y": 1497
             },
             "bx5": {
               "x": 3194,
               "y": 1381
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3104,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8786,51 +7777,39 @@
           "texts": []
         },
         {
-          "time": 2201,
+          "time": 2100,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3100,
-              "y": 1500
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2900,
               "y": 1520
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 3000,
+              "y": 1820
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3100,
+              "y": 1500
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 3000,
-              "y": 1820
-            },
             "bx3": {
               "x": 3420,
               "y": 2150
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8838,51 +7817,39 @@
           "texts": []
         },
         {
-          "time": 2301,
+          "time": 2200,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3109,
-              "y": 1501
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2896,
               "y": 1540
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2996,
+              "y": 1813
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3109,
+              "y": 1501
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2996,
-              "y": 1813
-            },
             "bx3": {
               "x": 3421,
               "y": 2140
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8890,51 +7857,39 @@
           "texts": []
         },
         {
-          "time": 2401,
+          "time": 2300,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3135,
-              "y": 1503
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2883,
               "y": 1600
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2983,
+              "y": 1793
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3135,
+              "y": 1503
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2983,
-              "y": 1793
-            },
             "bx3": {
               "x": 3425,
               "y": 2109
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8942,51 +7897,39 @@
           "texts": []
         },
         {
-          "time": 2501,
+          "time": 2400,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3179,
-              "y": 1506
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2861,
               "y": 1700
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2961,
+              "y": 1758
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3179,
+              "y": 1506
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2961,
-              "y": 1758
-            },
             "bx3": {
               "x": 3431,
               "y": 2057
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -8994,51 +7937,39 @@
           "texts": []
         },
         {
-          "time": 2601,
+          "time": 2500,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3240,
-              "y": 1510
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2830,
               "y": 1840
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2930,
+              "y": 1710
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3240,
+              "y": 1510
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2930,
-              "y": 1710
-            },
             "bx3": {
               "x": 3440,
               "y": 1985
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -9046,51 +7977,39 @@
           "texts": []
         },
         {
-          "time": 2701,
+          "time": 2600,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3301,
-              "y": 1514
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2799,
               "y": 1980
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2899,
+              "y": 1662
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3301,
+              "y": 1514
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2899,
-              "y": 1662
-            },
             "bx3": {
               "x": 3449,
               "y": 1913
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -9098,51 +8017,39 @@
           "texts": []
         },
         {
-          "time": 2801,
+          "time": 2700,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3345,
-              "y": 1518
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2778,
               "y": 2080
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "bx2": {
+              "x": 2878,
+              "y": 1628
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
+            "b5": {
+              "x": 3345,
+              "y": 1518
             },
             "bx5": {
               "x": 3200,
               "y": 1380
             },
-            "bx2": {
-              "x": 2878,
-              "y": 1628
-            },
             "bx3": {
               "x": 3455,
               "y": 1861
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -9150,51 +8057,39 @@
           "texts": []
         },
         {
-          "time": 2911,
+          "time": 2800,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3371,
-              "y": 1519
+            "bball": {
+              "x": 3110,
+              "y": 1330
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
             },
             "b2": {
               "x": 2764,
               "y": 2140
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
             "bx2": {
               "x": 2864,
               "y": 1607
             },
+            "b5": {
+              "x": 3371,
+              "y": 1519
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
             "bx3": {
               "x": 3459,
               "y": 1830
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -9202,51 +8097,39 @@
           "texts": []
         },
         {
-          "time": 3001,
+          "time": 2900,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 3110,
+              "y": 1330
             },
             "bx1": {
               "x": 2880,
               "y": 1260
             },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 1600
             },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
             "bx3": {
               "x": 3460,
               "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 3110,
-              "y": 1330
             }
           },
           "waypoints": {},
@@ -9254,51 +8137,39 @@
           "texts": []
         },
         {
-          "time": 3101,
+          "time": 3000,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
-            },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
             },
             "bball": {
               "x": 3092,
               "y": 1374
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
             }
           },
           "waypoints": {},
@@ -9306,51 +8177,39 @@
           "texts": []
         },
         {
-          "time": 3201,
+          "time": 3100,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
-            },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
             },
             "bball": {
               "x": 3037,
               "y": 1506
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
             }
           },
           "waypoints": {},
@@ -9358,51 +8217,39 @@
           "texts": []
         },
         {
-          "time": 3301,
+          "time": 3200,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
-            },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
             },
             "bball": {
               "x": 2945,
               "y": 1725
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
             }
           },
           "waypoints": {},
@@ -9410,51 +8257,39 @@
           "texts": []
         },
         {
-          "time": 3401,
+          "time": 3300,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
-            },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
             },
             "bball": {
               "x": 2853,
               "y": 1944
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
             }
           },
           "waypoints": {},
@@ -9462,51 +8297,39 @@
           "texts": []
         },
         {
-          "time": 3501,
+          "time": 3400,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
-            },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
             },
             "bball": {
               "x": 2798,
               "y": 2076
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
             }
           },
           "waypoints": {},
@@ -9514,50 +8337,2166 @@
           "texts": []
         },
         {
-          "time": 3601,
+          "time": 3500,
           "positions": {
             "b1": {
               "x": 3150,
               "y": 1300
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
-            },
-            "b2": {
-              "x": 2760,
-              "y": 2160
-            },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "bball": {
+              "x": 2780,
+              "y": 2120
             },
             "bx1": {
               "x": 2880,
               "y": 1260
             },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
+            "b2": {
+              "x": 2760,
+              "y": 2160
             },
             "bx2": {
               "x": 2860,
               "y": 1600
             },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
             "bx3": {
               "x": 3460,
               "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3600,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
             },
             "bball": {
               "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3700,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3800,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3900,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4000,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4100,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4200,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4300,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4400,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4500,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4600,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4700,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4800,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4900,
+          "positions": {
+            "b1": {
+              "x": 3150,
+              "y": 1300
+            },
+            "bball": {
+              "x": 2780,
+              "y": 2120
+            },
+            "bx1": {
+              "x": 2880,
+              "y": 1260
+            },
+            "b2": {
+              "x": 2760,
+              "y": 2160
+            },
+            "bx2": {
+              "x": 2860,
+              "y": 1600
+            },
+            "b5": {
+              "x": 3380,
+              "y": 1520
+            },
+            "bx5": {
+              "x": 3200,
+              "y": 1380
+            },
+            "bx3": {
+              "x": 3460,
+              "y": 1820
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        }
+      ]
+    },
+    {
+      "id": "rec-slant-flood",
+      "name": "Slant Flood: Trips Right",
+      "created": "2026-12-07T12:00:00.000Z",
+      "duration": 5200,
+      "frames": [
+        {
+          "time": 0,
+          "positions": {
+            "ffb": {
+              "x": 2010,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 100,
+          "positions": {
+            "ffb": {
+              "x": 2010,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 200,
+          "positions": {
+            "ffb": {
+              "x": 2010,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 300,
+          "positions": {
+            "ffb": {
+              "x": 2010,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 400,
+          "positions": {
+            "ffb": {
+              "x": 1996,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 500,
+          "positions": {
+            "ffb": {
+              "x": 1956,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 600,
+          "positions": {
+            "ffb": {
+              "x": 1894,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 700,
+          "positions": {
+            "ffb": {
+              "x": 1854,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 800,
+          "positions": {
+            "ffb": {
+              "x": 1840,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1820,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1960,
+              "y": 900
+            },
+            "fte": {
+              "x": 1960,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1900,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1700,
+              "y": 1560
+            },
+            "dcb1": {
+              "x": 2160,
+              "y": 900
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1880
+            },
+            "dlb2": {
+              "x": 2240,
+              "y": 1620
+            },
+            "dlb1": {
+              "x": 2240,
+              "y": 1360
+            },
+            "dfs": {
+              "x": 2700,
+              "y": 1500
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 900,
+          "positions": {
+            "ffb": {
+              "x": 1837,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1817,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1966,
+              "y": 900
+            },
+            "fte": {
+              "x": 1968,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1907,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1910,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1705,
+              "y": 1563
+            },
+            "dcb1": {
+              "x": 2162,
+              "y": 901
+            },
+            "dss": {
+              "x": 2300,
+              "y": 1882
+            },
+            "dlb2": {
+              "x": 2241,
+              "y": 1622
+            },
+            "dlb1": {
+              "x": 2242,
+              "y": 1361
+            },
+            "dfs": {
+              "x": 2701,
+              "y": 1501
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1000,
+          "positions": {
+            "ffb": {
+              "x": 1828,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1808,
+              "y": 1500
+            },
+            "fx": {
+              "x": 1984,
+              "y": 900
+            },
+            "fte": {
+              "x": 1992,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1930,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1940,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1720,
+              "y": 1574
+            },
+            "dcb1": {
+              "x": 2170,
+              "y": 906
+            },
+            "dss": {
+              "x": 2302,
+              "y": 1888
+            },
+            "dlb2": {
+              "x": 2246,
+              "y": 1630
+            },
+            "dlb1": {
+              "x": 2249,
+              "y": 1366
+            },
+            "dfs": {
+              "x": 2706,
+              "y": 1506
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1100,
+          "positions": {
+            "ffb": {
+              "x": 1813,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1793,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2013,
+              "y": 900
+            },
+            "fte": {
+              "x": 2031,
+              "y": 1760
+            },
+            "fh": {
+              "x": 1967,
+              "y": 1940
+            },
+            "fz": {
+              "x": 1989,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1744,
+              "y": 1591
+            },
+            "dcb1": {
+              "x": 2182,
+              "y": 913
+            },
+            "dss": {
+              "x": 2304,
+              "y": 1898
+            },
+            "dlb2": {
+              "x": 2253,
+              "y": 1642
+            },
+            "dlb1": {
+              "x": 2260,
+              "y": 1373
+            },
+            "dfs": {
+              "x": 2713,
+              "y": 1513
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1200,
+          "positions": {
+            "ffb": {
+              "x": 1793,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1773,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2055,
+              "y": 900
+            },
+            "fte": {
+              "x": 2086,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2019,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2058,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1779,
+              "y": 1615
+            },
+            "dcb1": {
+              "x": 2200,
+              "y": 924
+            },
+            "dss": {
+              "x": 2308,
+              "y": 1912
+            },
+            "dlb2": {
+              "x": 2264,
+              "y": 1660
+            },
+            "dlb1": {
+              "x": 2276,
+              "y": 1384
+            },
+            "dfs": {
+              "x": 2724,
+              "y": 1524
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1300,
+          "positions": {
+            "ffb": {
+              "x": 1767,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1747,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2105,
+              "y": 900
+            },
+            "fte": {
+              "x": 2154,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2081,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2142,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1821,
+              "y": 1645
+            },
+            "dcb1": {
+              "x": 2220,
+              "y": 936
+            },
+            "dss": {
+              "x": 2312,
+              "y": 1928
+            },
+            "dlb2": {
+              "x": 2276,
+              "y": 1680
+            },
+            "dlb1": {
+              "x": 2294,
+              "y": 1396
+            },
+            "dfs": {
+              "x": 2736,
+              "y": 1536
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1400,
+          "positions": {
+            "ffb": {
+              "x": 1747,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1727,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2147,
+              "y": 900
+            },
+            "fte": {
+              "x": 2209,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2133,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2211,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1856,
+              "y": 1669
+            },
+            "dcb1": {
+              "x": 2238,
+              "y": 947
+            },
+            "dss": {
+              "x": 2316,
+              "y": 1942
+            },
+            "dlb2": {
+              "x": 2287,
+              "y": 1698
+            },
+            "dlb1": {
+              "x": 2310,
+              "y": 1407
+            },
+            "dfs": {
+              "x": 2747,
+              "y": 1547
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1500,
+          "positions": {
+            "ffb": {
+              "x": 1732,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1712,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2176,
+              "y": 900
+            },
+            "fte": {
+              "x": 2248,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2170,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2260,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1880,
+              "y": 1686
+            },
+            "dcb1": {
+              "x": 2250,
+              "y": 954
+            },
+            "dss": {
+              "x": 2318,
+              "y": 1952
+            },
+            "dlb2": {
+              "x": 2294,
+              "y": 1710
+            },
+            "dlb1": {
+              "x": 2321,
+              "y": 1414
+            },
+            "dfs": {
+              "x": 2754,
+              "y": 1554
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1600,
+          "positions": {
+            "ffb": {
+              "x": 1723,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1703,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2194,
+              "y": 900
+            },
+            "fte": {
+              "x": 2272,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2193,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2290,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1895,
+              "y": 1697
+            },
+            "dcb1": {
+              "x": 2258,
+              "y": 959
+            },
+            "dss": {
+              "x": 2320,
+              "y": 1958
+            },
+            "dlb2": {
+              "x": 2299,
+              "y": 1718
+            },
+            "dlb1": {
+              "x": 2328,
+              "y": 1419
+            },
+            "dfs": {
+              "x": 2759,
+              "y": 1559
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1700,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2200,
+              "y": 900
+            },
+            "fte": {
+              "x": 2280,
+              "y": 1760
+            },
+            "fh": {
+              "x": 2200,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2300,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1900,
+              "y": 1700
+            },
+            "dcb1": {
+              "x": 2260,
+              "y": 960
+            },
+            "dss": {
+              "x": 2320,
+              "y": 1960
+            },
+            "dlb2": {
+              "x": 2300,
+              "y": 1720
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2200,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1800,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2205,
+              "y": 907
+            },
+            "fte": {
+              "x": 2287,
+              "y": 1767
+            },
+            "fh": {
+              "x": 2207,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2315,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1906,
+              "y": 1707
+            },
+            "dcb1": {
+              "x": 2264,
+              "y": 964
+            },
+            "dss": {
+              "x": 2318,
+              "y": 1961
+            },
+            "dlb2": {
+              "x": 2303,
+              "y": 1722
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2215,
+              "y": 2140
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 1900,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2222,
+              "y": 928
+            },
+            "fte": {
+              "x": 2308,
+              "y": 1790
+            },
+            "fh": {
+              "x": 2230,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2359,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1924,
+              "y": 1728
+            },
+            "dcb1": {
+              "x": 2278,
+              "y": 978
+            },
+            "dss": {
+              "x": 2313,
+              "y": 1964
+            },
+            "dlb2": {
+              "x": 2312,
+              "y": 1728
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2259,
+              "y": 2138
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2000,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2249,
+              "y": 962
+            },
+            "fte": {
+              "x": 2342,
+              "y": 1827
+            },
+            "fh": {
+              "x": 2267,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2433,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1953,
+              "y": 1762
+            },
+            "dcb1": {
+              "x": 2300,
+              "y": 1000
+            },
+            "dss": {
+              "x": 2304,
+              "y": 1969
+            },
+            "dlb2": {
+              "x": 2327,
+              "y": 1738
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2333,
+              "y": 2136
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2100,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2287,
+              "y": 1011
+            },
+            "fte": {
+              "x": 2391,
+              "y": 1879
+            },
+            "fh": {
+              "x": 2319,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2537,
+              "y": 2140
+            },
+            "frb": {
+              "x": 1995,
+              "y": 1811
+            },
+            "dcb1": {
+              "x": 2331,
+              "y": 1031
+            },
+            "dss": {
+              "x": 2292,
+              "y": 1976
+            },
+            "dlb2": {
+              "x": 2347,
+              "y": 1752
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2437,
+              "y": 2132
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2200,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2333,
+              "y": 1069
+            },
+            "fte": {
+              "x": 2449,
+              "y": 1941
+            },
+            "fh": {
+              "x": 2381,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2663,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2045,
+              "y": 1869
+            },
+            "dcb1": {
+              "x": 2369,
+              "y": 1069
+            },
+            "dss": {
+              "x": 2278,
+              "y": 1984
+            },
+            "dlb2": {
+              "x": 2373,
+              "y": 1768
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2563,
+              "y": 2128
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2300,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2371,
+              "y": 1118
+            },
+            "fte": {
+              "x": 2498,
+              "y": 1993
+            },
+            "fh": {
+              "x": 2433,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2767,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2087,
+              "y": 1918
+            },
+            "dcb1": {
+              "x": 2400,
+              "y": 1100
+            },
+            "dss": {
+              "x": 2266,
+              "y": 1991
+            },
+            "dlb2": {
+              "x": 2393,
+              "y": 1782
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2667,
+              "y": 2124
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2400,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2398,
+              "y": 1152
+            },
+            "fte": {
+              "x": 2532,
+              "y": 2030
+            },
+            "fh": {
+              "x": 2470,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2841,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2116,
+              "y": 1952
+            },
+            "dcb1": {
+              "x": 2422,
+              "y": 1122
+            },
+            "dss": {
+              "x": 2257,
+              "y": 1996
+            },
+            "dlb2": {
+              "x": 2408,
+              "y": 1792
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2741,
+              "y": 2122
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 2500,
+          "positions": {
+            "ffb": {
+              "x": 1720,
+              "y": 1500
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2415,
+              "y": 1173
+            },
+            "fte": {
+              "x": 2553,
+              "y": 2053
+            },
+            "fh": {
+              "x": 2493,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2885,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2134,
+              "y": 1973
+            },
+            "dcb1": {
+              "x": 2436,
+              "y": 1136
+            },
+            "dss": {
+              "x": 2252,
+              "y": 1999
+            },
+            "dlb2": {
+              "x": 2417,
+              "y": 1798
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2785,
               "y": 2120
             }
           },
@@ -9566,50 +10505,58 @@
           "texts": []
         },
         {
-          "time": 3701,
+          "time": 2600,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 1720,
+              "y": 1500
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2500,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2250,
+              "y": 2000
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9618,50 +10565,58 @@
           "texts": []
         },
         {
-          "time": 3801,
+          "time": 2700,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 1720,
+              "y": 1500
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2500,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2250,
+              "y": 2000
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9670,50 +10625,58 @@
           "texts": []
         },
         {
-          "time": 3901,
+          "time": 2800,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 1720,
+              "y": 1500
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2500,
+              "y": 1940
+            },
+            "fz": {
+              "x": 2900,
+              "y": 2140
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2250,
+              "y": 2000
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9722,50 +10685,58 @@
           "texts": []
         },
         {
-          "time": 4001,
+          "time": 2900,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 1754,
+              "y": 1522
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2516,
+              "y": 1930
+            },
+            "fz": {
+              "x": 2912,
+              "y": 2134
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2260,
+              "y": 2003
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9774,50 +10745,58 @@
           "texts": []
         },
         {
-          "time": 4101,
+          "time": 3000,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 1856,
+              "y": 1590
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2565,
+              "y": 1901
+            },
+            "fz": {
+              "x": 2949,
+              "y": 2117
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2291,
+              "y": 2013
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9826,50 +10805,58 @@
           "texts": []
         },
         {
-          "time": 4201,
+          "time": 3100,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 2025,
+              "y": 1702
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2647,
+              "y": 1852
+            },
+            "fz": {
+              "x": 3010,
+              "y": 2089
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2342,
+              "y": 2029
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9878,50 +10865,58 @@
           "texts": []
         },
         {
-          "time": 4301,
+          "time": 3200,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 2245,
+              "y": 1848
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2753,
+              "y": 1788
+            },
+            "fz": {
+              "x": 3090,
+              "y": 2051
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2408,
+              "y": 2051
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9930,50 +10925,58 @@
           "texts": []
         },
         {
-          "time": 4401,
+          "time": 3300,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 2414,
+              "y": 1960
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2835,
+              "y": 1739
+            },
+            "fz": {
+              "x": 3151,
+              "y": 2023
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2459,
+              "y": 2067
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -9982,50 +10985,58 @@
           "texts": []
         },
         {
-          "time": 4501,
+          "time": 3400,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 2516,
+              "y": 2028
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2884,
+              "y": 1710
+            },
+            "fz": {
+              "x": 3188,
+              "y": 2006
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2490,
+              "y": 2077
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
               "x": 2760,
-              "y": 2160
+              "y": 1560
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
-            },
-            "b4": {
-              "x": 3120,
-              "y": 1080
-            },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
-              "x": 3200,
-              "y": 1380
-            },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
-            },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
-            },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
-            },
-            "bball": {
-              "x": 2780,
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -10034,50 +11045,1078 @@
           "texts": []
         },
         {
-          "time": 4601,
+          "time": 3500,
           "positions": {
-            "b1": {
-              "x": 3150,
-              "y": 1300
+            "ffb": {
+              "x": 2550,
+              "y": 2050
             },
-            "b5": {
-              "x": 3380,
-              "y": 1520
+            "fqb": {
+              "x": 1700,
+              "y": 1500
             },
-            "b2": {
-              "x": 2760,
-              "y": 2160
+            "fx": {
+              "x": 2420,
+              "y": 1180
             },
-            "b3": {
-              "x": 3500,
-              "y": 2250
+            "fte": {
+              "x": 2560,
+              "y": 2060
             },
-            "b4": {
-              "x": 3120,
-              "y": 1080
+            "fh": {
+              "x": 2900,
+              "y": 1700
             },
-            "bx1": {
-              "x": 2880,
-              "y": 1260
-            },
-            "bx5": {
+            "fz": {
               "x": 3200,
-              "y": 1380
+              "y": 2000
             },
-            "bx2": {
-              "x": 2860,
-              "y": 1600
+            "frb": {
+              "x": 2140,
+              "y": 1980
             },
-            "bx3": {
-              "x": 3460,
-              "y": 1820
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
             },
-            "bx4": {
-              "x": 3180,
-              "y": 1160
+            "dss": {
+              "x": 2500,
+              "y": 2080
             },
-            "bball": {
-              "x": 2780,
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3600,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3700,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3800,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 3900,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4000,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4100,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4200,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4300,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4400,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4500,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4600,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4700,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4800,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 4900,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5000,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5100,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
+              "y": 2120
+            }
+          },
+          "waypoints": {},
+          "rects": [],
+          "texts": []
+        },
+        {
+          "time": 5200,
+          "positions": {
+            "ffb": {
+              "x": 2550,
+              "y": 2050
+            },
+            "fqb": {
+              "x": 1700,
+              "y": 1500
+            },
+            "fx": {
+              "x": 2420,
+              "y": 1180
+            },
+            "fte": {
+              "x": 2560,
+              "y": 2060
+            },
+            "fh": {
+              "x": 2900,
+              "y": 1700
+            },
+            "fz": {
+              "x": 3200,
+              "y": 2000
+            },
+            "frb": {
+              "x": 2140,
+              "y": 1980
+            },
+            "dcb1": {
+              "x": 2440,
+              "y": 1140
+            },
+            "dss": {
+              "x": 2500,
+              "y": 2080
+            },
+            "dlb2": {
+              "x": 2420,
+              "y": 1800
+            },
+            "dlb1": {
+              "x": 2330,
+              "y": 1420
+            },
+            "dfs": {
+              "x": 2760,
+              "y": 1560
+            },
+            "dcb2": {
+              "x": 2800,
               "y": 2120
             }
           },
@@ -10087,14 +12126,13 @@
         }
       ]
     }
-  ],
-  "customLanguage": null
+  ]
 }
 THEONEFILE_CONFIG-->
 
 # Riverside Rovers Playbook
 
-> Exported from The One File on 2026-11-12T04:21:40.540Z
+> Exported from The One File on 2026-12-07T22:34:54.447Z
 
 ## Legend
 
@@ -10105,360 +12143,250 @@ THEONEFILE_CONFIG-->
 
 - layer1: Offense
 - layer2: Defense
-- layer3: Notes
-- layer4: Extra
+- layer3: Ball
+- layer4: Coaching
 
-## Nodes
+## Players
 
 ### s7
 - **Name:** 7
-- **IP:** Taker
+- **Number:** Taker
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3630, 470
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s11
 - **Name:** 11
-- **IP:** Near post
+- **Number:** Near post
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3260, 1080
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s9
 - **Name:** 9
-- **IP:** Striker
+- **Number:** Striker
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3150, 1350
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s5
 - **Name:** 5
-- **IP:** Back post
+- **Number:** Back post
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3150, 1820
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s4
 - **Name:** 4
-- **IP:** Blocker
+- **Number:** Blocker
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 2980, 1620
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s10
 - **Name:** 10
-- **IP:** Edge of box
+- **Number:** Edge of box
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 2760, 1420
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s1
 - **Name:** 1
-- **IP:** Keeper
+- **Number:** Keeper
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 440, 1500
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s2
 - **Name:** 2
-- **IP:** Rest defense
+- **Number:** Rest defense
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 1700, 900
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### s8
 - **Name:** 8
-- **IP:** Rest defense
+- **Number:** Rest defense
 - **Role:** 
 - **Shape:** circle
 - **Tags:** offense
 - **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 1700, 2200
 - **Size:** 30
-- **Styles:** `{"all":{"circleColor":"#2563eb","circleBorder":"#bfdbfe","titleSize":22}}`
+- **Styles:** `{"all":{"titleSize":22,"subSize":16,"circleColor":"#2563eb","circleBorder":"#bfdbfe"}}`
 
 ### sd9
 - **Name:** 9
-- **IP:** Outlet
+- **Number:** Outlet
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 2100, 1500
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sgk
 - **Name:** GK
-- **IP:** Keeper
+- **Number:** Keeper
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3620, 1500
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sd2
 - **Name:** 2
-- **IP:** Near post
+- **Number:** Near post
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3560, 1280
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sd3
 - **Name:** 3
-- **IP:** Zone
+- **Number:** Zone
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3420, 1460
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sd4
 - **Name:** 4
-- **IP:** Mark 5
+- **Number:** Mark 5
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3240, 1760
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sd5
 - **Name:** 5
-- **IP:** Mark 9
+- **Number:** Mark 9
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3260, 1400
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sd6
 - **Name:** 6
-- **IP:** Edge
+- **Number:** Edge
 - **Role:** 
 - **Shape:** circle
 - **Tags:** defense
 - **Layer:** layer2
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3000, 1300
 - **Size:** 26
-- **Styles:** `{"all":{"circleColor":"#dc2626","circleBorder":"#fecaca","titleSize":20}}`
+- **Styles:** `{"all":{"titleSize":20,"subSize":16,"circleColor":"#dc2626","circleBorder":"#fecaca"}}`
 
 ### sball
 - **Name:** 
-- **IP:** 
+- **Number:** 
 - **Role:** 
 - **Shape:** soccer-ball
-- **Tags:** _none_
-- **Layer:** layer1
-- **MAC:** 
-- **Rack Unit:** 
-- **U Height:** 1
-- **Assigned Rack:** 
-- **Rack Capacity:** 
-- **Is Rack:** false
+- **Tags:** ball
+- **Layer:** layer3
 - **Locked:** false
-- **Group ID:** 
+- **Group ID:** null
 - **Ping:** `{"enabled":false,"protocol":"http","customUrl":"","timeout":3000,"status":"unknown","lastCheck":null}`
 - **Position:** 3600, 520
 - **Size:** 24
+- **Styles:** `{"all":{"titleSize":22,"subSize":16}}`
 
-## Connections
-
-- Drawn line
-  - **ID:** custom-soccer-3
-  - **Color:** #93c5fd
-  - **Width:** 5
-  - **Direction:** forward
-  - **Type:** custom
-  - **Line Style:** dashed
-  - **Points:** 3260,1080 3420,1150 3530,1230
+## Routes
 
 - Drawn line
   - **ID:** custom-soccer-4
@@ -10467,7 +12395,7 @@ THEONEFILE_CONFIG-->
   - **Direction:** forward
   - **Type:** custom
   - **Line Style:** dashed
-  - **Points:** 3150,1350 3330,1400 3480,1440
+  - **Points:** 3260,1080 3420,1150 3530,1230
 
 - Drawn line
   - **ID:** custom-soccer-5
@@ -10476,7 +12404,7 @@ THEONEFILE_CONFIG-->
   - **Direction:** forward
   - **Type:** custom
   - **Line Style:** dashed
-  - **Points:** 3150,1820 3380,1780 3540,1700
+  - **Points:** 3150,1350 3330,1400 3480,1440
 
 - Drawn line
   - **ID:** custom-soccer-6
@@ -10485,10 +12413,19 @@ THEONEFILE_CONFIG-->
   - **Direction:** forward
   - **Type:** custom
   - **Line Style:** dashed
-  - **Points:** 2980,1620 3200,1600
+  - **Points:** 3150,1820 3380,1780 3540,1700
 
 - Drawn line
   - **ID:** custom-soccer-7
+  - **Color:** #93c5fd
+  - **Width:** 5
+  - **Direction:** forward
+  - **Type:** custom
+  - **Line Style:** dashed
+  - **Points:** 2980,1620 3200,1600
+
+- Drawn line
+  - **ID:** custom-soccer-8
   - **Color:** #fde047
   - **Width:** 5
   - **Direction:** forward
@@ -10497,7 +12434,7 @@ THEONEFILE_CONFIG-->
   - **Points:** 3600,520 3600,900 3530,1200
 
 - Drawn line
-  - **ID:** custom-soccer-8
+  - **ID:** custom-soccer-9
   - **Color:** #fde047
   - **Width:** 5
   - **Direction:** forward
@@ -10523,7 +12460,6 @@ _No zones_
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
 ### text-soccer-2
 - **Position:** 380, 600
@@ -10537,9 +12473,8 @@ _No zones_
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
 
-### text-soccer-9
+### text-soccer-10
 - **Position:** 2440, 2120
 - **Content:** 1. 11 attacks the near post, 9 pins the keeper<br>2. Inswinging delivery to the near post<br>3. 11 flicks it on, 5 arrives at the back post<br>4. 4 blocks the marker on 5
 - **Font Size:** 26
@@ -10551,5 +12486,19 @@ _No zones_
 - **Background Color:** #000000
 - **Background Enabled:** false
 - **Opacity:** 1
-- **Group ID:** 
+
+## Images
+
+### img-soccer-3
+- **Position:** 380, 700
+- **Size:** 260 x 304
+- **Name:** Riverside Rovers crest
+- **Opacity:** 1
+- **Border:** none
+- **Shadow:** none
+- **Source:** data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjAiIGhlaWdodD0iNDIwIiB2aWV3Qm94PSIwIDAgMzYwIDQyMCI+PHBhdGggZD0iTTE4MCAyNCBMMzMwIDcwIEwzMTYgMjUwIFEzMDAgMzUwIDE4MCA0MDAgUTYwIDM1MCA0NCAyNTAgTDMwIDcwIFoiIGZpbGw9IiMxZTNhOGEiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTE4MCA3MCBMMjkwIDEwNCBMMjgwIDI0MCBRMjY4IDMxNiAxODAgMzUyIFE5MiAzMTYgODAgMjQwIEw3MCAxMDQgWiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjE4MCIgeT0iMjM4IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJSPC90ZXh0Pjx0ZXh0IHg9IjE4MCIgeT0iMzAwIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmOGZhZmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJPVkVSUzwvdGV4dD48L3N2Zz4=
+- **Base Width:** 260
+- **Base Height:** 304
+- **Notes:**
+  - Club crest. Blue at home, white away.
 

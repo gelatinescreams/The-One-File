@@ -63,6 +63,7 @@
   * Layer filter makes hidden items unclickable
   * Undo marks the file as changed
   * New note titles follow your language
+  * Importing a JSON, CSV, Markdown or HTML file keeps the icons of every tab, so other tabs no longer download theirs again
 
 * **Bug Fixes**
   * Fixed undo after switching tabs copying one tab over another
@@ -106,6 +107,7 @@
   * Placeholder text in fields is easier to read
   * Port Map CSV, note types, Click to add, tooltips and snapshot names follow your language, and a few labels lost their hyphens
   * Language data cleaned up, a few labels were listed twice and some note titles never showed
+  * Floor Plan has a Sensors & Coverage category, so access points, motion sensors, smoke detectors and sprinklers can show their coverage, not just cameras
 
 ### Version 4.2.1 /\ 11-12-26 Custom racks sizes, a few additions and bug fixes
 * **Custom Rack Sizes** ([#53](https://github.com/gelatinescreams/The-One-File/issues/53)) Thanks @Otterface 

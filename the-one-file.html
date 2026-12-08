@@ -1,7 +1,7 @@
 <!DOCTYPE html> 
  <html lang="en" style="--panel: #0b0e13; --panel-alt: #10141b; --sidebar-bg: #10141b; --btn-bg: #0b0e13; --accent: #4fd1c5; --danger: #f56565; --text-main: #e2e8f0; --text-soft: #94a3b8; --topbar-bg: rgba(9, 12, 20, 0.9); --topbar-border: #1f2533; --topbar-height: 103px; --sidebar-width: 350px; --mobile-footer-height: 40vh; --draw-toolbar-height: 0px; --btn-text: #e2e8f0; --tag-fill: #1e293b; --tag-text: #e2e8f0; --tag-border: #475569; --input-bg: #0b0e13; --input-text: #e2e8f0; --input-border: #1f2937; --input-font: Inter, system-ui, sans-serif; --input-font-size: 14px; --toolbar-bg: #0f172a; --toolbar-border: #1f2937; --toolbar-text: #94a3b8; --toolbar-btn-bg: #0b0e13; --toolbar-btn-text: #e2e8f0; --minimap-dots: #94a3b8; --canvas-hint-bg: #0f172a; --canvas-hint-color: #94a3b8; --node-fill: #1e293b; --node-stroke: #475569; --node-title: #e2e8f0; --node-sub: #94a3b8; --node-title-size: 18px; --node-sub-size: 13px; --node-font: monospace; --default-edge: #475569; --selection-handle: #f59e0b; --selection-handle-size: 8px; --group-indicator: #4fd1c5;"><head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ff2Qm6abrMA0fNYSWsZSZzZVci9gpKEcHHyaAYrV48I=' 'sha256-6u+svA6FCqaU1KRsq1aMmKq4pqtPic3rgNIMI1AvbvY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QYu5xtidbH90eSuFfln4kXnhvn/LJ8VS5g/68jCD5tI=' 'sha256-6u+svA6FCqaU1KRsq1aMmKq4pqtPic3rgNIMI1AvbvY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'self' blob:">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -2892,6 +2892,7 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
           <option value="network" data-lang="shapes.categories.network">Network Equipment</option>
           <option value="cloud" data-lang="shapes.categories.cloud">Cloud & Services</option>
           <option value="security" data-lang="shapes.categories.security">Security & Monitoring</option>
+          <option value="sensors" data-lang="shapes.categories.sensors">Sensors & Coverage</option>
           <option value="smarthome" data-lang="shapes.categories.smarthome">Smart Home</option>
           <option value="sports" data-lang="shapes.categories.sports">Sports</option>
           <option value="rack" data-lang="shapes.categories.rack">Rack Equipment</option>
@@ -2968,6 +2969,7 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
           <option value="network" data-lang="shapes.categories.network">Network Equipment</option>
           <option value="cloud" data-lang="shapes.categories.cloud">Cloud & Services</option>
           <option value="security" data-lang="shapes.categories.security">Security & Monitoring</option>
+          <option value="sensors" data-lang="shapes.categories.sensors">Sensors & Coverage</option>
           <option value="smarthome" data-lang="shapes.categories.smarthome">Smart Home</option>
           <option value="sports" data-lang="shapes.categories.sports">Sports</option>
           <option value="rack" data-lang="shapes.categories.rack">Rack Equipment</option>
@@ -3974,6 +3976,7 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
                   <option value="network" data-lang="shapes.categories.network">Network Equipment</option>
                   <option value="cloud" data-lang="shapes.categories.cloud">Cloud & Services</option>
                   <option value="security" data-lang="shapes.categories.security">Security & Monitoring</option>
+                  <option value="sensors" data-lang="shapes.categories.sensors">Sensors & Coverage</option>
                   <option value="smarthome" data-lang="shapes.categories.smarthome">Smart Home</option>
                   <option value="sports" data-lang="shapes.categories.sports">Sports</option>
                   <option value="rack" data-lang="shapes.categories.rack">Rack Equipment</option>
@@ -4551,6 +4554,7 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
   "shapes": {
     "categories": {
       "basic": "Basic Shapes",
+      "sensors": "Sensors & Coverage",
       "computers": "Computers & Devices",
       "network": "Network Equipment",
       "cloud": "Cloud & Services",
@@ -5993,6 +5997,14 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
           { value: 'camera', label: 'Camera / CCTV' },
           { value: 'monitor', label: 'Monitor / Dashboard' }
         ],
+        sensors: [
+          { value: 'access-point', label: 'Access Point' },
+          { value: 'motion-sensor', label: 'Motion Sensor' },
+          { value: 'smoke-detector', label: 'Smoke Detector' },
+          { value: 'sprinkler', label: 'Sprinkler' },
+          { value: 'sensor', label: 'Sensor / IoT' },
+          { value: 'doorbell', label: 'Video Doorbell' }
+        ],
         smarthome: [
           { value: 'thermostat', label: 'Thermostat' },
           { value: 'doorbell', label: 'Video Doorbell' },
@@ -6125,10 +6137,10 @@ html.rtl .lang-string-row { flex-direction: row-reverse; }
         });
       })();
       const MODE_HIDDEN_CATEGORIES = {
-        network: ['sports'],
-        mindmap: ['network', 'cloud', 'rack', 'computers', 'smarthome', 'sports'],
-        sports: ['network', 'cloud', 'rack', 'computers', 'smarthome'],
-        smarthome: ['cloud', 'rack', 'sports'],
+        network: ['sports', 'sensors'],
+        mindmap: ['network', 'cloud', 'rack', 'computers', 'smarthome', 'sports', 'sensors'],
+        sports: ['network', 'cloud', 'rack', 'computers', 'smarthome', 'sensors'],
+        smarthome: ['cloud', 'rack', 'sports', 'sensors'],
         floorplan: ['network', 'cloud', 'rack', 'computers', 'smarthome', 'sports']
       };
       const MODE_DEFAULT_CATEGORIES = {
